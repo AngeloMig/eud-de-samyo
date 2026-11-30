@@ -302,3 +302,24 @@ a.pb__link:hover .pb__name {
     flex-wrap: nowrap;
   }
 }
+
+/* Drag changes the existing animation's position, preserving the seamless loop. */
+.pb__viewport[data-pb-drag-ready] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pb__viewport[data-pb-drag-ready] a { -webkit-user-drag: none; }
+.pb__viewport.is-dragging, .pb__viewport.is-dragging a { cursor: grabbing; }
+.pb__viewport.is-dragging .pb__track { animation-play-state: paused; }
+.pb__viewport[data-pb-drag-ready]:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pb__viewport[data-pb-drag-ready] { cursor: auto; user-select: auto; }
+  /* Static lists need real height so every brand stays reachable without motion. */
+  .section-perfume-brands:has(.pb--overlap), .pb--overlap { height: auto; }
+  .pb--overlap .pb__ribbons { height: auto; }
+  .pb--overlap .pb__rb { position: relative; inset: auto; transform: none; }
+  .pb__list { max-width: 100%; }
+  .pb--overlap .pb__list { flex-wrap: wrap; }
+}

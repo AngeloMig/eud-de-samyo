@@ -6,7 +6,7 @@ const safeURL=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.pr
 const KEY='sangyo-bottle-pricing-v1',SIZE=50;
 let data,products=[],byId=new Map(),results=[],filtered=[],page=1,state,storageAvailable=true,quote=null;
 const FILTERS={category:'all',search:'',route:'all',sort:'name',brand:'all',gender:'all',type:'all',evidence:'all',benchmark:'all',profitMin:'',profitMax:'',marginMin:'',sizeMin:'',sizeMax:'',supplierSavingMin:'',pageSize:SIZE};
-const fresh=()=>({version:1,settings:{...DEFAULTS},overrides:{},filters:{...FILTERS},selected:'547293',basket:[{id:'547293',qty:1}],orderQuote:null});
+const fresh=()=>({version:2,settings:{...DEFAULTS},overrides:{},filters:{...FILTERS},selected:'547293',basket:[{id:'547293',qty:1}],orderQuote:null});
 const groups=[
  ['Dropship delivery',[
   ['shippingBase','Actual shipping: base parcel ₱',1353.99,0,1e7,'Old workbook estimate, not a live quote.'],
@@ -45,7 +45,7 @@ const groups=[
   ['apps','Apps per month ₱',0,0,1e9,'Planning input; confirm your actual subscription costs.'],
   ['otherFixed','Other direct-sales fixed costs ₱/month',0,0,1e9,'Exclude the ad budget and Shopify fee already entered.']]]
 ];
-const AFF=[['affiliateRate','Approved commission %',0,0,100],['affiliateClicks','Outbound affiliate clicks/month',0,0,1e9],['affiliateConversion','Affiliate conversion %',0,0,100],['affiliateAov','Merchant item order value ₱',0,0,1e9],['affiliateReversal','Commission reversals %',0,0,100],['affiliateAds','Affiliate ad spend/month ₱',0,0,1e9],['affiliateFixed','Affiliate-specific costs/month ₱',0,0,1e9]];
+const AFF=[['affiliateRate','CJ commission % (displayed offer)',1,0,100],['affiliateClicks','Outbound affiliate clicks/month',0,0,1e9],['affiliateConversion','Affiliate conversion %',0,0,100],['affiliateAov','Merchant item order value ₱',0,0,1e9],['affiliateReversal','Commission reversals %',0,0,100],['affiliateAds','Affiliate ad spend/month ₱',0,0,1e9],['affiliateFixed','Affiliate-specific costs/month ₱',0,0,1e9]];
 const numericMeta=[...groups.flatMap(g=>g[1]),...AFF];
 const ideas=[
  ['Full catalog, two shortlists','All 10,350 CSV items plus nine workbook-only SKUs, with Popular 100 and Niche 100 views.'],
@@ -78,8 +78,10 @@ function normalizeSettings(raw={}){
   return s;
 }
 function normalizeState(raw){
-  if(!raw||raw.version!==1||!raw.settings||typeof raw.overrides!=='object')throw Error('This is not a Sangyó bottle-calculator backup.');
+  if(!raw||![1,2].includes(raw.version)||!raw.settings||typeof raw.overrides!=='object')throw Error('This is not a Sangyó bottle-calculator backup.');
   const n=fresh();n.settings=normalizeSettings(raw.settings);
+  // Upgrade older browser saves/backups once; preserve every unrelated input.
+  if(raw.version===1)n.settings.affiliateRate=1;
   n.filters={...FILTERS};
   for(const k of Object.keys(FILTERS))if(typeof raw.filters?.[k]==='string'||typeof raw.filters?.[k]==='number')n.filters[k]=String(raw.filters[k]).slice(0,300);
   if(!['all','popular','niche'].includes(n.filters.category))n.filters.category='all';

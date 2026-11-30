@@ -8,7 +8,7 @@ export const DEFAULTS = Object.freeze({
   shippingBase:1353.99, baseKg:1, stepKg:0.5, extraShipping:350,
   packingKg:0.2, fallbackKg:0.5, customerMin:750, customerShare:50,
   freeShipping:false, freeThreshold:10000, shippingQuote:null,
-  affiliateRate:0, affiliateClicks:0, affiliateConversion:0, affiliateAov:0,
+  affiliateRate:1, affiliateClicks:0, affiliateConversion:0, affiliateAov:0,
   affiliateReversal:0, affiliateAds:0, affiliateFixed:0, confirmedCosts:false
 });
 export const round = n => Math.round((n + Number.EPSILON*Math.max(1,Math.abs(n))) * 100) / 100;

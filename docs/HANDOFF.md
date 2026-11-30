@@ -1,5 +1,80 @@
 # Handoff: Sangyo perfume theme
 
+## Trio spacing, draggable brand ribbons and 10 ribbon studies (2026-12-01)
+
+- Follow-up owner adjustment: more space above, less below. Current trio spacing
+  is **144px top / 48px bottom** on desktop and **96px / 32px** on phones,
+  replacing the initial symmetric 96px / 64px values described below. Both editor
+  defaults and the product template use the new values; top range now allows 160px.
+- Owner requested breathing room around the product-page “Start with three”
+  section. Defaults and product-template settings are now 96px top/bottom on
+  desktop, scaled to 64px on phones. Fixed the ribbon's negative-margin layout:
+  its old fixed 34px bottom margin cancelled any change to the top-padding
+  setting. Ribbon remains on the product/section seam; editor settings now
+  control actual content spacing. Browser measurements: content starts 96px / 64px
+  after the seam; 96px / 64px remains below the content grid. No layout overflow.
+  Dedicated local preview: `dev/product-trio-spacing.html#TryTrio-trio`.
+- Owner could not drag the homepage brand ribbons. Added the small progressive
+  enhancement `assets/perfume-brands.js` and an editor checkbox (default on).
+  Pointer dragging seeks the existing CSS animation; no extra autoplay loop or
+  animation dependency. Both directions and reversed note ribbon supported;
+  6px threshold retains normal clicks, completed drags suppress link navigation,
+  vertical touch gestures remain page scrolling. Arrow keys move the focused row.
+  CSS keeps hover/focus pauses and reduced-motion static wrapping lists.
+- Duplicate brand links are hidden from assistive tech and have tabindex=-1,
+  rather than inert: a visible repeated name can now open its collection without
+  adding duplicate keyboard stops. Section reloads initialize in the theme editor.
+  No Dawn files changed. Theme renders without JS using the original CSS motion.
+- New local `dev/brand-ribbons-10.html`, CSS/JS and
+  `dev/tools/build-brand-ribbon-preview.mjs`: 10 alternatives, Desktop/Phone,
+  compare-all, drag/swipe/keyboard and previous/next controls. Uses the current
+  eight homepage brand names, note words and existing owner-supplied bottle art.
+  Keep the current homepage design until the owner selects a replacement.
+- Validation: `node dev/tools/check-brand-drag.mjs` exercises both directions,
+  reverse animation, click recovery, cancellation, vertical touch intent,
+  keyboard stepping and reduced-motion guard. Browser confirmed mouse drag
+  changes the track in both directions without navigation, a normal brand click
+  opens the local collection, and all ten designs fit at 320px without page
+  overflow. Preview screenshots: `dev/screenshots/decants-2026-12-01/`.
+  Schemas pass. Existing unrelated theme-check findings remain in untouched
+  hero/product-disclosure/Dawn files. No Shopify upload/publish performed.
+
+## Calculator live discounts and homepage studies (2026-12-01)
+
+- Supersedes the old no-extra-six calculator policy below. Decant math now starts
+  from the published SOLO variant price, applying 26% to 1ml/2ml trios or 30% to
+  1ml/2ml sixes ONCE. 5ml/10ml and standalone vials have no bundle discount.
+  Optional extra promotions apply after the bundle; delivery eligibility uses
+  that final item subtotal. Current/recommended tables, monthly plans, per-bottle
+  scenarios, local preview snapshot and CSV exports share the same price basis.
+  Recommended CSVs contain solo prices, with no further 35% markup.
+- Added already-published Light Blue [190,315,505,980] and Bright Crystal
+  [245,420,705,1385] to the actual solo-price/handle map, rather than using draft
+  solver prices. Live catalogue selector is 12 scents; the default proposed
+  rotation remains 11 (excludes Oud Wood). No live products/settings changed.
+- Affiliate defaults to **1% in BOTH calculators**, matching the owner's pending
+  FragranceX/CJ offer screenshot. Labelled pending/estimated, not approved income.
+  Full-bottle dropshipping does NOT receive the decant-only trio/six discounts;
+  its manually entered promotion and shipping-sharing assumptions remain intact.
+- One-time Dec 1 decant migration and bottle backup version 1 → 2 update existing
+  saves to the new rules/rate, preserving costs, selections, quotes and overrides.
+  Later manual affiliate-rate edits continue to persist. Do not reset all storage.
+- `dev/tools/check-decant-math.mjs`: 1,320 combinations, independent fee/cost
+  reconciliation, live trio ₱925 → ₱684.50 and six × 2ml ₱2,885 → ₱2,019.50,
+  Sauvage 1ml ₱515 → ₱381.10/₱360.50, 5ml/10ml/solo exclusions, extra promos,
+  after-discount shipping boundaries, 44 bottle cases, monthly ads/fixed costs
+  once, stock duration. Bottle suite retains 144 price-target cases and all
+  10,359 SKU checks; adds default-1% commission check (20 × ₱6k × 1% = ₱1,200).
+  `check-pricing-saves.mjs` checks full inline JS syntax and upgrade preservation.
+- Local design preview requested by owner: `dev/decants-homepage-10.html` with
+  matching CSS/JS and builder `dev/tools/build-decants-homepage-preview.mjs`.
+  Ten independently selectable homepage section layouts; compare-all mode,
+  desktop/390px phone preview, purpose tabs with keyboard navigation, and local
+  builder links. Existing vial images and homepage fonts/cream/sand/ink/gold.
+  All starting prices derived from current solo prices + the corrected policies.
+  Recommended option: #2 equal cards. Homepage section remains unchanged; owner
+  has not selected a design for production. Do not publish these studies.
+
 ## Full catalog dropship and affiliate calculator (2026-11-26)
 
 - New local page: `dev/bottle-pricing.html`, linked from the decant calculator.

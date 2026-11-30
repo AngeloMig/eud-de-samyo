@@ -25,7 +25,7 @@ vm.runInContext(
   let saved={previewRec:settings.pricesUsed==='recommended'}; let useTester=settings.cheaperTesters;
   ACTIVE_IDS=settings.rotation==='proposed'?PROPOSED_IDS.slice():Object.keys(LIVE);
   DECANTS=PERFUMES.filter(p=>ACTIVE_IDS.includes(p[0]));
-  for(const c of [...COSTS,...IMPORT,...TARGETS,...PLAN,...FIXED])$(c[0]).value=c[2]==null?'':String(c[2]);
+  for(const c of [...COSTS,...IMPORT,...TARGETS,...PLAN,...FIXED,...AFF])$(c[0]).value=c[2]==null?'':String(c[2]);
   for(const c of SHIPPING)$('delivery_'+c[0]).value=String(c[2]);
   for(const [id,value] of Object.entries(settings.inputs))$(id).value=value==null?'':String(value);
   $('delivery_zone').value=settings.zone;
@@ -86,7 +86,7 @@ const quote = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""'
 for (const [mode, file] of [['recommended', 'samyo-decant-prices-recommended.csv'], ['current', 'samyo-decant-prices-current.csv']]) {
   const rows = [['Handle', 'Title', 'Option1 Name', 'Option1 Value', 'Variant Price']];
   for (const p of products.filter(p => !p.proposedAddition)) {
-    const values = mode === 'recommended' ? p.recommendedPrices.map((n,i)=>i<2?Math.ceil(n*1.35/5)*5:n) : p.livePrices;
+    const values = mode === 'recommended' ? p.recommendedPrices : p.livePrices;
     a.SIZES.forEach((ml, i) => rows.push([p.handle, i ? '' : p.title, i ? '' : 'Size', `${ml} ml`, values[i].toFixed(2)]));
   }
   writeFileSync(join(root, 'dev/pricing', file), '\uFEFF' + rows.map(r => r.map(quote).join(',')).join('\n') + '\n');

@@ -10,8 +10,8 @@
   hero and showcase make room, see perfume-brands.css); or inside their own band: the houses on an ink ribbon one way,
   a second ribbon of words (e.g. notes, in the handwritten font) the other way.
 
-  Styles: assets/perfume-brands.css. CSS-only motion (the list is rendered twice,
-  the copy hidden from assistive tech, and the track moves by exactly one copy).
+  Styles: assets/perfume-brands.css. CSS motion remains the fallback; the small
+  drag enhancement seeks the existing animation without adding a second loop.
 {%- endcomment -%}
 {%- liquid
   assign bid = 'PerfumeBrands-' | append: section.id
@@ -21,6 +21,7 @@
 -%}
 
 {{ 'perfume-brands.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-brands.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
   #{{ bid }} {
@@ -58,7 +59,7 @@
       {%- if word != blank -%}<li class="pb__item"><span class="pb__word">{{ word | escape }}</span><span class="pb__mark" aria-hidden="true">·</span></li>{%- endif -%}
     {%- endfor -%}
   {%- endcapture -%}
-  <section id="{{ bid }}" class="pb pb--ribbons{% if section.settings.ribbon_overlap %} pb--overlap{% endif %}" aria-labelledby="{{ bid }}-heading">
+  <section id="{{ bid }}" class="pb pb--ribbons{% if section.settings.ribbon_overlap %} pb--overlap{% endif %}" aria-labelledby="{{ bid }}-heading" data-pb-draggable="{{ section.settings.drag_enabled }}">
     <p class="pf-visually-hidden" id="{{ bid }}-heading">{{ section.settings.kicker | default: 'Brands' | escape }}</p>
     <div class="pb__ribbons">
       {%- if words_html != blank -%}
@@ -75,14 +76,14 @@
         <div class="pb__viewport">
           <div class="pb__track">
             <ul class="pb__list" role="list">{{ list_html }}</ul>
-            <ul class="pb__list pb__list--copy" role="list" aria-hidden="true" inert>{{ list_html }}</ul>
+            <ul class="pb__list pb__list--copy" role="list" aria-hidden="true">{{ list_html | replace: '<a ', '<a tabindex="-1" ' }}</ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 {%- else -%}
-<section id="{{ bid }}" class="pb" aria-labelledby="{{ bid }}-heading">
+<section id="{{ bid }}" class="pb" aria-labelledby="{{ bid }}-heading" data-pb-draggable="{{ section.settings.drag_enabled }}">
   <div class="pb__head">
     {%- if section.settings.kicker != blank -%}
       <p class="pb__kicker pf-kicker" id="{{ bid }}-heading">{{ section.settings.kicker | escape }}</p>
@@ -98,7 +99,7 @@
   <div class="pb__viewport">
     <div class="pb__track">
       <ul class="pb__list" role="list">{{ list_html }}</ul>
-      <ul class="pb__list pb__list--copy" role="list" aria-hidden="true" inert>{{ list_html }}</ul>
+      <ul class="pb__list pb__list--copy" role="list" aria-hidden="true">{{ list_html | replace: '<a ', '<a tabindex="-1" ' }}</ul>
     </div>
   </div>
 </section>
@@ -128,6 +129,7 @@
     { "type": "range", "id": "name_size", "label": "Name size, desktop", "min": 24, "max": 96, "step": 2, "unit": "px", "default": 56 },
     { "type": "range", "id": "name_size_mobile", "label": "Name size, mobile", "min": 20, "max": 64, "step": 2, "unit": "px", "default": 34 },
     { "type": "range", "id": "speed", "label": "One loop takes", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 45 },
+    { "type": "checkbox", "id": "drag_enabled", "label": "Drag or swipe the names", "info": "Also supports the left and right arrow keys. Links still work after a normal click.", "default": true },
     { "type": "header", "content": "Crossing ribbons" },
     { "type": "text", "id": "ribbon_words", "label": "Second ribbon words", "info": "Comma-separated, in the handwritten font, e.g. notes. Empty: one ribbon only.", "default": "bergamot, iris, vanilla, cedar, lavender, pink pepper, orange, tobacco, amber, rose" },
     { "type": "color", "id": "ribbon_color", "label": "Second ribbon colour", "default": "#D8D1C5" },

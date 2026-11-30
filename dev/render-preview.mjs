@@ -174,7 +174,7 @@ const globals = {
   settings: globalSettings,
   blogs: { journal: DEMO_BLOG },
   // PREVIEW ONLY: the vial picker page, so links to it (homepage set cards, product pages) work.
-  pages: { 'build-your-set': { url: 'vial-picker.html' } },
+  pages: { 'build-your-set': { url: '/dev/vial-picker.html' } },
   request: { design_mode: false },
   routes: {
     collections_url: '/collections',
@@ -827,6 +827,10 @@ async function renderGroupScoped(file, scope) {
   console.log('wrote dev/try-trio.html');
 }
 
+function trioPreviewProducts(pricing) {
+  return pricing.products.filter(p=>p.id!=='homme').map((p,i)=>({title:p.title,vendor:p.vendor,handle:p.handle,url:'product.html',available:true,featured_media:p.image?{preview_image:{src:'../dev/shop-images/'+p.image}}:null,variants:[1,2,5,10].map((ml,j)=>({id:99000+i*4+j,option1:ml+' ml',price:p.soloPrices[j]*100,available:true})),metafields:{}}));
+}
+
 // ---------- Decant product page (dev/product-decant.html) ----------
 // PREVIEW ONLY: Dior Homme Intense as a decant product (1, 2, 5, 10 ml at the
 // dev/decant-pricing.html prices). The page should offer only 10 ml and link the
@@ -837,19 +841,21 @@ async function renderGroupScoped(file, scope) {
     let dv = 8800;
     const proposed = decantPricing.products.find(p => p.id === 'homme');
     const sizes = [1, 2, 5, 10].map((ml, i) => [`${ml} ml`, (proposed.soloPrices||proposed.prices)[i]]);
-    const variants = sizes.map(([title, p]) => ({ id: ++dv, title, price: p * 100, available: true, options: [title], compare_at_price: null, featured_media: null }));
+    const variants = sizes.map(([title, p]) => ({ id: ++dv, title, option1: title, price: p * 100, available: true, options: [title], compare_at_price: null, featured_media: null }));
     const decant = { ...homme, handle: 'dior-homme-intense', variants, selected_or_first_available_variant: variants[0], price_min: Math.min(...(proposed.soloPrices||proposed.prices))*100, price_varies: true, has_only_default_variant: false, options_with_values: [{ name: 'Size', values: sizes.map(([t]) => ({ name: t })) }], metafields: { ...homme.metafields, samyo: {} } };
-    const dScope = { product: decant, collection: null, template: { name: 'product' }, collections: { all: { products: demoProducts } }, pages: { 'build-your-set': { url: 'vial-picker.html' } } };
+    const dScope = { product: decant, collection: null, template: { name: 'product' }, collections: { all: { products: demoProducts } }, pages: { 'build-your-set': { url: '/dev/vial-picker.html' } } };
     const dHeader = await renderGroupScoped('header-group.json', dScope);
     const productTpl = readJSON(join(root, 'templates/product.json'));
     // Solo variant prices stay higher; both set nudges return to the same base.
     for (const section of Object.values(productTpl.sections)) for (const block of Object.values(section.blocks||{})) {
-      if (block.settings && Object.hasOwn(block.settings,'six_discount')) block.settings.six_discount=26;
+      if (block.settings && Object.hasOwn(block.settings,'six_discount')) block.settings.six_discount=30;
     }
     const main = await renderSection('main-product-perfume', 'main', {}, productTpl.sections.main, {}, dScope);
     // PREVIEW ONLY: an example FragranceX offer (example.com link, not a real CJ link).
     decant.metafields.samyo = { affiliate_offers: { value: [{ size: '100 ml', url: 'https://example.com/cj-link', price: '₱10,376.98', in_stock: true }] }, retailer: { value: 'FragranceX' }, price_checked: { value: '2026-11-22' } };
     const where = await renderSection('perfume-where-to-buy', 'where', {}, { blocks: {}, block_order: [], ...productTpl.sections.where }, {}, dScope);
+    const spacedTrio = await renderSection('perfume-try-trio', 'trio', {}, productTpl.sections.trio, {}, { ...dScope, collections: { all: { products: [...trioPreviewProducts(decantPricing), decant] } } });
+    writeFileSync(join(root, 'dev/product-trio-spacing.html'), page('Sangyó trio spacing preview', `${dHeader}\n<main id="MainContent">${main}${spacedTrio}<div class="preview-next">Discover the scent</div></main>\n${footer}`, false));
     writeFileSync(join(root, 'dev/product-decant.html'), page('Sangyo decant product preview', `${dHeader}\n<main id="MainContent">${main}${where}</main>\n${footer}`, false));
     console.log('wrote dev/product-decant.html');
   }

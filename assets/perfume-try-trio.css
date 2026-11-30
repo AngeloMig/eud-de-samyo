@@ -4,10 +4,12 @@
   --ptt-sand: var(--pf-sand, #d8d1c5);
   --ptt-soft: var(--pf-ink-soft, #5e5750);
   --ptt-ease: var(--pf-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  --ptt-space-top: var(--ptt-pt);
+  --ptt-space-bottom: var(--ptt-pb);
   position: relative;
   background: var(--ptt-bg);
   color: var(--ptt-ink);
-  padding: var(--ptt-pt) 0 var(--ptt-pb);
+  padding: var(--ptt-space-top) 0 var(--ptt-space-bottom);
   overflow-x: clip;
   font-family: var(--pf-font-sans);
   font-size: 15px;
@@ -32,7 +34,9 @@
   display: flex;
   align-items: center;
   height: var(--ptt-rib-h);
-  margin: calc(-1 * (var(--ptt-pt) + var(--ptt-rib-h) / 2)) -24px 34px;
+  /* Keep the ribbon on the section boundary, then honor the editor's content
+     spacing. A fixed bottom margin previously cancelled the top-padding setting. */
+  margin: calc(-1 * (var(--ptt-space-top) + var(--ptt-rib-h) / 2)) -24px calc(var(--ptt-space-top) - var(--ptt-rib-h) / 2);
   background: var(--ptt-ribbon);
   color: var(--ptt-ribbon-text);
   white-space: nowrap;
@@ -308,6 +312,10 @@
   .ptt__tile { border-radius: 10px; }
 }
 @media (max-width: 749px) {
+  .ptt {
+    --ptt-space-top: calc(var(--ptt-pt) * 2 / 3);
+    --ptt-space-bottom: calc(var(--ptt-pb) * 2 / 3);
+  }
   .ptt__slots { gap: 8px; }
   .ptt__slot-n { font-size: 14px; }
 }

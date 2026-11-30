@@ -1,12 +1,12 @@
 {
   "cheaperTesters": false,
-  "checkedOn": "2026-11-25",
+  "checkedOn": "2026-12-01",
   "inputs": {
     "ads": 6000,
     "allow": 2,
     "apps": null,
     "box": 40,
-    "d6": 0,
+    "d6": 30,
     "deliv": 0,
     "delivery_example": 10000,
     "delivery_luzon": 178,
@@ -38,7 +38,7 @@
     "other": null,
     "packl": 0,
     "plan": 1550,
-    "rate": null,
+    "rate": 1,
     "ship": 15,
     "shop": 2,
     "tax_sales": null,
@@ -48,12 +48,13 @@
     "v10": 9,
     "v2": 7.5,
     "v5": 8,
-    "wd": 0
+    "wd": 0,
+    "d3": 26
   },
   "pricesUsed": "live",
   "rotation": "proposed",
   "scents": "avg",
   "zone": "ncr",
   "capturedCalculatorOrders": 20,
-  "description": "1000-order forecast using the current calculator costs and targets; in-set base prices; no extra six discount; Light Blue + Bright Crystal for women. The open calculator keeps its own order count."
+  "description": "1000-order forecast using saved costs and targets; published solo prices with 26% off 1ml/2ml trios and 30% off sixes, once only; Light Blue + Bright Crystal included. Other cost assumptions preserved."
 }

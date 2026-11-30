@@ -161,7 +161,7 @@
 
 <div class="kpibar" id="kpibar">
  <div class="kpis" role="region" aria-label="Live summary">
-  <a class="kpi" href="#vials"><span class="k" id="kpi-margin-k">Avg margin · existing / draft</span><b id="kpi-margin">—</b><small id="kpi-margin-s"></small></a>
+  <a class="kpi" href="#vials"><span class="k" id="kpi-margin-k">Avg margin · live prices</span><b id="kpi-margin">—</b><small id="kpi-margin-s"></small></a>
   <a class="kpi" href="#monthly"><span class="k">Try trio profit · cheapest</span><b id="kpi-trio">—</b><small id="kpi-trio-s"></small></a>
   <a class="kpi" href="#monthly"><span class="k">Break-even orders / month</span><b id="kpi-be">—</b><small id="kpi-be-s"></small></a>
   <a class="kpi" href="#monthly"><span class="k">Operating profit / month</span><b id="kpi-op">—</b><small id="kpi-op-s"></small></a>
@@ -174,7 +174,7 @@
  <p><a href="bottle-pricing.html">Full-bottle pricing & affiliate planner →</a></p>
  <h1>Decant pricing: contribution before ads and fixed overhead</h1>
  <p class="lede">Target: a <b>fully costed contribution margin inside your band (default 45–50%)</b> on every in-house decant set, after the set discount, for every possible mix of scents. Margin = (selling price − all variable order costs) ÷ selling price. Ads and fixed costs come off separately in the monthly plan. Bottle costs use the peso <b>Cost</b> column in your wholesale list dated 23 Nov 2026. Nothing here changes the live store.</p>
- <p class="sub" style="margin-top:12px">In-set base prices copied from the live trio on 25 Nov 2026. Sauvage is ₱381.10 per 1ml vial (solo ₱515). The higher solo price adjustment is already included in this base. Trios and six-vial sets use the same price per vial, with no extra six-vial discount. Optional recommended prices stay separate. The live store still showed 30% off six-vial sets when checked; only this calculator and the local previews follow the new rule.</p>
+ <p class="sub" style="margin-top:12px">Matches the live rules checked 26 Nov 2026: 26% off 1ml/2ml trios and 30% off 1ml/2ml sixes, applied once to published solo prices. Sauvage 1ml: ₱515 solo → ₱381.10 in a trio or ₱360.50 in a six. No set discount on 5ml/10ml. Recommendations use the same discount rules; this page does not change your store.</p>
  <div class="inp" id="rotation-input" style="margin-top:16px"></div>
  <p class="sub" id="rotation-note" style="margin-top:8px"></p>
  <p id="save-status" class="sub" role="status" style="font-size:12px;margin:12px 0 0">Changes save automatically in this browser.</p>
@@ -268,14 +268,14 @@
 </details>
 
 <h2 id="vials">Price of each vial: current and recommended</h2>
-<p class="how"><b>How to read this:</b> live mode shows what a customer pays per vial in its usual set: 1 and 2ml at the in-set base copied from the live trio, 5ml in a duo, and a single 10ml. Six-vial sets use the same unit base, with no further discount. Turn on the recommended-price preview to compare optional new prices.</p>
+<p class="how"><b>How to read this:</b> live mode shows the paid price per vial in its usual set: 1ml and 2ml in trios at 26% off solo prices, 5ml in a duo, and a single 10ml. Six-vial sets receive 30% off solo prices in the set and monthly tables. Turn on the recommended-price preview to compare optional new prices.</p>
 <p class="sub">One price per perfume and size, used everywhere (picker, sets, Shopify). Recommended prices are searched so that every set and every scent combination lands inside the target band after the set discount, then rounded up to ₱5 and checked again. Vial cost = perfume, vial, label and filling labour, before the order’s box, packing, fees and allowance.</p>
 <p class="legend" id="vial-legend"></p>
 <label class="pvsw"><input type="checkbox" class="pv-toggle"> <span><b>Preview the recommended prices everywhere</b> · your store does not change.</span></label>
 <p class="pvnote" id="pvnote" hidden></p>
 <div class="card tablewrap"><table id="t-vial"></table></div>
 <div class="card csv">
-  <p class="sub" style="margin:0 0 10px">Update Shopify by spreadsheet: download a CSV, change the <b>Variant Price</b> column in Excel or Google Sheets if you like, save it as CSV, then in Shopify go to <b>Products → Import</b>, choose the file and tick <b>“Overwrite products with matching handles”</b>. Only the columns in the file change. Export your products first as a backup. Both exports include existing products in the selected rotation; the two proposed additions need store products first. Recommended CSV prices for 1/2ml are solo prices (base +35%, rounded up to ₱5), not an additional discount on the base.</p>
+  <p class="sub" style="margin:0 0 10px">Update Shopify by spreadsheet: download a CSV, change the <b>Variant Price</b> column in Excel or Google Sheets if you like, save it as CSV, then in Shopify go to <b>Products → Import</b>, choose the file and tick <b>“Overwrite products with matching handles”</b>. Only the columns in the file change. Export your products first as a backup. Both exports include published products in the selected rotation, including Light Blue and Bright Crystal. Recommended CSV values are solo prices rounded up to ₱5; the live 26% / 30% set discount applies afterwards once.</p>
   <div class="bt"><button type="button" id="csv-rec">Download CSV · recommended prices</button>
   <button type="button" id="csv-cur">Download CSV · current prices</button></div>
 </div>
@@ -285,7 +285,7 @@
 <div class="card tablewrap"><table id="t-comp"></table></div>
 
 <h2>Profit per bottle</h2>
-<p class="how"><b>How to read this:</b> each cell is one full bottle poured into one size, using the selected live or recommended price mode. Bold = contribution before ads; then profit after ads and fixed overhead. The higher solo-price adjustment is already included in the in-set base; it is not deducted again.</p>
+<p class="how"><b>How to read this:</b> each cell is one full bottle poured into one size, using the selected live or recommended price mode. Bold = contribution before ads; then profit after ads and fixed overhead. For 1ml/2ml this table uses a trio with 26% off solo prices once. Set and monthly tables also model sixes at 30%.</p>
 <p class="how" id="bottle-ads-note"></p>
 <p class="sub">Sets mix different scents, so each vial carries its share of one order’s costs: a third of a trio for 1 and 2 ml, half a duo for 5 ml, a whole order for 10 ml. <b>Order share</b> = vials ÷ vials per set (the number of orders’ worth of box, fees, ads and overhead the bottle carries). Usable ml = bottle ml × (1 − transfer loss); the transfer loss is already inside the perfume cost per usable ml. Usable ml that can’t fill one more vial is charged once as leftover perfume (waste).</p>
 <div class="defs" id="bottle-defs">
@@ -308,7 +308,7 @@
 <div class="card two">
  <div>
   <div class="inp" id="mb-inputs" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-  <p class="sub" style="margin:14px 0 0;font-size:12.5px">Each vial carries its share of its usual set’s order costs: a third of a trio for 1 and 2 ml, half a duo for 5 ml, a whole order for 10 ml. Existing-price mode includes the live trio discounts; recommended-price mode has no trio discount.</p>
+  <p class="sub" style="margin:14px 0 0;font-size:12.5px">Each vial carries its share of its usual set’s order costs: a third of a trio for 1 and 2 ml, half a duo for 5 ml, a whole order for 10 ml. Both live and recommended modes apply the 26% trio discount to 1ml/2ml solo prices once.</p>
  </div>
  <div id="mb-out" aria-live="polite"></div>
 </div>
@@ -358,7 +358,7 @@
  <summary><span class="t">Full-bottle affiliate earnings (separate)</span><span class="meta">CJ · FragranceX</span></summary>
  <div class="gbody">
   <p class="how"><b>How to read this:</b> your commission on each full bottle FragranceX sells through your CJ link. It is separate from decant profit; Sangyó never holds this stock.</p>
-  <p class="sub">Earnings = FragranceX price × your commission rate. Enter the rate from your CJ account; until then nothing is assumed.</p>
+  <p class="sub">Earnings = FragranceX price × your commission rate. Default: 1%, matching your displayed FragranceX/CJ offer. Your application is pending; earnings remain estimates until approval. Edit this if your approved terms change.</p>
   <div class="inp" id="aff-in"></div>
   <div class="tablewrap" style="margin-top:12px"><table id="t-aff"></table></div>
  </div>
@@ -413,15 +413,16 @@ const WHOLESALE={
  lightblue:{cost:2607.21,item:'418217',row:7226,tester:2295.98,testerItem:'446006',testerRow:7224},
  bright:{cost:3514.12,item:'427251',row:2235,tester:2997.52,testerItem:'446759',testerRow:2233}
 };
-const DRAFT_IDS=['lightblue','bright'];
-const PROPOSED_IDS=['sauvage','homme','terre','roma','eros','y','wss','one','swy',...DRAFT_IDS];
+const DRAFT_IDS=[]; // All twelve scents now have published solo variant prices.
+const WOMEN_IDS=['lightblue','bright'];
+const PROPOSED_IDS=['sauvage','homme','terre','roma','eros','y','wss','one','swy',...WOMEN_IDS];
 let ACTIVE_IDS=PROPOSED_IDS.slice();
 // Live store prices before this review (per vial: 1 / 2 / 5 / 10 ml), set 22 Nov 2026.
-const SOLO={sauvage:[515,960,2100,3065],homme:[525,975,2125,3110],terre:[275,480,1005,1450],oud:[880,1690,3780,5560],roma:[410,750,1625,2365],eros:[265,460,950,1365],y:[490,905,1965,2870],wss:[440,800,1740,2540],one:[265,460,960,1375],swy:[440,800,1750,2545]}; // verified Shopify solo variant prices, 25 Nov 2026
-// Reverse the higher solo price ONCE to obtain the actual in-set base.
-// Six-vial sets use the same base; there is no further volume discount.
-const LIVE=Object.fromEntries(Object.entries(SOLO).map(([id,prices])=>[id,prices.map((p,i)=>i<2?(Math.round(p*100)-Math.round(p*100*.26))/100:p)]));
-const LIVE_DISCOUNTS={t1:0,s1:0,t2:0,s2:0,d5:0,x10:0}; // prices already are the in-set base
+const SOLO={sauvage:[515,960,2100,3065],homme:[525,975,2125,3110],terre:[275,480,1005,1450],oud:[880,1690,3780,5560],roma:[410,750,1625,2365],eros:[265,460,950,1365],y:[490,905,1965,2870],wss:[440,800,1740,2540],one:[265,460,960,1375],swy:[440,800,1750,2545],lightblue:[190,315,505,980],bright:[245,420,705,1385]}; // Solo variants; women's prices and bundle rules verified 26 Nov 2026
+// Always start from the undiscounted Shopify variant price. Apply one bundle
+// discount inside order(); never discount a trio-paid price for a second time.
+const LIVE=SOLO;
+const LIVE_DISCOUNTS={t1:.26,s1:.30,t2:.26,s2:.30,d5:0,x10:0};
 // What the tables use: the live store prices, or (preview) the recommended ones. The store is never changed here.
 let CURRENT=LIVE;
 const SETS=[ // [id, name, count, ml, discount key]
@@ -430,7 +431,7 @@ const SETS=[ // [id, name, count, ml, discount key]
 const SIZES=[1,2,5,10], SI={1:0,2:1,5:2,10:3};
 const KEY='samyo-decant-contribution-v1', SHARED_KEY='samyo-shared-v1';
 // Shopify product handles and titles (CSV export, shared numbers).
-const SHOP={sauvage:['dior-sauvage-eau-de-parfum','Sauvage Eau de Parfum'],homme:['dior-homme-intense','Dior Homme Intense'],terre:['hermes-terre-d-hermes-eau-de-toilette',"Terre d'Hermès Eau de Toilette"],oud:['oud-wood-eau-de-parfum','Oud Wood Eau de Parfum'],roma:['uomo-born-in-roma-eau-de-toilette','Uomo Born in Roma Eau de Toilette'],eros:['eros-eau-de-toilette','Eros Eau de Toilette'],y:['y-eau-de-parfum','Y Eau de Parfum'],wss:['wood-sage-sea-salt-cologne','Wood Sage & Sea Salt Cologne'],one:['dolce-gabbana-the-one','The One for Men Eau de Parfum'],swy:['emporio-armani-stronger-with-you-intensely','Stronger With You Intensely']};
+const SHOP={sauvage:['dior-sauvage-eau-de-parfum','Sauvage Eau de Parfum'],homme:['dior-homme-intense','Dior Homme Intense'],terre:['hermes-terre-d-hermes-eau-de-toilette',"Terre d'Hermès Eau de Toilette"],oud:['oud-wood-eau-de-parfum','Oud Wood Eau de Parfum'],roma:['uomo-born-in-roma-eau-de-toilette','Uomo Born in Roma Eau de Toilette'],eros:['eros-eau-de-toilette','Eros Eau de Toilette'],y:['y-eau-de-parfum','Y Eau de Parfum'],wss:['wood-sage-sea-salt-cologne','Wood Sage & Sea Salt Cologne'],one:['dolce-gabbana-the-one','The One for Men Eau de Parfum'],swy:['emporio-armani-stronger-with-you-intensely','Stronger With You Intensely'],lightblue:['light-blue-eau-de-toilette','Light Blue Eau de Toilette'],bright:['bright-crystal-eau-de-toilette','Bright Crystal Eau de Toilette']};
 const $=id=>document.getElementById(id);
 const peso=(n,dec)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});
 const p2=n=>peso(n,true);
@@ -462,12 +463,12 @@ const IMPORT=[
  ['ship','Import cost, % of bottle price',25,0.1,'Customs duty + VAT + fees. Work it out below, or type your own.']];
 const IMPH=[['imp_duty','Customs duty %',10,0.5],['imp_vat','VAT %',12,0.5,'Charged on order value + duty.'],['imp_fees','Fixed import fees per shipment ₱',1500,50,'Broker, handling, customs processing.'],['imp_value','Planned order value ₱',65226.74,0.01,'One regular bottle of each proposed scent: ten 100ml and one 90ml. Edit to match your shipment.']];
 const SHIPPING=[['threshold','Free standard delivery from ₱',10000,1],['ncr','NCR standard delivery ₱',85,1],['luzon','Other Luzon standard delivery ₱',178,1],['visayas','Visayas standard delivery ₱',212,1],['mindanao','Mindanao standard delivery ₱',234,1],['protection','Item protection rate %',1,0.1],['protectionExcess','Value exempt from item protection ₱',500,1]];
-const TARGETS=[['tlo','Lowest margin %',45,1],['thi','Highest margin %',50,1],['d6','Extra six-vial discount %',0,1]];
+const TARGETS=[['tlo','Lowest margin %',45,1],['thi','Highest margin %',50,1],['d3','Trio discount %',26,1],['d6','Six-vial discount %',30,1]];
 const PLAN=[['ads','Ad spend per month ₱',6000,500],['orders','Orders per month',1000,1]];
 const MIX=[['t1',40],['s1',15],['t2',20],['s2',5],['d5',12],['x10',8]];   // default set mix, % of orders (sums to 100)
 const PRESETS=[[35,45],[40,45],[45,50],[50,55]];
 const FIXED=[['plan','Shopify Basic per month ₱',1550],['apps','Apps per month ₱'],['other','Other fixed costs per month ₱ (not ads)']];
-const AFF=[['rate','CJ commission rate % (from your CJ account)']];
+const AFF=[['rate','CJ commission rate % (displayed offer)',1]];
 const BOTTLE_SET={1:['t1','Try trio',3,1,null],2:['t2','Wear trio',3,2,null],5:['d5','Signature duo',2,5,null],10:['x10','Travel ten',1,10,null]};
 const MB_DEFAULT={1:25,2:10,5:5,10:2};
 let DECANTS=PERFUMES.filter(p=>ACTIVE_IDS.includes(p[0]));
@@ -482,7 +483,9 @@ if(!saved.liveCopy20261125){
 }
 ACTIVE_IDS=saved.rotation==='proposed'?PROPOSED_IDS.slice():Object.keys(LIVE);
 DECANTS=PERFUMES.filter(p=>ACTIVE_IDS.includes(p[0]));
-if(!saved.noExtraSixDiscount){saved.previousSixDiscount=saved['in:d6'];saved['in:d6']=0;saved.noExtraSixDiscount=true;save()}
+// One-time correction of the superseded no-six-discount policy and old CJ rate.
+// Keep all costs, picks and other saved inputs; later manual affiliate edits persist.
+if(!saved.liveRules20261201){saved.beforeLiveRules20261201={six:saved['in:d6'],rate:saved['in:rate']};saved['in:d3']=26;saved['in:d6']=30;saved['in:rate']=1;saved.liveRules20261201=true;save()}
 if(!saved.twoWomenRotation){saved.rotation='proposed';saved.twoWomenRotation=true;save();ACTIVE_IDS=PROPOSED_IDS.slice();DECANTS=PERFUMES.filter(p=>ACTIVE_IDS.includes(p[0]))}
 // Switching from retail-based estimates to actual wholesale costs must not
 // apply the old wholesale discount twice. Regular bottles are the agreed base.
@@ -508,8 +511,8 @@ function field(id,label,def,step,withConfirm,hint){
 const select=(id,label,opts,val)=>`<div class="f"><label for="${id}">${label}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${v===val?' selected':''}>${t}</option>`).join('')}</select></div>`;
 const savedNum=id=>saved['in:'+id]!=null?saved['in:'+id]:'';
 
-$('rotation-input').innerHTML=select('rotation','Perfumes used in calculations',[['live','Live site · 10 scents'],['proposed','Proposed rotation · 11 scents']],saved.rotation==='proposed'?'proposed':'live');
-$('rotation-note').textContent=saved.rotation==='proposed'?'Proposed: Oud Wood removed; Light Blue EDT 100ml and Bright Crystal EDT 90ml added for women. Their base prices are draft recommendations until published.':'Exact live catalogue, including Oud Wood. The proposed 11-scent rotation is available in the selector; it has not been published.';
+$('rotation-input').innerHTML=select('rotation','Perfumes used in calculations',[['live','Live catalogue · 12 scents'],['proposed','Proposed rotation · 11 scents']],saved.rotation==='proposed'?'proposed':'live');
+$('rotation-note').textContent=saved.rotation==='proposed'?'Proposed: Oud Wood removed; Light Blue EDT 100ml and Bright Crystal EDT 90ml added for women. Both now use their published solo prices and live set discounts.':'Published 12-scent catalogue, including Oud Wood and both women’s perfumes. Choose the 11-scent rotation to exclude Oud Wood from decant stock.';
 $('rotation').addEventListener('change',()=>{saved.rotation=$('rotation').value;save();location.reload()});
 
 $('inputs').innerHTML=COSTS.map(c=>field(c[0],c[1],c[2],c[3],true,c[4])).join('');
@@ -518,11 +521,11 @@ $('import-helper').innerHTML=IMPH.map(c=>field(c[0],c[1],c[2],c[3],false,c[3+1])
 $('shipping-inputs').innerHTML=SHIPPING.map(c=>field('delivery_'+c[0],c[1],c[2],c[3],true)).join('')+select('delivery_zone','Destination for order calculations',[['ncr','NCR'],['luzon','Other Luzon'],['visayas','Visayas'],['mindanao','Mindanao']],saved.deliveryZone||'ncr')+field('delivery_example','Example item subtotal after discounts ₱',10000,1,false);
 $('delivery_zone').addEventListener('change',()=>{saved.deliveryZone=$('delivery_zone').value;save();render()});
 $('targets').innerHTML=TARGETS.map(c=>field(c[0],c[1],c[2],c[3],false)).join('');
-$('d6').value='0';$('d6').readOnly=true;$('d6').setAttribute('aria-describedby','six-discount-note');
-$('targets').insertAdjacentHTML('beforeend','<p class="hint" id="six-discount-note">Six-vial sets use the same base price per vial as trios. No additional discount.</p>');
+for(const [id,value] of [['d3',26],['d6',30]]){$(id).value=value;$(id).readOnly=true;$(id).setAttribute('aria-describedby','six-discount-note')}
+$('targets').insertAdjacentHTML('beforeend','<p class="hint" id="six-discount-note">Matches live: 26% off 1ml/2ml trios; 30% off 1ml/2ml sixes. Each applies once to solo prices. No set discount on 5ml/10ml.</p>');
 $('presets').innerHTML=PRESETS.map(([lo,hi])=>`<button type="button" data-preset="${lo},${hi}" aria-pressed="false">${lo}–${hi}%</button>`).join('');
 $('plan-inputs').innerHTML=PLAN.map(c=>field(c[0],c[1],c[2],c[3],true)).join('')
-  +select('plan_prices','Prices used in the plan',[['current','In-set base prices · no extra set discount'],['rec','Recommended prices']],saved.planPrices==='rec'?'rec':'current')
+  +select('plan_prices','Prices used in the plan',[['current','Live solo prices → 26% trios / 30% sixes'],['rec','Recommended prices']],saved.planPrices==='rec'?'rec':'current')
   +select('plan_scents','Scents in each set',[['avg','Average of every scent combination'],['cheap','Cheapest scents (lowest cost per ml)']],saved.planScents==='cheap'?'cheap':'avg');
 $('mix-inputs').innerHTML=MIX.map(([id,def])=>{const set=SETS.find(x=>x[0]===id);return field('mix_'+id,`${set[1]} %`,def,1,false,`${set[2]} × ${set[3]} ml`)}).join('');
 $('tax-inputs').innerHTML=select('vat_reg','Registration status',[['non','Not VAT-registered'],['vat','VAT-registered']],saved.vatReg==='vat'?'vat':'non')
@@ -531,11 +534,11 @@ $('tax-inputs').innerHTML=select('vat_reg','Registration status',[['non','Not VA
   +field('tax_sales','Expected yearly sales ₱',null,1000,false,'As customers pay. Blank: uses the plan’s monthly sales × 12.');
 // Fixed costs now carry a Confirmed tick: blank = incomplete, unticked = estimate.
 $('fixed').innerHTML=FIXED.map(c=>field(c[0],c[1],c[2],1,true)).join('');
-$('aff-in').innerHTML=AFF.map(c=>field(c[0],c[1],null,0.1,false)).join('');
+$('aff-in').innerHTML=AFF.map(c=>field(c[0],c[1],c[2],0.1,false)).join('');
 $('discount-inputs').innerHTML=select('discount_type','Discount type',[['percent','Percentage (%)'],['amount','Fixed amount (₱)']],saved.discountType==='amount'?'amount':'percent')+field('discount_value','Additional order discount',0,0.01,false);
 $('stock-inputs').innerHTML=field('stk_min','Reorder when ml on hand is under',20,1,false,'Open bottle + sealed bottles, in ml.');
 $('mb-inputs').innerHTML=select('mb_perfume','Perfume',DECANTS.map(p=>[p[0],p[2]]),DECANTS.some(p=>p[0]===saved.mbPerfume)?saved.mbPerfume:'sauvage')
-  +select('mb_prices','Prices',[['current','Existing / draft'],['rec','Recommended']],saved.mbPrices==='rec'?'rec':'current')
+  +select('mb_prices','Prices',[['current','Live prices'],['rec','Recommended']],saved.mbPrices==='rec'?'rec':'current')
   +SIZES.map(ml=>field('mb_'+ml,`${ml} ml vials`,MB_DEFAULT[ml],1,false)).join('');
 // Static tables with inputs: built once so typing never loses focus; only their output cells re-render.
 $('t-comp').innerHTML=`<thead><tr><th>Perfume</th><th>Competitor 1 ml ₱</th><th>Current 1 ml</th><th>Current − competitor</th><th>Recommended 1 ml</th><th>Recommended − competitor</th></tr></thead><tbody>${DECANTS.map(p=>`<tr><td><span class="brand">${p[1]}</span>${p[2]}</td><td><input id="comp_${p[0]}" type="number" inputmode="decimal" step="5" min="0" value="${esc(savedNum('comp_'+p[0]))}" placeholder="—" aria-label="Competitor price for 1 ml of ${esc(p[2])}"></td><td id="comp-cur-${p[0]}"></td><td id="comp-dc-${p[0]}"></td><td id="comp-rec-${p[0]}"></td><td id="comp-dr-${p[0]}"></td></tr>`).join('')}</tbody>`;
@@ -567,7 +570,7 @@ const opt=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
 // Blended payment rate in %: e-wallet rate + card share × (card − e-wallet). Equal rates give exactly that rate.
 function blendedFee(){const c=num('fee_card'),w=num('fee_wallet'),sh=num('fee_cardshare');return w+sh/100*(c-w)}
 function S(){return{delivery:Object.fromEntries(SHIPPING.map(c=>[c[0],num('delivery_'+c[0])])),zone:$('delivery_zone').value,wd:num('wd')/100,ship:num('ship')/100,loss:num('loss')/100,vial:{1:num('v1'),2:num('v2'),5:num('v5'),10:num('v10')},lab:num('lab'),box:num('box'),fill:num('fill'),packl:num('packl'),
-  fee:blendedFee()/100,ffee:num('ffee'),shop:num('shop')/100,allow:num('allow')/100,deliv:num('deliv'),tlo:num('tlo')/100,thi:num('thi')/100,d6:0,ads:num('ads'),orders:num('orders'),cac:num('orders')>0?num('ads')/num('orders'):0}}
+  fee:blendedFee()/100,ffee:num('ffee'),shop:num('shop')/100,allow:num('allow')/100,deliv:num('deliv'),tlo:num('tlo')/100,thi:num('thi')/100,d3:.26,d6:.30,ads:num('ads'),orders:num('orders'),cac:num('orders')>0?num('ads')/num('orders'):0}}
 const pctCosts=s=>s.fee+s.shop+s.allow;                       // charged on the selling price
 const orderCost=s=>s.box+s.packl+s.ffee+s.deliv;               // once per order
 // Cost already includes wholesale; only an explicitly entered EXTRA discount applies.
@@ -575,7 +578,7 @@ function landed(p,s){return parseFloat(bottle(p))*(1-s.wd)*(1+s.ship)}
 function perMl(p,s){const b=parseFloat(bottle(p));if(!(b>0))return null;return b*(1-s.wd)*(1+s.ship)/(p[4]*(1-s.loss))}
 const vialCost=(pm,ml,s)=>ml*pm+s.vial[ml]+s.lab+s.fill;       // per vial, before order costs
 const priced=s=>DECANTS.map(p=>({p,pm:perMl(p,s)})).filter(x=>x.pm!=null).sort((a,b)=>a.pm-b.pm);
-const discOf=(set,s)=>s.discounts&&Object.hasOwn(s.discounts,set[0])?s.discounts[set[0]]:set[4]==='d6'?s.d6:0;
+const discOf=(set,s)=>s.discounts&&Object.hasOwn(s.discounts,set[0])?s.discounts[set[0]]:['t1','t2'].includes(set[0])?s.d3:['s1','s2'].includes(set[0])?s.d6:0;
 const liveSettings=s=>({...s,discounts:LIVE_DISCOUNTS});
 const currentSettings=s=>saved.previewRec?s:liveSettings(s);
 const ceil5=x=>Math.ceil(x/5-1e-9)*5;
@@ -631,16 +634,20 @@ function renderShipping(s){
 }
 function combos(n,k){const out=[];const rec=(st,a)=>{if(a.length===k){out.push(a.slice());return}for(let i=st;i<n;i++){a.push(i);rec(i+1,a);a.pop()}};rec(0,[]);return out}
 
+// Reuse unchanged recommendations when only a picker choice/promotion changes.
+const solverCache=new Map();
 // For one size: search the order-cost share per vial (k) and target t so every set of that
 // size, every combination, after discount and ₱5 rounding, sits inside the band.
 function solveSize(ml,L,s){
+  const key=JSON.stringify([ml,L,s]);
+  if(solverCache.has(key))return solverCache.get(key);
   const sets=SETS.filter(x=>x[3]===ml && L.length>=x[2]), f=pctCosts(s), O=orderCost(s);
   const cache=sets.map(x=>combos(L.length,x[2]));
   let best=null;
   for(let t=s.tlo;t<=s.thi+1e-9;t+=0.0025){
     for(let j=0;j<=60;j++){
       const k=O*j/30; // 0 … 2 × order costs per vial
-      const prices=L.map(x=>ceil5((vialCost(x.pm,ml,s)+k)/(1-f-t)));
+      const prices=L.map(x=>ceil5((vialCost(x.pm,ml,s)+k)/((1-f-t)*(ml<=2?1-s.d3:1))));
       let lo=1,hi=-1;
       sets.forEach((set,si)=>cache[si].forEach(c=>{const r=order(set,c.map(i=>L[i]),c.map(i=>prices[i]),s);if(r.m<lo)lo=r.m;if(r.m>hi)hi=r.m}));
       const fits=lo>=s.tlo-1e-9&&hi<=s.thi+1e-9;
@@ -648,6 +655,8 @@ function solveSize(ml,L,s){
       if(!best||score<best.score) best={t,k,prices,lo,hi,fits,score};
     }
   }
+  if(solverCache.size>=16)solverCache.delete(solverCache.keys().next().value);
+  solverCache.set(key,best);
   return best;
 }
 // Largest six-vial discount (whole %) that keeps every six-vial combination in the band, with given prices.
@@ -698,25 +707,25 @@ function renderPurchase(s){
   ${s.wd?`<div class="ln"><span>Extra supplier discount · ${pc(s.wd*100)}</span><span>− ${p2(total-discounted)}</span></div>`:''}
   <div class="ln"><span>Import estimate · ${pc(s.ship*100)}<small>Uses your editable import assumption; not a supplier delivery quote.</small></span><span>${p2(discounted*s.ship)}</span></div>
   <div class="ln tot"><span>Bottles including estimated import</span><b>${p2(landedTotal)}</b></div>
-  <p class="sub" style="margin:12px 0 0">${saved.rotation==='proposed'?'Proposed 11-scent rotation.':'Live 10-scent catalogue.'} Vials, labels, packing and selling fees are added in the profit calculations.</p>`;
+  <p class="sub" style="margin:12px 0 0">${saved.rotation==='proposed'?'Proposed 11-scent rotation.':'Live 12-scent catalogue.'} Vials, labels, packing and selling fees are added in the profit calculations.</p>`;
 }
 function renderVials(s,L){
   REC={};SOLVE={};CURM=[];
   SIZES.forEach(ml=>{const r=solveSize(ml,L,s);SOLVE[ml]=r;L.forEach((x,i)=>{(REC[x.p[0]]=REC[x.p[0]]||[])[SI[ml]]=r.prices[i]})});
-  $('vial-legend').innerHTML=`<span class="mflag flag-low">▼ below ${pct(s.tlo)}</span><span class="mflag flag-in">inside ${pct(s.tlo)} – ${pct(s.thi)}</span><span class="mflag flag-high">▲ above ${pct(s.thi)}</span><span>margin at the existing or draft price</span>`;
-  $('vials').textContent=saved.previewRec?'Live prices compared with recommendations':'In-set base prices · no extra set discount';
+  $('vial-legend').innerHTML=`<span class="mflag flag-low">▼ below ${pct(s.tlo)}</span><span class="mflag flag-in">inside ${pct(s.tlo)} – ${pct(s.thi)}</span><span class="mflag flag-high">▲ above ${pct(s.thi)}</span><span>margin at the live discounted price</span>`;
+  $('vials').textContent=saved.previewRec?'Live prices compared with recommendations':'Live solo prices → 26% trios / 30% sixes';
   $('t-vial').innerHTML=`<thead><tr><th>Perfume</th><th>Wholesale bottle ₱</th><th>Perfume cost / usable ml<br><span style="font-weight:400;text-transform:none;letter-spacing:0">same at any margin</span></th>${SIZES.map(z=>`<th>${z} ml<br>${saved.previewRec?`paid live → recommended at ${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}%`:'paid price in its usual set'}</th>`).join('')}</tr></thead><tbody>${DECANTS.map(p=>{
     const pm=perMl(p,s), cur=LIVE[p[0]]||REC[p[0]],draft=DRAFT_IDS.includes(p[0]);
     if(pm==null||!cur) return `<tr><td><span class="brand">${p[1]}</span>${p[2]}<span class="src">${p[5]}</span></td><td class="na">—</td><td class="na">—</td>${SIZES.map(()=>'<td class="na">no decants</td>').join('')}</tr>`;
     const x={p,pm}, comp=opt('comp_'+p[0]);
     return `<tr><td><span class="brand">${p[1]}</span>${p[2]}${draft?'<span class="c">Proposed addition · suggested selling prices</span>':''}<span class="src">${wholesaleNote(p)}</span><a class="src" href="${p[6]}" target="_blank" rel="noopener">Product reference</a></td><td>${p2(+bottle(p))}<span class="c">${s.wd?`− ${pc(s.wd*100)} extra discount · `:''}landed ${p2(landed(p,s))}</span></td><td>${p2(pm)}</td>${SIZES.map(z=>{
-      const raw=cur[SI[z]], r=REC[p[0]][SI[z]],run=bottleRun(x,z,raw,draft?s:liveSettings(s)),c=run.r.price/BOTTLE_SET[z][2],d=r-c,m=run.r.m,b=band(m,s); CURM.push(m);
+      const raw=cur[SI[z]], rawRec=REC[p[0]][SI[z]],r=order(BOTTLE_SET[z],Array(BOTTLE_SET[z][2]).fill(x),Array(BOTTLE_SET[z][2]).fill(rawRec),s).price/BOTTLE_SET[z][2],run=bottleRun(x,z,raw,draft?s:liveSettings(s)),c=run.r.price/BOTTLE_SET[z][2],d=r-c,m=run.r.m,b=band(m,s); CURM.push(m);
       const flag=draft?`<span class="mflag flag-in">draft ${pct(m)}</span>`:b==='low'?`<span class="mflag flag-low">▼ margin ${pct(m)}</span>`:b==='high'?`<span class="mflag flag-high">▲ margin ${pct(m)}</span>`:`<span class="mflag flag-in">margin ${pct(m)}</span>`;
-      const display=saved.previewRec?`${p2(c)} → <b>${peso(r)}</b><span class="chg ${d>0?'up':d<0?'down':''}">${d>0?'+':''}${p2(d)}</span>`:`<b>${p2(c)}</b>`;
-      return `<td>${display}<span class="c">${!draft&&z<=2?`in-set base · solo ${p2(SOLO[p[0]][SI[z]])}`:'per vial in its usual set'}</span><span class="c">vial cost ${p2(vialCost(pm,z,s))}</span>${z===1&&comp!=null?`<span class="c">competitor ${peso(comp)}</span>`:''}${flag}</td>`}).join('')}</tr>`}).join('')}</tbody>`;
+      const display=saved.previewRec?`${p2(c)} → <b>${p2(r)}</b><span class="chg ${d>0?'up':d<0?'down':''}">${d>0?'+':''}${p2(d)}</span>`:`<b>${p2(c)}</b>`;
+      return `<td>${display}<span class="c">${!draft&&z<=2?`trio price · solo ${p2(SOLO[p[0]][SI[z]])}`:'per vial in its usual set'}</span><span class="c">vial cost ${p2(vialCost(pm,z,s))}</span>${z===1&&comp!=null?`<span class="c">competitor ${peso(comp)}</span>`:''}${flag}</td>`}).join('')}</tr>`}).join('')}</tbody>`;
 }
-function renderCompetitors(){
-  DECANTS.forEach(p=>{const id=p[0], comp=opt('comp_'+id), c=(LIVE[id]||REC[id])[0], r=REC[id]?REC[id][0]:null;
+function renderCompetitors(s){
+  DECANTS.forEach(p=>{const id=p[0], comp=opt('comp_'+id), c=(LIVE[id]||REC[id])[0]*(1-s.d3), r=REC[id]?REC[id][0]*(1-s.d3):null;
     const diff=v=>{if(comp==null||v==null)return '<span class="na">—</span>';const d=v-comp;return `<b class="${d>0?'low':d<0?'ok':''}">${d>0?'+':d<0?'−':''}${peso(Math.abs(d))}</b><span class="c">${d>0?'dearer':d<0?'cheaper':'same'}${comp>0&&d?` · ${Math.abs(d/comp*100).toFixed(0)}%`:''}</span>`};
     $('comp-cur-'+id).textContent=peso(c)+(DRAFT_IDS.includes(id)?' · draft':'');$('comp-rec-'+id).textContent=r==null?'—':peso(r);
     $('comp-dc-'+id).innerHTML=diff(c);$('comp-dr-'+id).innerHTML=diff(r)});
@@ -754,7 +763,7 @@ function renderInventory(s,L){
   return `<tr><td>${ml}ml vials<span class="c">${sum('vials')} vials · ${sum('share').toFixed(2)} order shares</span></td><td>${p2(revenue)}</td><td>${p2(contrib)}<span class="c">${pct(contrib/revenue)} margin</span></td><td>${p2(sum('ads'))}</td><td>${p2(sum('over'))}${tag}</td><td>${p2(sum('op'))}${tag}</td></tr>`;
  });
  $('t-inventory-profit').innerHTML=`<thead><tr><th>Sell all stock as</th><th>Sales</th><th>Profit before ads &amp; fixed costs</th><th>Ads allocation</th><th>Fixed cost allocation</th><th>Operating profit before tax</th></tr></thead><tbody>${rows.join('')}</tbody>`;
- $('inventory-profit-note').textContent=`${saved.previewRec?'Recommended prices; no trio discount':'In-set base prices, with no extra six-vial discount'}. Includes full landed bottle costs, transfer loss, leftover perfume, packaging, payment fees, Shopify fees, refund reserve, delivery and protection. ${F.missing.length?'Incomplete: these fixed costs are blank and counted as ₱0 for now: '+F.missing.join(', ')+'. ':''}Selling all stock is assumed; demand and time to sell are not predicted. Six-vial discounts and the extra Try a set discount do not apply to these scenarios.`;
+ $('inventory-profit-note').textContent=`${saved.previewRec?'Recommended solo prices with 26% off trios':'Live solo prices with 26% off trios'}. Includes full landed bottle costs, transfer loss, leftover perfume, packaging, payment fees, Shopify fees, refund reserve, delivery and protection. ${F.missing.length?'Incomplete: these fixed costs are blank and counted as ₱0 for now: '+F.missing.join(', ')+'. ':''}Selling all stock is assumed; demand and time to sell are not predicted. These bottle scenarios use trios for 1ml/2ml; sixes use 30% in the set and monthly tables. The additional Try a set promotion is not included here.`;
 }
 // Ads behind the per-bottle figures. Shown even when other inputs are incomplete; never ₱0 for "unknown".
 function renderAdsBox(s){
@@ -810,17 +819,16 @@ function renderSets(s,L){
   let rows=SETS.filter(x=>L.length>=x[2]).map(set=>{const C=rangeFor(set,L,cur,liveSettings(s)),R=rangeFor(set,L,rec,s);
     return `<tr><td>${set[1]}<span class="c">${set[2]} × ${set[3]} ml${discOf(set,s)?` · ${Math.round(discOf(set,s)*100)}% off`:''} · ${combos(L.length,set[2]).length} combinations</span></td>${cell(C)}${cell(R)}</tr>`}).join('');
   // Standalone single vials, each a whole order with a whole box.
-  const soloRecommended=(id,ml)=>ml<=2?Math.ceil(rec(id,ml)*1.35/5)*5:rec(id,ml);
+  const soloRecommended=(id,ml)=>rec(id,ml);
   const soloCurrent=(id,ml)=>SOLO[id]?.[SI[ml]]??soloRecommended(id,ml);
   rows+=[1,2,5].map(ml=>{const one=['sv','Single '+ml+' ml vial',1,ml,null];const C=rangeFor(one,L,soloCurrent,liveSettings(s)),R=rangeFor(one,L,soloRecommended,s);
     return `<tr><td>${one[1]} on its own<span class="c">solo variant price · one complete order with its own packing costs</span></td>${cell(C)}${cell(R)}</tr>`}).join('');
-  $('t-sets').innerHTML=`<thead><tr><th rowspan="2">Order</th><th colspan="3">In-set base prices (proposed additions are drafts)</th><th colspan="3">All recommended prices</th></tr><tr><th>Price</th><th>Contribution % · ₱</th><th>After ads</th><th>Price</th><th>Contribution % · ₱</th><th>After ads</th></tr></thead><tbody>${rows}</tbody>`;
+  $('t-sets').innerHTML=`<thead><tr><th rowspan="2">Order</th><th colspan="3">Live solo prices with live set discounts</th><th colspan="3">All recommended prices</th></tr><tr><th>Price</th><th>Contribution % · ₱</th><th>After ads</th><th>Price</th><th>Contribution % · ₱</th><th>After ads</th></tr></thead><tbody>${rows}</tbody>`;
   // Conflicts and alternatives
   let h='';
   SIZES.forEach(ml=>{const r=SOLVE[ml]; if(!r||r.fits) return;
-    const md=s.d6>0?maxSixDiscount(ml,L,r.prices,s):null;
-    h+=`<div class="card"><h3>${ml} ml: the band can’t hold every combination at one price per vial</h3><p class="sub" style="margin:0">Best found: margins ${pct(r.lo)} – ${pct(r.hi)}. With one consistent price per vial, the three-vial set carries a third of the box and the six-vial set a sixth, and the six has ${Math.round(s.d6*100)}% extra discount. With no extra discount, its lower cost share can push it above the target. Perfume is most of the cost at this size, so a cheap mix and a dear mix also land far apart.</p>
-    <div class="alt"><b>Practical alternatives</b>${md!=null?`• Lower the six-vial discount to <b>${md}%</b> (the most that keeps every six-vial combination in the band at these prices).<br>`:''}• Widen the target margin band slightly to include the displayed results.<br>• Narrow the scents offered at this size. Six-vial prices stay at the unit base; no extra discount is added.</div></div>`});
+    h+=`<div class="card"><h3>${ml} ml: the band can’t hold every combination at one price per vial</h3><p class="sub" style="margin:0">Best found: margins ${pct(r.lo)} – ${pct(r.hi)}. With one consistent price per vial, the three-vial set carries a third of the box and the six-vial set a sixth, and the six has ${Math.round(s.d6*100)}% off solo prices versus ${Math.round(s.d3*100)}% for trios. Their different discount and packing shares can push margins outside the target. Perfume is most of the cost at this size, so a cheap mix and a dear mix also land far apart.</p>
+    <div class="alt"><b>Practical alternatives</b>• Widen the target margin band slightly to include the displayed results.<br>• Narrow the scents offered at this size. The live 26% / 30% discounts remain fixed in this calculator.</div></div>`});
   if(SETS.some(x=>x[4]==='d6')){
     const fitsAll=SIZES.every(ml=>!SOLVE[ml]||SOLVE[ml].fits);
     if(fitsAll) h+=`<div class="card"><p class="sub" style="margin:0"><b class="ok">Every set, every combination fits ${pct(s.tlo)} – ${pct(s.thi)}</b> with one price per vial and the ${Math.round(s.d6*100)}% six-vial discount.</p></div>`;
@@ -842,7 +850,7 @@ function renderPicker(s,L){
   $('set-btns').innerHTML=SETS.map(x=>`<button type="button" data-set="${x[0]}" class="${x[0]===cur?'on':''}" aria-pressed="${x[0]===cur}">${x[1]}<small>${x[2]} × ${x[3]} ml</small></button>`).join('');
   const full=picks.length>=set[2];
   const model=currentSettings(s),setDiscount=discOf(set,model);
-  $('scent-btns').innerHTML=L.map((x,i)=>{const on=picks.some(y=>y.p===x.p),price=CURRENT[x.p[0]][SI[ml]]*(1-setDiscount);return `<button type="button" data-i="${i}" class="${on?'on':''}" ${full||on?'disabled':''}>${x.p[2]}<small>${p2(price)} per ${ml} ml · in-set base</small></button>`}).join('');
+  $('scent-btns').innerHTML=L.map((x,i)=>{const on=picks.some(y=>y.p===x.p),price=CURRENT[x.p[0]][SI[ml]]*(1-setDiscount);return `<button type="button" data-i="${i}" class="${on?'on':''}" ${full||on?'disabled':''}>${x.p[2]}<small>${p2(price)} per ${ml} ml · after set discount</small></button>`}).join('');
   const promotion={type:$('discount_type').value,value:opt('discount_value')};
   const invalid=promotion.value==null||promotion.value<0||(promotion.type==='percent'&&promotion.value>100);
   const error=$('discount-error');error.hidden=!invalid;error.textContent=invalid?(promotion.type==='percent'?'Enter a discount from 0 to 100%.':'Enter a peso discount of 0 or more.'):'';
@@ -850,8 +858,8 @@ function renderPicker(s,L){
   if(invalid){$('tray').textContent='Enter a valid discount to calculate your set.';$('sheet').textContent='Your set choices are kept while you correct the discount.';return}
   const prices=picks.map(x=>CURRENT[x.p[0]][SI[ml]]), base=order(set,picks,prices,model), r=order(set,picks,prices,model,promotion);
   let h=`<span class="k">${set[1]} · ${set[2]} × ${ml} ml</span><div style="margin-top:10px">`;
-  for(let i=0;i<set[2];i++){const x=picks[i];h+=x?`<div class="slot full"><span class="n">${i+1}</span><span>${x.p[2]}</span><span>${peso(prices[i])}</span><button type="button" data-rm="${i}" aria-label="Remove ${x.p[2]}">×</button></div>`:`<div class="slot"><span class="n">${i+1}</span><span class="e">Empty</span><span></span><span></span></div>`}
-  h+=`</div><div class="tline"><span class="s">Vials added up</span><span>${p2(r.sub)}</span></div>`;
+  for(let i=0;i<set[2];i++){const x=picks[i];h+=x?`<div class="slot full"><span class="n">${i+1}</span><span>${x.p[2]}</span><span>${p2(prices[i]*(1-setDiscount))}</span><button type="button" data-rm="${i}" aria-label="Remove ${x.p[2]}">×</button></div>`:`<div class="slot"><span class="n">${i+1}</span><span class="e">Empty</span><span></span><span></span></div>`}
+  h+=`</div><div class="tline"><span class="s">Solo prices added up</span><span>${p2(r.sub)}</span></div>`;
   if(r.off)h+=`<div class="tline"><span class="s">Set discount (${Math.round(setDiscount*100)}%)</span><span>− ${p2(r.off)}</span></div>`;
   if(r.promoOff)h+=`<div class="tline"><span class="s">Additional order discount${promotion.type==='percent'?' ('+promotion.value+'%)':''}</span><span>− ${p2(r.promoOff)}</span></div>`;
   h+=`<div class="tline tot"><span>Items after discounts</span><span>${p2(r.price)}</span></div>`;
@@ -964,7 +972,7 @@ function renderPlan(s,L){
     taxH+=tax.blocked?'':`<div class="ln tot"><span>Profit after tax${tg}</span>${both(tax.afterM,1)}</div><p class="sub" style="margin:6px 0 0;font-size:12.5px">${tax.eff==null?'Effective rate: not meaningful while operating profit is ₱0 or less.':`Taxes take ${pct(tax.eff)} of operating profit${tax.reg?' (incl. net VAT owed)':''}; profit per bottle uses this rate for its “after tax (estimate)” line.`}</p>`;
     taxH+=tax.warn.map(w=>`<p class="warn" role="alert">${w}</p>`).join('');
   }
-  $('plan-sum').innerHTML=`<span class="k">${basis==='rec'?`Recommended prices (${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}% target)`:'In-set base prices (proposed additions are drafts)'} · ${mode==='cheap'?'cheapest scents':'average of every scent combination'}</span>
+  $('plan-sum').innerHTML=`<span class="k">${basis==='rec'?`Recommended prices (${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}% target)`:'Live solo prices with live set discounts'} · ${mode==='cheap'?'cheapest scents':'average of every scent combination'}</span>
    <div class="ln"><span>Orders and vials<small>An order is a complete set, not one vial. This is your entered order count and set mix, not recorded sales.</small></span><span>${s.orders.toLocaleString('en-PH')} orders · ${rows.reduce((n,r)=>n+r.n*r.set[2],0).toLocaleString('en-PH',{maximumFractionDigits:1})} vials</span></div>
    <div class="ln"><span>Average item total per order<small>${mode==='cheap'?'Cheapest scent choices for each set':'Assumes every different-scent combination is equally likely; this can overstate sales if buyers favour cheaper scents'}</small></span><span>${p2(rev/s.orders)}</span></div>
    <div class="ln"><span>Sales a month<small>items after set discounts; delivery the customer pays only covers the courier and is left out</small></span><span>${whole(rev)}</span></div>
@@ -1028,7 +1036,7 @@ function renderBottleLife(s,L){
   return `<tr><td><span class="brand">${x.p[1]}</span>${x.p[2]}</td><td>${x.p[4]}ml / ${+usable.toFixed(2)}ml</td><td>${demand.toFixed(2)}ml</td><td><b>${months(usable,demand)}</b></td><td>${known?months(stock,demand):'Count stock above'}</td></tr>`;
  }).join('')}</tbody>`;
 }
-function renderPresets(s){document.querySelectorAll('[data-preset]').forEach(b=>{const [lo,hi]=b.dataset.preset.split(',').map(Number);b.setAttribute('aria-pressed',String(Math.round(s.tlo*1000)===lo*10&&Math.round(s.thi*1000)===hi*10))});$('targets-meta').textContent=`${pct(s.tlo)} – ${pct(s.thi)} · no extra six-vial discount`}
+function renderPresets(s){document.querySelectorAll('[data-preset]').forEach(b=>{const [lo,hi]=b.dataset.preset.split(',').map(Number);b.setAttribute('aria-pressed',String(Math.round(s.tlo*1000)===lo*10&&Math.round(s.thi*1000)===hi*10))});$('targets-meta').textContent=`${pct(s.tlo)} – ${pct(s.thi)} · 26% trios / 30% sixes`}
 function renderKpis(s,L,P){
   const put=(id,v,sub,cls)=>{const b=$('kpi-'+id);b.textContent=v;b.className=cls||'';$('kpi-'+id+'-s').textContent=sub||''};
   if(!s){['margin','trio','be','op','tax'].forEach(id=>put(id,'—','Check the inputs'));return}
@@ -1053,9 +1061,9 @@ function writeShared(s,L){
     const F=fixedStatus();
     const data={v:1,updated:new Date().toISOString(),importPct:num('ship'),wholesalePct:num('wd'),lossPct:num('loss'),
       feesPct:+(pctCosts(s)*100).toFixed(4),vial:{1:s.vial[1],2:s.vial[2],5:s.vial[5],10:s.vial[10]},label:s.lab,fillPerVial:s.fill,
-      perOrder:orderCost(s),adsPerOrder:s.cac,fixedPerMonth:fixedPerMonth(),ordersPerMonth:s.orders,setDiscount6:num('d6'),
+      perOrder:orderCost(s),adsPerOrder:s.cac,fixedPerMonth:fixedPerMonth(),ordersPerMonth:s.orders,setDiscount3:26,setDiscount6:30,
       fixedStatus:F.state,fixedPerOrder:F.perMonth/s.orders,
-      bottleCostSource:'AllFragrancesExcelList.xls / Cost (PHP) / 2026-11-23',livePricesChecked:'2026-11-25',
+      bottleCostSource:'AllFragrancesExcelList.xls / Cost (PHP) / 2026-11-23',livePricesChecked:'2026-11-26',discountPolicyChecked:'2026-11-26',
       perfumes:L.map(x=>{const raw=CURRENT[x.p[0]],model=currentSettings(s);const per=Object.fromEntries(SIZES.map(z=>{const E=bottleEcon(x,z,raw[SI[z]],model,F);return [z,{vials:E.vials,orderShare:+E.share.toFixed(4),revenue:+E.revenue.toFixed(2),leftoverMl:+E.left.toFixed(3),leftoverCost:+E.waste.toFixed(2),contribution:+E.contrib.toFixed(2),afterAds:+E.after.toFixed(2),operating:+E.op.toFixed(2)}]}));
         const prices=SIZES.map(z=>{const n=BOTTLE_SET[z][2];return order(BOTTLE_SET[z],Array(n).fill(x),Array(n).fill(raw[SI[z]]),model).price/n});
         return {id:x.p[0],brand:x.p[1],name:SHOP[x.p[0]]?SHOP[x.p[0]][1]:x.p[2],bottle:+bottle(x.p),ml:x.p[4],
@@ -1086,7 +1094,7 @@ function render(){
   // Preview: from here on every table, the picker, the plan and the summary use the recommended prices.
   if(saved.previewRec) CURRENT=Object.fromEntries(Object.entries(REC).map(([k,v])=>[k,v.slice()]));
   renderPreview(s);
-  renderCompetitors(); renderMixed(s,L); renderSets(s,L); renderPicker(s,L); renderOverhead(s,L);
+  renderCompetitors(s); renderMixed(s,L); renderSets(s,L); renderPicker(s,L); renderOverhead(s,L);
   // The plan comes before profit per bottle: the bottle table's "after tax (estimate)" uses the plan's effective rate.
   const P=renderPlan(s,L); renderBottle(s,L,P); renderInventory(s,L); renderAffiliate(); renderStock(s); renderBottleLife(s,L); renderPresets(s); renderKpis(s,L,P); writeShared(s,L);
 }
@@ -1097,10 +1105,10 @@ function renderPreview(s){
   const band=`${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}%`;
   ['plan_prices','mb_prices'].forEach(id=>{const el=$(id); if(!el)return; el.value=saved.previewRec?'rec':'current'; const o=[...el.options].find(o=>o.value==='rec'); if(o) o.textContent=`Recommended (${band})`;});
   document.body.classList.toggle('is-preview',!!saved.previewRec);
-  $('kpi-margin-k').textContent=saved.previewRec?'Avg margin · preview prices':'Avg margin · existing / draft';
+  $('kpi-margin-k').textContent=saved.previewRec?'Avg margin · preview prices':'Avg margin · live prices';
   const n=$('pvnote');
   n.hidden=!saved.previewRec;
-  if(saved.previewRec) n.innerHTML=`<b>Preview on:</b> the sets, stock summary, Try a set, mixed sizes, monthly plan and summary bar now use the <b>recommended prices for ${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}%</b>. The price table still compares existing or draft prices with recommendations. Your store prices are unchanged.`;
+  if(saved.previewRec) n.innerHTML=`<b>Preview on:</b> the sets, stock summary, Try a set, mixed sizes, monthly plan and summary bar now use the <b>recommended prices for ${Math.round(s.tlo*100)}–${Math.round(s.thi*100)}%</b>. The price table still compares live discounted prices with recommendations. Your store prices are unchanged.`;
 }
 document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('pv-toggle')){saved.previewRec=e.target.checked;save();render()}});
 // Choosing live/recommended in the monthly plan or mixed sizes flips the same preview switch, so every table moves together.
@@ -1117,7 +1125,7 @@ function shopifyCsv(useRec){
   const rows=[['Handle','Title','Option1 Name','Option1 Value','Variant Price']];
   Object.entries(SHOP).forEach(([id,[handle,title]])=>{
     if(!ACTIVE_IDS.includes(id))return;
-    const prices=useRec?REC[id]?.map((p,i)=>i<2?Math.ceil(p*1.35/5)*5:p):SOLO[id]; if(!prices)return;
+    const prices=useRec?REC[id]:SOLO[id]; if(!prices)return;
     SIZES.forEach((z,i)=>{const v=prices[SI[z]]; if(v>0) rows.push(i===0?[handle,title,'Size',z+' ml',v.toFixed(2)]:[handle,'','',z+' ml',v.toFixed(2)])});
   });
   const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
