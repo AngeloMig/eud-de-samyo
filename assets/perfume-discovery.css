@@ -380,38 +380,54 @@
   to { transform: translateY(220%); }
 }
 
-/* ---------- 2. Sticky section nav ---------- */
+/* ---------- 2. Sticky section nav ----------
+   Compact and transparent (owner 2026-12-01), like the header: the bar itself is
+   see-through and only a small frosted capsule of links floats under the header.
+   Small spaced capitals; the section on screen sits in an ink pill (fades/scales
+   in). Phones keep 44px tap targets around a smaller pill. When the links don't
+   fit: the capsule fills the width, edges fade, arrows show, drag or swipe. */
 .pdn {
-  background: var(--pdn-bg, #f3f0eb);
-  border-bottom: 1px solid rgba(38, 34, 31, 0.1);
+  --pdn-pad: 12px;
+  --pdn-glass: color-mix(in srgb, var(--pdn-bg, #f3f0eb) 84%, transparent);
+  color: var(--pf-ink, #26221f);
   display: block;
   font-family: var(--pd-sans);
+  pointer-events: none; /* the transparent bar never blocks the page; the capsule does */
   position: sticky;
   top: var(--pdn-top, 0px);
   z-index: 40;
 }
 
-/* A small carousel when the links don't fit: faded edges + arrows on the side
-   that has more (classes set by the script), drag or swipe to move. */
 .pdn__bar {
   margin: 0 auto;
   max-width: var(--pd-max);
+  padding: 8px var(--pd-gutter);
   position: relative;
 }
 
 .pdn__inner {
   --fl: 0px;
   --fr: 0px;
+  -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  backdrop-filter: saturate(1.2) blur(14px);
+  background: var(--pdn-bg, #f3f0eb);
+  background: var(--pdn-glass);
+  border: 1px solid rgba(38, 34, 31, 0.08);
+  border-radius: 30px;
+  box-shadow: 0 8px 24px -16px rgba(38, 34, 31, 0.4);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+  max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 0 var(--pd-gutter);
+  padding: 3px;
+  pointer-events: auto;
   scrollbar-width: none;
+  width: fit-content;
 }
 
-.pdn.can-prev .pdn__inner { --fl: 64px; }
-.pdn.can-next .pdn__inner { --fr: 64px; }
+.pdn.can-prev .pdn__inner { --fl: 40px; }
+.pdn.can-next .pdn__inner { --fr: 40px; }
 
 .pdn.is-dragging .pdn__inner {
   cursor: grabbing;
@@ -435,24 +451,26 @@
   padding: 0;
   pointer-events: none;
   position: absolute;
-  top: 0;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 30px;
   transition: opacity 0.25s ease, transform 0.35s var(--pd-ease);
-  width: 44px;
+  width: 40px;
   z-index: 2;
 }
 
 .pdn__arrow svg {
   fill: none;
-  height: 14px;
+  height: 12px;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.4;
-  width: 14px;
+  width: 12px;
 }
 
-.pdn__arrow--prev { background: linear-gradient(90deg, var(--pdn-bg, #f3f0eb) 55%, transparent); left: 0; transform: translateX(-6px); }
-.pdn__arrow--next { background: linear-gradient(270deg, var(--pdn-bg, #f3f0eb) 55%, transparent); right: 0; transform: translateX(6px); }
+.pdn__arrow--prev { background: linear-gradient(90deg, var(--pdn-bg, #f3f0eb) 55%, transparent); left: var(--pd-gutter); transform: translateX(-6px); }
+.pdn__arrow--next { background: linear-gradient(270deg, var(--pdn-bg, #f3f0eb) 55%, transparent); right: var(--pd-gutter); transform: translateX(6px); }
 
 .pdn.can-prev .pdn__arrow--prev,
 .pdn.can-next .pdn__arrow--next {
@@ -471,7 +489,7 @@
 
 .pdn__list {
   display: flex;
-  gap: 28px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -479,47 +497,85 @@
 }
 
 .pdn__link {
-  color: inherit;
+  border-radius: 30px;
+  color: rgba(38, 34, 31, 0.6);
   display: block;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  opacity: 0.6;
-  padding: 14px 0 12px;
+  font-size: 11px;
+  font-weight: 500;
+  isolation: isolate;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  padding: 8px var(--pdn-pad);
   position: relative;
   text-decoration: none;
   text-transform: uppercase;
-  transition: opacity 0.25s ease;
+  transition: color 0.25s ease;
+}
+
+/* Hover tint and the current pill: separate layers so only opacity/transform move. */
+.pdn__link::before,
+.pdn__link::after {
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.pdn__link::before {
+  background: rgba(38, 34, 31, 0.06);
+  transition: opacity 0.2s ease;
 }
 
 .pdn__link::after {
-  background: currentColor;
-  bottom: -1px;
-  content: '';
-  height: 2px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--pd-ease);
+  background: var(--pf-ink, #26221f);
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.4s var(--pd-ease);
 }
 
-.pdn__link:hover,
-.pdn__link.is-current {
+.pdn__link:hover {
+  color: var(--pf-ink, #26221f);
+}
+
+.pdn__link:hover::before {
   opacity: 1;
 }
 
+.pdn__link.is-current {
+  color: var(--pf-paper, #f7f5f0);
+}
+
 .pdn__link.is-current::after {
+  opacity: 1;
   transform: none;
 }
 
 .pdn__link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 2px solid #826e48;
+  outline-offset: 1px;
 }
 
 .pdn li[hidden] {
   display: none;
+}
+
+/* Phones: 44px tap targets; the pill stays small inside them. */
+@media (max-width: 749px) {
+  .pdn { --pdn-pad: 11px; }
+  .pdn__bar { padding-block: 6px; }
+  .pdn__arrow { top: 6px; bottom: 6px; }
+  .pdn__inner { padding-block: 0; }
+  .pdn__link { padding: 17px var(--pdn-pad); font-size: 10px; }
+  .pdn__link::before,
+  .pdn__link::after { inset: 8px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdn__link,
+  .pdn__link::before,
+  .pdn__link::after { transition: none; }
+  .pdn__link::after { transform: none; }
 }
 
 /* ---------- 3. Scent DNA ---------- */
@@ -705,9 +761,91 @@
   max-width: 50ch;
 }
 
-.pdna__empty {
+/* Not scored yet (owner 2026-12-01: the right half was empty): heading left, a card
+   right with the family and notes grouped by stage. */
+.pdna__split {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin: 0 auto;
   max-width: var(--pd-max);
+}
+
+.pdna__split .pd-head {
+  margin: 0;
+}
+
+.pdna__empty {
+  background: color-mix(in srgb, #fff 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pdna-ink) 10%, transparent);
+  border-radius: 16px;
+  padding: 28px 30px 24px;
+}
+
+.pdna__facts {
+  display: grid;
+  margin: 0;
+}
+
+.pdna__fact {
+  align-items: baseline;
+  border-bottom: 1px solid color-mix(in srgb, var(--pdna-ink) 10%, transparent);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 16px 0;
+}
+
+.pdna__fact:first-child {
+  padding-top: 0;
+}
+
+.pdna__fact dt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.pdna__fact dd {
+  margin: 0;
+}
+
+.pdna__fact .pd-tags {
+  gap: 6px;
+}
+
+.pdna__fact .pd-tags li {
+  font-size: 18px;
+  padding: 4px 14px 6px;
+}
+
+.pdna__pending {
+  align-items: center;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  margin: 16px 0 0;
+  opacity: 0.7;
+}
+
+.pdna__pending span {
+  background: #b8955a;
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+}
+
+@media (max-width: 989px) {
+  .pdna__split { gap: 32px; grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 749px) {
+  .pdna__empty { padding: 20px 18px 18px; }
+  .pdna__fact { gap: 8px; grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+  .pdna__fact .pd-tags li { font-size: 17px; }
 }
 
 /* ---------- 4. Fragrance journey (scroll-driven) ---------- */

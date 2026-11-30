@@ -88,7 +88,9 @@
           const row = this.querySelector('.pdn__inner');
           const r = current.getBoundingClientRect();
           const rr = row.getBoundingClientRect();
-          if (r.left < rr.left + 48 || r.right > rr.right - 48) row.scrollBy({ left: r.left + r.width / 2 - (rr.left + rr.width / 2), behavior: reduced() ? 'auto' : 'smooth' });
+          // Instant on purpose: a smooth row scroll cancels the page's smooth scroll to a
+          // section in Chrome, so a nav click stopped part-way (fixed 2026-12-01).
+          if (r.left < rr.left + 48 || r.right > rr.right - 48) row.scrollBy({ left: r.left + r.width / 2 - (rr.left + rr.width / 2), behavior: 'auto' });
         }
       };
       window.addEventListener('scroll', () => frame || (frame = requestAnimationFrame(sync)), { passive: true });

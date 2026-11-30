@@ -163,8 +163,19 @@
       requestAnimationFrame(() => this.querySelector('.pcd__close')?.focus({ preventScroll: true }));
     }
 
+    // "Once per visit" remembers WHICH vial the popup was shown for. Once that vial
+    // has left the bag (removed, or moved into a set) the next add shows it again.
     popupSeen() {
-      try { return sessionStorage.getItem('sangyo-set-popup-seen') === '1'; } catch (e) { return !!this.popSeen; }
+      try { return sessionStorage.getItem('sangyo-set-popup-seen') || ''; } catch (e) { return this.popSeen || ''; }
+    }
+
+    forgetPopup(cart) {
+      const seen = this.popupSeen();
+      const loose = (it) => String(it.variant_id) === seen && !it.properties?.Set && !it.properties?._set;
+      if (!seen || (cart.items || []).some(loose)) return;
+      this.popSeen = '';
+      this.dismissedOffers?.delete(seen); // a bag-offer dismissal goes with it
+      try { sessionStorage.removeItem('sangyo-set-popup-seen'); } catch (e) { /* optional */ }
     }
 
     async offerPopup(opener, added) {
@@ -182,8 +193,8 @@
       this.popAdded = added;
       this.pop.showModal();
       document.documentElement.style.overflow = 'hidden';
-      this.popSeen = true;
-      try { sessionStorage.setItem('sangyo-set-popup-seen', '1'); } catch (e) { /* optional */ }
+      this.popSeen = String(id);
+      try { sessionStorage.setItem('sangyo-set-popup-seen', String(id)); } catch (e) { /* optional */ }
       return true;
     }
 
@@ -228,6 +239,8 @@
       text('[data-pop-name]', name);
       text('[data-pop-save]', `Save ${money(solo - total, cur)}`);
       text('[data-pop-add-label]', `Add this trio · ${money(total, cur)}`);
+      const range = api.counts(this.offerCatalog, variant.size);
+      text('[data-pop-count]', `${range} scents in ${variant.size} ml to pick from`);
       text('[data-pop-status]', '');
       const photo = root.querySelector('[data-pop-image]');
       const src = sized(item.featured_image?.url || item.image, 600);
@@ -376,8 +389,9 @@
         }
         bySet.get(set).lines.push(item);
       });
+      this.forgetPopup(cart);
+      this.renderOffer(cart); // first: the line hints skip the vial the offer panel shows
       this.list.innerHTML = groups.map((g, i) => (g.set ? this.setCard(g, i, cart) : this.itemRow(g.item, i, cart))).join('');
-      this.renderOffer(cart);
       this.newVariant = null;
     }
 
@@ -461,12 +475,44 @@
             <output aria-live="polite">${item.quantity}</output>
             <button type="button" data-pcd-step="1" aria-label="One more">+</button>
           </div>
+          ${this.setHint(item, cart)}
         </div>
         <div class="pcd__side">
           <p class="pcd__price">${money(item.final_line_price, cart.currency)}</p>
           <button type="button" class="pcd__remove" data-pcd-remove aria-label="Remove ${esc(item.product_title)}">${TRASH}</button>
         </div>
       </li>`;
+    }
+
+    // A quiet "make it a set" link under a loose 1 ml / 2 ml vial (owner 2026-12-01).
+    // Honest about what is left to gain: a vial already at the trio price is only
+    // offered the six; one already at the six price gets nothing.
+    setHint(item, cart) {
+      const api = window.SangyoCartSetOffer;
+      const offer = this.offer;
+      const props = item.properties || {};
+      if (!api || !offer || props.Set || props._set || item.selling_plan_allocation || cart.currency !== offer.dataset.currency) return '';
+      if (this.offerSelection && !offer.hidden && this.offerSelection.item.key === item.key) return '';
+      const v = this.offerCatalog.find((c) => String(c.id) === String(item.variant_id));
+      if (!v || !['1', '2'].includes(String(v.size))) return '';
+      const trio = Number(offer.dataset.trio) || 0;
+      const six = Number(offer.dataset.six) || 0;
+      const before = Number(item.original_line_price ?? item.price * item.quantity);
+      const got = before > 0 ? Math.round(((before - Number(item.final_line_price)) / before) * 100) : 0;
+      const canTrio = trio > 0 && api.counts(this.offerCatalog, v.size) >= 3;
+      const canSix = six > 0 && api.counts(this.offerCatalog, v.size) >= 6;
+      let count;
+      let text;
+      if (canTrio && got < trio - 1) {
+        count = 3;
+        text = canSix && six > trio ? `Make it a trio or six · save ${trio}–${six}%` : `Make it a trio · save ${trio}%`;
+      } else if (canSix && got < six - 1) {
+        count = 6;
+        text = `Make it a six · ${six}% off every vial`;
+      } else return '';
+      const link = api.builderUrl(offer.dataset.builder, v, count);
+      if (!link) return '';
+      return `<a class="pcd__set-hint" href="${esc(link.href)}" data-set-hint><span aria-hidden="true">✦</span> ${esc(text)}</a>`;
     }
 
     // Use Shopify's actual paid amounts for each vial, including partial discounts.
@@ -551,6 +597,18 @@
     onListClick(e) {
       const li = e.target.closest('.pcd__item');
       if (!li) return;
+      const hint = e.target.closest('a[data-set-hint]');
+      if (hint) {
+        // Same one-time token as the offer panel: the builder moves this vial into the set.
+        const item = this.cart?.items?.find((it) => it.key === li.dataset.key);
+        if (!item || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const token = window.SangyoCartSetOffer?.remember(this.cart, { item });
+        const url = new URL(hint.href);
+        url.searchParams.delete('upgrade');
+        if (token) url.searchParams.set('upgrade', token);
+        hint.href = url.href;
+        return;
+      }
       const step = e.target.closest('[data-pcd-step]');
       if (step) return this.change(li, Number(li.dataset.qty) + Number(step.dataset.pcdStep));
       if (e.target.closest('[data-pcd-remove]')) return this.change(li, 0);

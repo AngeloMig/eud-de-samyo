@@ -35,9 +35,13 @@
       <p class="pcd-offer__pill-row"><span class="pcd-offer__pill" data-pop-save></span> <span>Every vial in your trio is {{ trio }}% off.</span></p>
       <button type="button" class="pcd-offer__build" data-pop-add><span data-pop-add-label>Add this trio</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
       <p class="pcd-pop__status" role="status" data-pop-status></p>
-      <a class="pcd-pop__own" data-offer-link href="{{ destination.url }}">Choose my own scents</a>
+      {%- comment -%} Second choice, made obvious (owner 2026-12-01): the full range in this size, counted by the script. {%- endcomment -%}
+      <a class="pcd-pop__own" data-offer-link href="{{ destination.url }}">
+        <span class="pcd-pop__own-text"><span>Or choose your own</span> <small data-pop-count></small></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      </a>
       <button type="button" class="pcd-offer__skip" data-pop-close>No thanks, view my bag</button>
-      <p class="pcd-offer__fine">Suggested: the lowest-priced scents in this size. Swap any in the builder.</p>
+      <p class="pcd-offer__fine">Suggested: the lowest-priced scents in this size. Every vial in your own trio gets the same {{ trio }}% off.</p>
     </section>
   </div>
 {%- endif -%}

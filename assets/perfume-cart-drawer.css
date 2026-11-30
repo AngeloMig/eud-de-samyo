@@ -802,6 +802,13 @@
   }
 }
 
+/* Quiet "make it a set" link under a loose 1 ml / 2 ml vial (owner 2026-12-01: subtle). */
+.pcd__set-hint { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; margin-top: 8px; color: var(--pcd-soft); font-size: 11px; line-height: 1.3; text-decoration: none; }
+.pcd__set-hint span { color: #a8874f; font-size: 10px; }
+.pcd__set-hint:hover { color: var(--pcd-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pcd__set-hint:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+@media (max-width: 749px) { .pcd__set-hint { min-height: 44px; margin-top: 0; } }
+
 /* Build a set & save: "Vial slots" (owner choice 2026-12-01) with vial outlines and
    the price pill. In the bag (scrolls with the items, Checkout stays available) and in
    the add-to-bag popup (.pcd-pop, outside .pcd, so it repeats the tokens it needs). */
@@ -890,7 +897,13 @@
 .pcd-pop__offer .pcd-offer__build[disabled] { opacity: .6; cursor: progress; }
 .pcd-pop__status { margin: 6px 0 0; color: #8a3b2e; font-size: 11px; }
 .pcd-pop__status:empty { display: none; }
-.pcd-pop__own { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; color: var(--pcd-ink); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+/* The second choice: an outlined button, as visible as the first, with the range size. */
+.pcd-pop__own { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; margin-top: 8px; padding: 9px 16px; border: 1px solid var(--pcd-ink); border-radius: 4px; background: #fff; color: var(--pcd-ink); text-decoration: none; transition: transform .35s var(--pcd-ease), background-color .2s ease; }
+.pcd-pop__own-text { display: grid; gap: 2px; font-size: 12px; font-weight: 500; line-height: 1.3; }
+.pcd-pop__own-text small { color: var(--pcd-soft); font-size: 10px; font-weight: 400; }
+.pcd-pop__own-text small:empty { display: none; }
+@media (hover: hover) { .pcd-pop__own:hover { background: #faf8f4; transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .pcd-pop__own { transition: none; } .pcd-pop__own:hover { transform: none; } }
 .pcd-pop :is(button, a):focus-visible { outline: 2px solid #826e48; outline-offset: 3px; }
 @keyframes pcd-pop-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 @keyframes pcd-sheet-in { from { transform: translateY(100%); } }

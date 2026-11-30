@@ -1,5 +1,48 @@
 # Handoff: Sangyo perfume theme
 
+## Product page nav, Scent DNA, popup fixes, bag hint (2026-12-01)
+
+- **Section nav** (`assets/perfume-discovery.css` §2): owner asked for compact,
+  on-brand and then transparent. The bar is now see-through (pointer-events: none)
+  with one floating frosted capsule of links (pointer-events: auto), like the
+  header's floating boxes. 11px spaced caps; current section = ink pill (::after,
+  opacity/transform), hover = faint tint (::before). Phones: 44px links, pill
+  inset. Bar ~51px incl. 8px padding (was a 42px full-width bar).
+  `assets/perfume-discovery.js`: the current-link nudge of the nav row is now
+  instant; a smooth row scroll could cancel the page's smooth scroll to a section
+  in Chrome. Verified clicks land at section top − `--pd-offset`.
+- **Scent DNA, not scored yet** (`sections/perfume-scent-dna.liquid`): the right half
+  was empty and the intro talked about colours that aren't there. Now a two-column
+  `.pdna__split`: heading + `empty_intro` (new setting) left, a card right with
+  Family / Opening / Heart / Dry-down rows (labels are settings) and a gold-dot
+  “not scored yet” note. Only listed notes; no scores implied. Scored state unchanged.
+- **Popup “didn't show again” after delete + re-add**: “Once per visit” now stores
+  WHICH vial it was shown for (`sangyo-set-popup-seen` = variant id) and
+  `forgetPopup()` clears it (and that vial's bag-offer dismissal) once the vial has
+  left the bag. Verified: first add → popup; second add while in bag → none;
+  delete then add → popup.
+- **Bag line hint** (owner: “subtle as possible”): `setHint()` adds one small link
+  under each loose 1 ml/2 ml line: “✦ Make it a trio or six · save 26–30%”; a line
+  already at ~26% (e.g. a trio in the bag triggered the automatic discount) only
+  gets “Make it a six · 30% off every vial”; ~30% gets nothing; the line the offer
+  panel covers gets none. Opens the builder with the same upgrade token.
+  `render()` now runs `renderOffer()` before building the list.
+- **Decant pop-up** (`sections/perfume-decant-pop.liquid` + CSS) restyled to match
+  the set popup: sand photo panel left, cream offer right, “from ₱518” on one line,
+  green “Save 26%” pill, full-width ink button, new “Not now” (`dismiss_label`)
+  close button; bottom sheet on phones; brand sans font set explicitly.
+  New local check page `dev/decant-pop-check.html` (rendered by
+  `dev/render-preview.mjs`, which also gained a `money_without_trailing_zeros` mock).
+- **Drawer “not aligned” screenshot**: locally at the same 528px width the panel is
+  10px from both edges (the ≤989px rule, also in the last commit). The owner's
+  screenshot (440px panel, 30px gaps) looks like the live store running older
+  theme files; re-check there after the next push.
+- Theme check 15 pre-existing; schemas OK; `check-cart-set-offer.mjs` passes.
+- Follow-up: in the set popup, “Choose my own scents” is now an outlined
+  full-width second button, “Or choose your own · N scents in 1 ml to pick from”
+  (N = `SangyoCartSetOffer.counts` for that size, from the offer catalog; 11 in the
+  demo data). Fine print now says every vial in their own trio gets the same %.
+
 ## Popup = photo + ready-made trio; sticky header fix (2026-12-01)
 
 - Owner combined popup studies #2 (photo left) and #7 (mini picker) and asked to

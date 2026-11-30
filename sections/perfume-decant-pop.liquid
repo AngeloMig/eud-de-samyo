@@ -71,19 +71,21 @@
       <button type="button" class="pdp__x" data-pdp-close aria-label="{{ section.settings.close_label | escape }}">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <div class="pdp__copy">
-        {%- if section.settings.kicker != blank -%}<p class="pdp__k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
-        <h2 class="pdp__h" id="Pdp-{{ section.id }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
-        <p class="pdp__price"><small>{{ section.settings.from_label | escape }}</small> {{ price }}</p>
-        <p class="pdp__note">{{ section.settings.note | escape }}{% if off > 0 %} <span class="pdp__save">{{ section.settings.save_label | replace: '[percent]', off | append: '%' | escape }}</span>{% endif %}</p>
-        <a class="pdp__btn" href="{{ url }}?set={{ count }}x{{ size }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>
-      </div>
+      {%- comment -%} Same look as the add-to-bag set popup (owner 2026-12-01): photo panel left, cream offer right. {%- endcomment -%}
       <div class="pdp__media">
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', alt: '', class: 'pdp__img' }}
         {%- else -%}
           <img class="pdp__img" src="{{ 'sample-decant-set.webp' | asset_url }}" width="631" height="700" alt="" loading="lazy">
         {%- endif -%}
+      </div>
+      <div class="pdp__copy">
+        {%- if section.settings.kicker != blank -%}<p class="pdp__k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+        <h2 class="pdp__h" id="Pdp-{{ section.id }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
+        <p class="pdp__price"><span class="pdp__from">{{ section.settings.from_label | escape }}</span> <strong>{{ price }}</strong></p>
+        <p class="pdp__note">{% if off > 0 %}<span class="pdp__save">{{ section.settings.save_label | replace: '[percent]', off | append: '%' | escape }}</span> {% endif %}<span>{{ section.settings.note | escape }}</span></p>
+        <a class="pdp__btn" href="{{ url }}?set={{ count }}x{{ size }}"><span>{{ section.settings.button_label | escape }}</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        {%- if section.settings.dismiss_label != blank -%}<button type="button" class="pdp__skip" data-pdp-close>{{ section.settings.dismiss_label | escape }}</button>{%- endif -%}
       </div>
     </div>
     <button type="button" class="pdp__fab" data-pdp-open aria-haspopup="dialog" hidden>
@@ -119,6 +121,7 @@
     { "type": "text", "id": "note", "label": "Line under the price", "default": "3 × 1 ml, poured from authentic bottles." },
     { "type": "text", "id": "save_label", "label": "Saving tag", "default": "Save [percent]" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Build your trio" },
+    { "type": "text", "id": "dismiss_label", "label": "Second button (closes)", "info": "Empty hides it.", "default": "Not now" },
     { "type": "text", "id": "fab_label", "label": "Floating button", "default": "Try 3 scents · from [price]" },
     { "type": "text", "id": "close_label", "label": "Close (screen readers)", "default": "Close" },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty: the built-in vials photo." }

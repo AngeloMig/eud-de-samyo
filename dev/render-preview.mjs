@@ -72,6 +72,7 @@ engine.registerFilter('color_darken', (hex, amt) => { const [h, s, l] = hexToHsl
 engine.registerFilter('color_lighten', (hex, amt) => { const [h, s, l] = hexToHsl(hex); return hslToHex(h, s, Math.min(100, l + amt)); });
 engine.registerFilter('money', (cents) => `₱${(Number(cents) / 100).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`);
 engine.registerFilter('money_without_currency', (cents) => (Number(cents) / 100).toLocaleString('en-PH', { minimumFractionDigits: 2 }));
+engine.registerFilter('money_without_trailing_zeros', (cents) => `₱${(Number(cents) / 100).toLocaleString('en-PH', { maximumFractionDigits: 2 })}`);
 
 // {% style %} -> <style>, {% schema %} -> nothing
 engine.registerTag('style', {
@@ -839,6 +840,13 @@ async function renderGroupScoped(file, scope) {
   const fixture = page('Sangyó · actual cart set offer check', `${qaHeader}<main id="MainContent"><div style="padding:100px 24px 24px;font:14px var(--pf-font-sans)"><p>Local test of the actual theme drawer and builder. No live cart or checkout.</p><button type="button" data-qa-reset style="min-height:44px">Start with two Sauvage 1ml vials</button> <button type="button" data-cart-drawer-open style="min-height:44px">Open bag</button> <button type="button" data-qa-add="1 ml" style="min-height:44px">Add Sauvage 1 ml (product page)</button> <button type="button" data-qa-add="2 ml" style="min-height:44px">Add Sauvage 2 ml</button> <button type="button" data-qa-add="5 ml" style="min-height:44px">Add Sauvage 5 ml</button></div>${vParts.join('\n')}</main>`, false)
     .replace('</head>', `<script type="application/json" id="qa-variants">${JSON.stringify(qaVariants)}</script><script src="cart-set-offer-check.js"></script></head>`);
   writeFileSync(join(root, 'dev/cart-set-offer-check.html'), fixture);
+
+  // Decant pop-up check: the real footer pop-up priced from the decant demo catalogue
+  // (the other previews have no 1 ml variants, so the pop-up hides itself there).
+  const dpScope = { ...vScope, template: { name: 'product', suffix: '' } };
+  const dpop = await renderSection('perfume-decant-pop', 'decant_pop', {}, footerGroupPreview.sections.decant_pop, {}, dpScope);
+  writeFileSync(join(root, 'dev/decant-pop-check.html'), page('Sangyó · decant pop-up check', `${vHeader}<main id="MainContent"><div style="padding:120px 24px;font:14px var(--pf-font-sans)"><p>Local check of the decant pop-up. It opens after its delay, or:</p><button type="button" onclick="document.querySelector('[data-pdp-open]').hidden=false;document.querySelector('[data-pdp-open]').click()" style="min-height:44px">Open the pop-up now</button></div></main>${dpop}`, false));
+  console.log('wrote dev/decant-pop-check.html');
 
   // Trio takes SOLO variant prices and applies the set adjustment exactly once.
   const trioProducts = vProducts.map((p, i) => ({ ...p, variants: p.variants.map((v, j) => j === 0 ? v : { ...v, price: Math.round((decantPricing.products[i].soloPrices || decantPricing.products[i].prices)[j - 1] * 100) }) }));
