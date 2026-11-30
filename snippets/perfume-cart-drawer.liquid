@@ -19,8 +19,11 @@
     ship_text ([amount] is replaced), ship_done.
   - gift_label: the gift-message toggle (blank hides it).
   - trust: up to three reassurances, one per line; help: a line under them.
+  - offer_enabled, offer_page, offer_products, offer_trio, offer_six: Build a set & save.
+  - offer_popup: 'once' / 'every' / 'off', the add-to-bag popup with the same offer.
 {%- endcomment -%}
 {{ 'perfume-cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-cart-set-offer.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'perfume-cart-drawer.js' | asset_url }}" defer="defer"></script>
 {%- if template.name == 'cart' -%}
   {%- comment -%} Decant sets stay whole on the cart page too (assets/perfume-cart-sets.js). {%- endcomment -%}
@@ -33,6 +36,7 @@
   data-cart-url="{{ routes.cart_url }}"
   data-change-url="{{ routes.cart_change_url }}"
   data-update-url="{{ routes.cart_update_url }}"
+  data-add-url="{{ routes.cart_add_url }}"
   data-ship-threshold="{{ ship_threshold | default: 0 }}"
   data-ship-text="{{ ship_text | default: '[amount] away from free delivery' | escape }}"
   data-ship-done="{{ ship_done | default: 'Free delivery unlocked' | escape }}"
@@ -67,7 +71,11 @@
     {%- endif -%}
 
     <div class="pcd__body" data-pcd-body>
+      <p class="pcd__notice" data-pcd-notice role="status" hidden></p>
       <ul class="pcd__items" role="list" data-pcd-items></ul>
+      {%- if offer_enabled -%}
+        {%- render 'perfume-cart-set-offer', builder_page: offer_page, products: offer_products, trio_discount: offer_trio, six_discount: offer_six, context: 'drawer' -%}
+      {%- endif -%}
       <div class="pcd__empty" data-pcd-empty hidden>
         <svg class="pcd__empty-bag" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 26H12z"/><path d="M18 16v-3a6 6 0 0 1 12 0v3"/></svg>
         <p class="pcd__empty-text">{{ empty_text | default: 'Your bag is empty' | escape }}</p>
@@ -128,3 +136,15 @@
     <p class="pf-visually-hidden" role="status" data-pcd-status></p>
   </div>
 </perfume-cart-drawer>
+{%- comment -%}
+  Add-to-bag popup (owner idea 2026-12-01): after adding an eligible loose 1 ml / 2 ml
+  vial, a ready-made trio offer opens first (snippets/perfume-cart-set-popup.liquid);
+  closing it opens the bag with the Vial slots offer inside.
+  Outside <perfume-cart-drawer> because the closed drawer is inert. offer_popup:
+  'once' (per visit), 'every' or 'off'.
+{%- endcomment -%}
+{%- if offer_enabled and offer_popup != 'off' -%}
+  <dialog class="pcd-pop" id="PerfumeSetPopup" aria-labelledby="PerfumeSetPopupTitle" data-pcd-pop data-frequency="{{ offer_popup | default: 'once' }}">
+    {%- render 'perfume-cart-set-popup', builder_page: offer_page, trio_discount: offer_trio -%}
+  </dialog>
+{%- endif -%}

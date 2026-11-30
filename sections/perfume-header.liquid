@@ -372,8 +372,10 @@
     assign d_gift = section.settings.drawer_gift_label
     assign d_trust = section.settings.drawer_trust
     assign d_help = section.settings.drawer_help
+    assign d_offer_page = section.settings.drawer_set_offer_page | default: pages['build-your-set']
+    assign d_offer_products = section.settings.drawer_set_offer_collection.products | default: collections.all.products
   -%}
-  {%- render 'perfume-cart-drawer', title: d_title, note: d_note, empty_text: d_empty, empty_label: d_empty_label, empty_url: d_empty_url, ship_threshold: d_ship, ship_text: d_ship_text, ship_done: d_ship_done, gift_label: d_gift, trust: d_trust, help: d_help -%}
+  {%- render 'perfume-cart-drawer', title: d_title, note: d_note, empty_text: d_empty, empty_label: d_empty_label, empty_url: d_empty_url, ship_threshold: d_ship, ship_text: d_ship_text, ship_done: d_ship_done, gift_label: d_gift, trust: d_trust, help: d_help, offer_enabled: section.settings.drawer_set_offer, offer_page: d_offer_page, offer_products: d_offer_products, offer_trio: section.settings.drawer_set_offer_trio, offer_six: section.settings.drawer_set_offer_six, offer_popup: section.settings.drawer_set_popup -%}
 {%- endif -%}
 
 {% schema %}
@@ -468,6 +470,12 @@
 
     { "type": "header", "content": "Cart drawer" },
     { "type": "checkbox", "id": "cart_drawer", "label": "Open the bag in a drawer", "info": "The Bag and Add to bag (Perfume showcase: After adding = Open the cart drawer) slide it in. Off: the Bag goes to the cart page.", "default": true },
+    { "type": "checkbox", "id": "drawer_set_offer", "label": "Show Build a set & save", "default": true },
+    { "type": "select", "id": "drawer_set_popup", "label": "Set offer popup after Add to bag", "info": "After adding a 1ml/2ml vial, show the offer in a popup first; closing it opens the bag.", "options": [ { "value": "once", "label": "Once per visit" }, { "value": "every", "label": "After every eligible add" }, { "value": "off", "label": "Off" } ], "default": "once" },
+    { "type": "page", "id": "drawer_set_offer_page", "label": "Set builder page", "info": "Defaults to build-your-set. Choose a page using the decant builder template." },
+    { "type": "collection", "id": "drawer_set_offer_collection", "label": "Eligible decant collection", "info": "Match the builder and your automatic discount rules. Blank uses all products. Only available 1ml/2ml variants are offered." },
+    { "type": "range", "id": "drawer_set_offer_trio", "label": "Trio discount", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 26, "info": "Display only: must match the builder and Shopify automatic discount." },
+    { "type": "range", "id": "drawer_set_offer_six", "label": "Six-vial discount", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30, "info": "Display only: must match the builder and Shopify automatic discount." },
     { "type": "text", "id": "drawer_title", "label": "Title", "default": "Your bag" },
     { "type": "text", "id": "drawer_note", "label": "Note under the subtotal", "default": "Shipping and taxes are worked out at checkout." },
     { "type": "text", "id": "drawer_empty", "label": "Empty bag text", "default": "Your bag is empty" },

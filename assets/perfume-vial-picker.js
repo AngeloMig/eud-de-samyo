@@ -281,7 +281,7 @@
       const set = current();
       const count = parseInt(set.dataset.count, 10) || 1;
       const size = set.dataset.size;
-      if (picks.length < count) return;
+      if (picks.length < count || submit.disabled) return;
       // One line per perfume (same perfume twice = quantity 2), all marked with this set.
       // Visible on the order: "Set: Try trio · 3 × 1 ml". Hidden (_set): which set,
       // so two trios in one cart stay apart.
@@ -303,6 +303,11 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.description || data.message || '');
+        // Only replace the original loose vial AFTER the set was accepted.
+        const upgrade = new URLSearchParams(location.search).get('upgrade');
+        const notice = await window.SangyoCartSetOffer?.finish(upgrade, items, {
+          cart: root.dataset.cart || '/cart', change: root.dataset.cartChange || '/cart/change',
+        }) || '';
         // Same as every other Add to bag in the theme: tell the header, then open the
         // cart drawer. Without the drawer (turned off in the header), go to the cart page.
         if (typeof window.publish === 'function' && window.PUB_SUB_EVENTS?.cartUpdate) {
@@ -311,8 +316,8 @@
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
         if (document.querySelector('perfume-cart-drawer')) {
           const first = (data.items || [])[0] || {};
-          document.dispatchEvent(new CustomEvent('perfume:cart-open', { detail: { variant_id: first.variant_id || first.id } }));
-          statusEl.textContent = t('Added') || 'Added to your bag.';
+          document.dispatchEvent(new CustomEvent('perfume:cart-open', { detail: { variant_id: first.variant_id || first.id, notice } }));
+          statusEl.textContent = notice || t('Added') || 'Added to your bag.';
           submit.disabled = false;
         } else {
           location.href = root.dataset.cart || '/cart';

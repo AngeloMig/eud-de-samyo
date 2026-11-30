@@ -1,0 +1,70 @@
+{%- comment -%}
+  Build a set & save, "Vial slots" design (owner choice 2026-12-01): the added vial
+  fills slot one; the empty slots are vial outlines that open the set builder. The
+  price pill shows the saving on this vial. Copy says each vial in the set gets the
+  discount (never "+ X%", which reads as stacking).
+
+  Rendered inside the bag by snippets/perfume-cart-drawer.liquid, hidden until the
+  drawer script finds an eligible loose 1 ml / 2 ml vial. Carries the catalog JSON
+  (also read by the add-to-bag popup, snippets/perfume-cart-set-popup.liquid).
+  Filled in by assets/perfume-cart-drawer.js; eligibility in assets/perfume-cart-set-offer.js.
+{%- endcomment -%}
+{%- liquid
+  assign destination = builder_page | default: pages['build-your-set']
+  assign pool = products | default: collections.all.products
+  assign trio = trio_discount | default: 26
+  assign six = six_discount | default: 30
+  assign where = context | default: 'drawer'
+-%}
+{%- if destination.url != blank -%}
+  <section class="pcd-offer pcd-offer--{{ where }}" aria-labelledby="CartSetOfferTitle-{{ where }}" data-pcd-offer data-count="3"
+    {% if where == 'drawer' %}hidden{% endif %}
+    data-builder="{{ destination.url }}" data-trio="{{ trio }}" data-six="{{ six }}"
+    data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
+    <h3 id="CartSetOfferTitle-{{ where }}">Your <span data-offer-scent>scent</span>, <em>plus <span data-offer-more>2 more</span>.</em></h3>
+    <button class="pcd-offer__dismiss" type="button" aria-label="Dismiss set offer" data-offer-dismiss>
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+    </button>
+    <ol class="pcd-offer__slots" aria-label="Your set">
+      <li class="pcd-offer__slot is-filled"><img data-offer-image alt="" width="40" height="40" hidden><span data-offer-short></span></li>
+      {%- for i in (2..6) -%}
+        <li class="pcd-offer__slot"><a data-offer-link href="{{ destination.url }}" aria-label="Choose scent {{ i }} in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li>
+      {%- endfor -%}
+    </ol>
+    <fieldset class="pcd-offer__seg">
+      <legend class="pf-visually-hidden">Choose your set</legend>
+      <label><input type="radio" name="cart-set-offer-{{ where }}" value="3" checked><span><span data-offer-name="3">Try trio</span> <b>{{ trio }}% off</b></span></label>
+      <label><input type="radio" name="cart-set-offer-{{ where }}" value="6"><span><span data-offer-name="6">Discovery six</span> <b>{{ six }}% off</b></span></label>
+    </fieldset>
+    <div class="pcd-offer__price" aria-live="polite" aria-atomic="true">
+      <p><span data-offer-description></span><span><s data-offer-original></s> <strong data-offer-paid></strong></span></p>
+      <p class="pcd-offer__pill-row"><span class="pcd-offer__pill" data-offer-saving></span> <span>Every vial in your set is <span data-offer-pct>{{ trio }}%</span> off.</span></p>
+    </div>
+    <a class="pcd-offer__build" data-offer-build data-offer-link href="{{ destination.url }}"><span>Choose <span data-offer-more>2 more</span> scents</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <p class="pcd-offer__fine">Your scent is preselected. Your set total depends on the scents you pick.</p>
+    {%- if where == 'drawer' -%}
+    <script type="application/json" data-offer-catalog>[
+      {%- assign comma = '' -%}
+      {%- for perfume in pool -%}
+        {%- for variant in perfume.variants -%}
+          {%- unless variant.available -%}{%- continue -%}{%- endunless -%}
+          {%- assign size = '' -%}
+          {%- for option in variant.options -%}
+            {%- assign normalized = option | downcase | remove: ' ' -%}
+            {%- if normalized == '1ml' -%}{%- assign size = '1' -%}{%- break -%}{%- endif -%}
+            {%- if normalized == '2ml' -%}{%- assign size = '2' -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if size == '' -%}{%- continue -%}{%- endif -%}
+          {%- assign img = '' -%}
+          {%- if perfume.featured_image -%}{%- assign img = perfume.featured_image | image_url: width: 160 | append: '' -%}{%- endif -%}
+          {{- comma -}}{"id":{{ variant.id | json }},"price":{{ variant.price | json }},"size":{{ size | json }},"handle":{{ perfume.handle | json }},"title":{{ perfume.title | json }},"vendor":{{ perfume.vendor | json }},"image":{{ img | json }}}
+          {%- assign comma = ',' -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    ]</script>
+    {%- endif -%}
+  </section>
+{%- endif -%}

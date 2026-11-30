@@ -80,7 +80,7 @@
   })();
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
-<link rel="stylesheet" href="../assets/perfume-header.css?v=1795669639787">
+<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796071444034">
 <script src="../assets/perfume-header.js?v=1795662233480" defer="defer"></script><style>#PerfumeHeader-header {
     --ph-logo-w: 96px;
     --ph-logo-size: 34px;
@@ -216,13 +216,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
       </button>
     </nav>
   </div>
-</perfume-header><link rel="stylesheet" href="../assets/perfume-cart-drawer.css?v=1795688932984">
-<script src="../assets/perfume-cart-drawer.js?v=1795683884410" defer="defer"></script><perfume-cart-drawer
+</perfume-header><link rel="stylesheet" href="../assets/perfume-cart-drawer.css?v=1796071444035">
+<script src="../assets/perfume-cart-set-offer.js?v=1796067681833" defer="defer"></script>
+<script src="../assets/perfume-cart-drawer.js?v=1796071256708" defer="defer"></script><perfume-cart-drawer
   class="pcd"
   id="PerfumeCartDrawer"
   data-cart-url="/cart"
   data-change-url="/cart/change"
   data-update-url="/cart/update"
+  data-add-url="/cart/add"
   data-ship-threshold="10000"
   data-ship-text="[amount] away from free standard delivery after discounts"
   data-ship-done="Free standard delivery unlocked after discounts"
@@ -251,8 +253,43 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
           </span>
         </div>
       </div><div class="pcd__body" data-pcd-body>
-      <ul class="pcd__items" role="list" data-pcd-items></ul>
-      <div class="pcd__empty" data-pcd-empty hidden>
+      <p class="pcd__notice" data-pcd-notice role="status" hidden></p>
+      <ul class="pcd__items" role="list" data-pcd-items></ul><section class="pcd-offer pcd-offer--drawer" aria-labelledby="CartSetOfferTitle-drawer" data-pcd-offer data-count="3"
+    hidden
+    data-builder="/dev/vial-picker.html" data-trio="26" data-six="30"
+    data-currency="PHP">
+    <h3 id="CartSetOfferTitle-drawer">Your <span data-offer-scent>scent</span>, <em>plus <span data-offer-more>2 more</span>.</em></h3>
+    <button class="pcd-offer__dismiss" type="button" aria-label="Dismiss set offer" data-offer-dismiss>
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+    </button>
+    <ol class="pcd-offer__slots" aria-label="Your set">
+      <li class="pcd-offer__slot is-filled"><img data-offer-image alt="" width="40" height="40" hidden><span data-offer-short></span></li><li class="pcd-offer__slot"><a data-offer-link href="/dev/vial-picker.html" aria-label="Choose scent 2 in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li><li class="pcd-offer__slot"><a data-offer-link href="/dev/vial-picker.html" aria-label="Choose scent 3 in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li><li class="pcd-offer__slot"><a data-offer-link href="/dev/vial-picker.html" aria-label="Choose scent 4 in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li><li class="pcd-offer__slot"><a data-offer-link href="/dev/vial-picker.html" aria-label="Choose scent 5 in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li><li class="pcd-offer__slot"><a data-offer-link href="/dev/vial-picker.html" aria-label="Choose scent 6 in the set builder">
+          <svg class="pcd-offer__vial" viewBox="0 0 24 56" width="18" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8.5" y="2" width="7" height="8" rx="1.5"/><rect x="5" y="10" width="14" height="43" rx="3"/></svg>
+          <span class="pcd-offer__plus" aria-hidden="true">+</span>
+        </a></li></ol>
+    <fieldset class="pcd-offer__seg">
+      <legend class="pf-visually-hidden">Choose your set</legend>
+      <label><input type="radio" name="cart-set-offer-drawer" value="3" checked><span><span data-offer-name="3">Try trio</span> <b>26% off</b></span></label>
+      <label><input type="radio" name="cart-set-offer-drawer" value="6"><span><span data-offer-name="6">Discovery six</span> <b>30% off</b></span></label>
+    </fieldset>
+    <div class="pcd-offer__price" aria-live="polite" aria-atomic="true">
+      <p><span data-offer-description></span><span><s data-offer-original></s> <strong data-offer-paid></strong></span></p>
+      <p class="pcd-offer__pill-row"><span class="pcd-offer__pill" data-offer-saving></span> <span>Every vial in your set is <span data-offer-pct>26%</span> off.</span></p>
+    </div>
+    <a class="pcd-offer__build" data-offer-build data-offer-link href="/dev/vial-picker.html"><span>Choose <span data-offer-more>2 more</span> scents</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <p class="pcd-offer__fine">Your scent is preselected. Your set total depends on the scents you pick.</p><script type="application/json" data-offer-catalog>[]</script></section><div class="pcd__empty" data-pcd-empty hidden>
         <svg class="pcd__empty-bag" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 26H12z"/><path d="M18 16v-3a6 6 0 0 1 12 0v3"/></svg>
         <p class="pcd__empty-text">Your bag is empty</p>
         <a class="pf-button pcd__empty-btn" href="collection.html">Continue shopping</a>
@@ -290,9 +327,30 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
               </li><li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg><span>Secure checkout</span>
               </li></ul></div><p class="pf-visually-hidden" role="status" data-pcd-status></p>
   </div>
-</perfume-cart-drawer>
-
-
+</perfume-cart-drawer><dialog class="pcd-pop" id="PerfumeSetPopup" aria-labelledby="PerfumeSetPopupTitle" data-pcd-pop data-frequency="once"><div class="pcd-pop__split" data-pop data-builder="/dev/vial-picker.html" data-trio="26">
+    <div class="pcd-pop__photo">
+      <img data-pop-image alt="" width="300" height="300" hidden>
+      <div>
+        <p class="pcd-pop__added"><svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 9 3 3 7-7"/></svg> <span data-pop-added>Added to your bag</span></p>
+        <p class="pcd-pop__meta" data-pop-meta></p>
+      </div>
+    </div>
+    <section class="pcd-pop__offer" aria-labelledby="PerfumeSetPopupTitle">
+      <button class="pcd-offer__dismiss" type="button" aria-label="Close and view your bag" data-pop-close>
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+      <h3 id="PerfumeSetPopupTitle">Make it a trio <em>for <span data-pop-total></span>.</em></h3>
+      <p class="pcd-pop__more"><strong>Just <span data-pop-extra></span> more</strong> than your <span data-pop-name></span> alone, for 2 more scents.</p>
+      <ul class="pcd-pop__picks" role="list" data-pop-picks></ul>
+      <p class="pcd-offer__pill-row"><span class="pcd-offer__pill" data-pop-save></span> <span>Every vial in your trio is 26% off.</span></p>
+      <button type="button" class="pcd-offer__build" data-pop-add><span data-pop-add-label>Add this trio</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      <p class="pcd-pop__status" role="status" data-pop-status></p>
+      <a class="pcd-pop__own" data-offer-link href="/dev/vial-picker.html">Choose my own scents</a>
+      <button type="button" class="pcd-offer__skip" data-pop-close>No thanks, view my bag</button>
+      <p class="pcd-offer__fine">Suggested: the lowest-priced scents in this size. Swap any in the builder.</p>
+    </section>
+  </div></dialog>
+</div>
 <main id="MainContent"><p style="position:fixed;right:8px;bottom:8px;z-index:200;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example Journal: articles made up for the preview</p><link rel="stylesheet" href="../assets/perfume-journal.css?v=1795319811254">
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><style>#PerfumeArticle-main {
     --pj-bg: #F3F0EB;
@@ -350,7 +408,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
 
 
 </main>
-<link rel="stylesheet" href="../assets/perfume-footer.css?v=1795356291188">
+<div id="shopify-section-footer" class="shopify-section shopify-section-group-footer-group section-perfume-footer"><link rel="stylesheet" href="../assets/perfume-footer.css?v=1795356291188">
 <script src="../assets/perfume-footer.js?v=1795356291188" defer="defer"></script><style>#PerfumeFooter-footer {
     --pfo-bg: #D8D1C5;
     --pfo-ink: #292521;
@@ -390,9 +448,9 @@ signature scent.</h2><p class="pfo__intro">A new favourite starts with a little 
 </perfume-footer>
 
 
-
-
-
+</div>
+<div id="shopify-section-decant_pop" class="shopify-section shopify-section-group-footer-group section-perfume-decant-pop">
+</div>
 
 </body>
 </html>

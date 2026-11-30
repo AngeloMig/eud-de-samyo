@@ -35,6 +35,7 @@
 -%}
 
 {{ 'perfume-vial-picker.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-cart-set-offer.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'perfume-vial-picker.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
@@ -55,6 +56,7 @@
   data-repeats="{{ section.settings.allow_repeats }}"
   data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
   data-cart-add="{{ routes.cart_add_url }}"
+  data-cart-change="{{ routes.cart_change_url }}"
   data-cart="{{ routes.cart_url }}"
   data-vial-1="{{ 'sample-decant-square.webp' | asset_url }}"
   data-vial-2="{{ 'sample-decant-clear.webp' | asset_url }}"

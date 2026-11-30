@@ -35,6 +35,18 @@ perfume-header {
   position: sticky;
 }
 
+/* On a real store Shopify wraps this section in <div class="shopify-section
+   section-perfume-header …">, which is only as tall as the header, so sticky on .ph
+   alone never moves (owner 2026-12-01: on the product page the header didn't follow
+   the scroll). The wrapper is what sticks. It lets clicks through its transparent
+   parts; the boxes and the set popup take them back. */
+.section-perfume-header:has(> .ph--sticky) {
+  pointer-events: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
 /* The first colour applies instantly; later changes (scrolling into another
    section) fade. */
 .ph--sticky.is-blend-ready {

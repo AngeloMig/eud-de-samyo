@@ -1,5 +1,150 @@
 # Handoff: Sangyo perfume theme
 
+## Popup = photo + ready-made trio; sticky header fix (2026-12-01)
+
+- Owner combined popup studies #2 (photo left) and #7 (mini picker) and asked to
+  build it directly (no preview). New `snippets/perfume-cart-set-popup.liquid`,
+  rendered in `<dialog id="PerfumeSetPopup">` by the drawer snippet; the bag keeps
+  the Vial slots offer (`perfume-cart-set-offer.liquid`, now drawer-only).
+  - Trio = vial just added + the two lowest-priced OTHER scents in that size from
+    the offer catalog (one per perfume; catalog JSON gained `vendor` and `image`).
+    Shows the real trio total, “Just ₱X more than your Sauvage alone, for 2 more
+    scents” (X = trio total − that vial's solo price; true whatever else is in the
+    bag), “Save ₱Y” and “Every vial in your trio is 26% off.” 1 ml Sauvage:
+    ₱703.00 / ₱188.00 more / save ₱247.00. 2 ml: ₱1,254.30 / ₱294.30 more.
+  - “Add this trio” (`addPopupTrio` in `assets/perfume-cart-drawer.js`) POSTs the
+    three vials to /cart/add.js as one set (`Set: "Try trio · 3 × 1 ml"`, 2 ml
+    “Wear trio”, hidden `_set`, same as the builder), THEN uses the existing
+    `SangyoCartSetOffer.remember/finish` to move one loose copy of the vial into
+    it, then opens the bag with the notice. If storage is blocked the loose vial
+    stays and the notice says so. Errors show in the popup; nothing is removed.
+    Checkout price relies on the existing automatic Try trio rule (min 3 vials).
+  - “Choose my own scents” → builder (with upgrade token); ×/No thanks/Escape/
+    backdrop → bag. Drawer element has new `data-add-url`.
+  - Verified in `dev/cart-set-offer-check.html`: real click on Add this trio →
+    bag = Sauvage + Light Blue + Bright Crystal as one set, ₱703.00, “You save
+    ₱247.00”, loose Sauvage moved. Phone = bottom sheet, 44px targets, no errors.
+  - Untested on a real store; suggestions use generic decant vial images when a
+    product has no featured image (like the builder).
+- **Header did not follow the scroll on inner pages (product page).** Cause:
+  `.ph--sticky` is sticky inside Shopify's section wrapper, which is only as tall
+  as the header, so it never moved. The static preview hid this (no wrapper). Fix
+  in `assets/perfume-header.css`: `.section-perfume-header:has(> .ph--sticky)` is
+  now the sticky element (pointer-events: none so transparent parts pass clicks;
+  `.pcd-pop` sets pointer-events back to auto). `dev/render-preview.mjs` now wraps
+  group sections like Shopify (`shopify-section shopify-section-group-… <class>`).
+  Verified: product page header at top 0 after 1,400px scroll (−1,400 without the
+  rule), Bag clickable, clicks under the header's empty area reach the page; home
+  (fixed overlay header) unchanged. Theme check: 15 pre-existing; schemas OK.
+
+## Set popup + Vial slots offer BUILT into the theme (2026-12-01)
+
+- Owner chose Vial slots with improvements **#5 vial silhouettes** and **#7 price
+  pill**, plus clickable slots that open the builder, and asked to build the popup.
+  Now in the theme (uncommitted, not yet tested on a real store):
+  - `snippets/perfume-cart-set-offer.liquid`: rewritten as Vial slots. `context`
+    'drawer' (in the bag, carries the catalog JSON) or 'popup' (adds the “Added to
+    your bag” line and “No thanks, view my bag”). Slots 2–6 are links to the builder.
+  - `snippets/perfume-cart-drawer.liquid`: renders the popup `<dialog id=
+    "PerfumeSetPopup">` AFTER `</perfume-cart-drawer>` (the closed drawer is inert).
+  - `sections/perfume-header.liquid`: new select `drawer_set_popup` (Once per visit
+    [default] / After every eligible add / Off), passed as `offer_popup`.
+  - `assets/perfume-cart-drawer.js`: `show()` first calls `offerPopup()`: waits for
+    the fresh cart (2.5s cap, else plain drawer), opens the popup only if the vial
+    just added is the eligible loose 1 ml/2 ml one (`SangyoCartSetOffer.candidate`).
+    ×, No thanks, Escape (`cancel`) and backdrop → `closePopup()` → drawer opens
+    with the same offer. Trio/six choice shared. Every slot/button link gets the
+    one-time upgrade token, so the builder still swaps one loose vial into the set.
+    “Once per visit” uses sessionStorage `sangyo-set-popup-seen` (try/catch).
+    Heading uses the product title without its concentration (“Your Sauvage, …”).
+  - `assets/perfume-cart-drawer.css`: offer block replaced; popup = centred card,
+    bottom sheet ≤749px; six slots wrap 3+3 ≤400px; reduced-motion path.
+- Copy fix from owner: “+ 30% off every scent you add” read as stacking. Now
+  “Every vial in your set is 30% off.” (also fixed in the slots study builder).
+- Fixture `dev/cart-set-offer-check.html` gained “Add Sauvage 1 ml / 2 ml / 5 ml
+  (product page)” buttons (same `perfume:cart-open` detail as the product page);
+  Reset also clears the once-per-visit flag. Verified: popup after 1 ml/2 ml,
+  none for 5 ml, none on the second add (once per visit), Escape → drawer with
+  offer, six syncs, 2 ml names/prices, token on slot links, phone sheet, 44px
+  targets, no console errors. `check-cart-set-offer.mjs` passes; theme check is back
+  to the 15 pre-existing findings; schemas OK.
+- Owner also asked for 10 more popup ideas: `dev/cart-set-popup-10.html` + CSS,
+  generated by `node dev/tools/build-cart-popup-ideas.mjs` (reuses the slots
+  study JS/CSS). 1 Centred card (built) · 2 Split with photo · 3 Added first
+  (recommended) · 4 Wide bottom sheet · 5 Corner card (no backdrop) · 6 Night ·
+  7 Mini picker (two lowest 1 ml: Light Blue ₱190, Bright Crystal ₱245 → trio
+  ₱703.00; would need cart work) · 8 Docked to the bag · 9 Top banner ·
+  10 Full-screen editorial. Mock popups use role=group (ten on one page).
+
+## Set offer: Vial slots chosen, 10 improvements, popup flow (2026-12-01)
+
+- Owner chose study **#3 Vial slots** (below) and asked for 10 improvements:
+  `dev/cart-set-offer-slots-10.html` + `cart-set-offer-slots.css/js`, generated by
+  `node dev/tools/build-cart-offer-slots.mjs` (reuses `cart-set-offer-10.css`).
+  1 Tappable slots · 2 Champagne · 3 Sage · 4 Night · 5 Vial silhouettes ·
+  6 Slot price tags · 7 Price pill · 8 Size switch (2 ml: Wear trio / Wardrobe six,
+  ₱960 → ₱710.40 / ₱672.00; choosing 2 ml keeps the 1 ml vial) · 9 Quick-fill ideas
+  (builder's existing fills; auto-running them needs a builder URL hook) ·
+  10 All combined (recommended; new six slots slide in, off under reduced motion).
+- Owner's next idea: after Add to bag of a 1 ml/2 ml vial, show the Vial slots
+  offer as a **popup** first; closing it opens the cart drawer with the same offer
+  inside. Local flow preview: `dev/cart-set-popup-preview.html` + CSS/JS.
+  Native `<dialog>` (focus, Escape, inert background); centred card on desktop,
+  bottom sheet on phones. ×, "No thanks, view my bag", Escape and the backdrop all
+  open the bag; "Choose 2 more scents" goes to the builder. 5 ml/10 ml skip the
+  popup. Trio/six choice is shared between popup and drawer. In-memory bag only.
+  Close handling uses explicit functions, not the async dialog `close` event
+  (that event arrived late in the browser pane and broke the order).
+- Browser checked desktop + 375px: no overflow, 44px targets, no console errors.
+  Not built into the theme yet. Open decisions: which improvements to adopt, and
+  whether the popup shows on every eligible add or once per visit (recommended).
+
+## Set offer: 10 redesign studies (2026-12-01)
+
+- Owner asked for 10 redesign ideas for the drawer's Build a set & save panel and
+  a preview. New local `dev/cart-set-offer-10.html` + CSS/JS, generated by
+  `node dev/tools/build-cart-offer-ideas.mjs` (edit the builder, not the HTML).
+  Same pattern as the other 10-study pages: side nav, View all 10, Desktop/Phone.
+- Ideas: 1 Refined card · 2 Price ladder · 3 Vial slots (recommended) · 4 Line
+  upgrade (under the vial line) · 5 Set progress (milestone bar) · 6 Ink panel ·
+  7 Editorial note · 8 Receipt · 9 Footer strip (collapsed, beside Checkout) ·
+  10 Set cards (vial pictures, direct links).
+- Same bag in every study: 2 × Sauvage 1 ml, ₱1,030. Prices: ₱515 solo →
+  ₱381.10 trio / ₱360.50 six (save ₱133.90 / ₱154.50). No set totals shown (they
+  depend on picks). Builder links open `dev/vial-picker.html` with Sauvage
+  preselected. Trio/six toggles, dismiss + restore and the footer disclosure work.
+- Browser checked desktop and 375px phone: no overflow, all targets 44px, no
+  console errors. **The built panel is unchanged** until the owner picks a design.
+- Correction to the section below: a production panel **does** exist in the
+  working tree (uncommitted): `snippets/perfume-cart-set-offer.liquid`,
+  `assets/perfume-cart-set-offer.js`, header settings (`drawer_set_offer*`), drawer
+  and vial-picker wiring. `node dev/tools/check-cart-set-offer.mjs` passes; local
+  fixture `dev/cart-set-offer-check.html` confirmed the swap of one loose vial into
+  the set. Not yet tested on a real store.
+
+## Cart “Build a set & save” panel preview (2026-12-01)
+
+- Owner requested a preview, not a live cart change. New local page:
+  `dev/cart-set-save-preview.html` with matching CSS/JS. Reuses the existing cart
+  drawer styling, fonts, white bag panel and a warm cream offer below the item.
+  Shows Try trio 26% / Discovery six 30%, the selected Sauvage vial's paid price
+  and saving, a builder link seeded with that scent, and a dismiss button.
+- Explicit per-vial amounts: Sauvage 1ml solo ₱515 → ₱381.10 in a trio / ₱360.50
+  in a six. The example bag starts with two solo 1ml vials, subtotal ₱1,030;
+  choosing an offer does not apply a discount to those loose items or change that
+  subtotal. Set total depends on the other scents chosen. 2ml uses ₱960 solo;
+  5ml/10ml and an empty bag hide the offer. Closing the drawer exposes size
+  choices so the owner can try the states. Each Add starts a fresh example bag.
+- Checkout stays available in a compact fixed footer. Drawer close/Escape,
+  background inertness and keyboard containment are included; all changes are
+  in-memory for the prototype. Checkout/View bag display a preview-only message.
+  Builder opens the existing local picker with set + scent query parameters.
+  No cart API calls, storage writes, live settings or checkout submissions.
+- Browser checked 1ml/2ml/5ml eligibility, offer selection, unchanged subtotal,
+  dismissal and phone layout. Static item highlight disabled in this preview to
+  avoid the production row's 2px inset overflow on phones. Phone quantity and
+  footer actions have 44px touch targets. No production offer implemented yet.
+
 ## Trio spacing, draggable brand ribbons and 10 ribbon studies (2026-12-01)
 
 - Follow-up owner adjustment: more space above, less below. Current trio spacing

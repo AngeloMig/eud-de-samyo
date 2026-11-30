@@ -1,0 +1,83 @@
+/* Vial slots improvements: loads after cart-set-offer-10.css (drawer + .o3 base). */
+.sv .slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.sv .slots:has(.tag){margin-bottom:12px}
+.slot-hint{font-size:10px;color:var(--muted);margin-top:8px}
+
+/* 01 Tappable slots */
+.sv .slot a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:inherit;border-radius:inherit}
+.sv .slot:has(a){cursor:pointer}
+.sv .slot:has(a:hover){transform:translateY(-2px);border-style:solid;border-color:var(--ink);color:var(--ink)}
+
+/* 05 Vial silhouettes */
+.sil{stroke-dasharray:3 2;opacity:.75}
+.sv .slot:has(.sil) .plus{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--rule);font-size:11px;line-height:1;color:var(--ink)}
+
+/* 06 Slot price tags */
+.tag{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font:600 9px/1.2 var(--sans);padding:3px 6px;border-radius:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag-paid{background:var(--green);color:#fff}
+
+/* 07 Price pill */
+.pill-row p:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px;font-size:11px;color:var(--muted)}
+.pill-row strong{font:500 30px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.pill{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:10px;color:var(--muted)}
+.pill-save{background:var(--green);color:#fff;font-weight:600;font-size:11px;padding:4px 10px;border-radius:30px}
+
+/* 08 Size switch */
+.sizes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:12px 0 0;min-width:0}
+.sizes legend{float:left;margin-right:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sizes label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:30px;font-size:12px;cursor:pointer;transition:background-color .25s,border-color .25s}
+.sizes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sizes label:has(input:checked){border-color:var(--ink);background:#fff;font-weight:500}
+
+/* 09 Quick-fill ideas */
+.quick{margin-top:14px}
+.quick p{font-size:10px;color:var(--muted)}
+.quick div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:30px;background:#fff;font-size:11px;text-decoration:none;transition:border-color .25s}
+.quick a:hover{border-color:var(--ink)}
+
+/* 10 Trust line */
+.trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:10px;font-size:10px;color:var(--muted)}
+.trust li::before{content:'✓';color:var(--green);margin-right:5px}
+
+/* 02 Champagne */
+.s-champagne{background:#f2e2c2;box-shadow:inset 0 0 0 1px #e2c995}
+.s-champagne .slot{border-color:#bf9e5f;background:#faf3e4}
+.s-champagne .slot.is-filled{border-color:var(--gold-deep);background:#fff}
+.s-champagne .seg{border-color:#d9c39a}
+.s-champagne .sil{color:#8f7445}
+
+/* 03 Sage */
+.s-sage{background:#e6ece2}
+.s-sage .slot{border-color:#93a98d;background:#f3f6f0;color:#4d6650}
+.s-sage .slot.is-filled{border-color:#2f4f38;background:#fff;color:var(--ink)}
+.s-sage .seg{border-color:#b9c8b3}
+.s-sage .seg b{color:#2f5a3b}
+.s-sage .seg label:has(input:checked){background:#2f4f38}
+.s-sage .seg label:has(input:checked) b{color:var(--gold)}
+.s-sage .o-save{color:#2f5a3b}
+.s-sage .o-cta{background:#2f4f38}
+
+/* 04 Night */
+.s-night{background:var(--ink);color:#f7f2ea}
+.s-night .o-dismiss{color:#cfc6b8}
+.s-night .slot{border-color:#8c7b5f;background:transparent;color:var(--gold)}
+.s-night .slot.is-filled{border-color:var(--gold);background:#3a342e;color:#f7f2ea}
+.s-night .o3-price{color:#cfc6b8}
+.s-night .o3-price s{color:#a99f91}
+.s-night .o3-price strong{color:#fff}
+.s-night .o-save{color:#b5d3b9}
+.s-night .o-cta{background:var(--gold);color:var(--ink)}
+.s-night .o-fine{color:#cfc6b8}
+
+/* 10 Motion: new slots slide in when switching to six */
+@keyframes slot-in{from{opacity:0;transform:translateY(8px) scale(.92)}}
+.s-motion[data-count="6"] .slot:nth-child(n+4){animation:slot-in .45s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+
+/* Phones: six slots wrap 3 + 3 so each stays a 44px+ target */
+@container frame (max-width:500px){
+  .sv[data-count="6"] .slots{display:grid;grid-template-columns:repeat(3,62px);gap:14px 8px}
+  .sv.o3[data-count="6"] .slot{width:auto}
+  .pill-row strong{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.sv .slot:has(a:hover){transform:none}}

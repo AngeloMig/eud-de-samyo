@@ -55,6 +55,11 @@
       this.count = this.querySelector('[data-pcd-count]');
       this.subtotal = this.querySelector('[data-pcd-subtotal]');
       this.status = this.querySelector('[data-pcd-status]');
+      this.offer = this.querySelector('[data-pcd-offer]');
+      this.notice = this.querySelector('[data-pcd-notice]');
+      this.dismissedOffers = this.dismissedOffers || new Set();
+      try { this.offerCatalog = JSON.parse(this.querySelector('[data-offer-catalog]')?.textContent || '[]'); }
+      catch (e) { this.offerCatalog = []; }
       this.abort?.abort();
       this.abort = new AbortController();
       const signal = this.abort.signal;
@@ -81,6 +86,33 @@
       this.querySelectorAll('[data-pcd-close]').forEach((b) => b.addEventListener('click', () => this.hide(), { signal }));
       this.addEventListener('keydown', (e) => this.onKeydown(e), { signal });
       this.list.addEventListener('click', (e) => this.onListClick(e), { signal });
+      // Set offer in the bag (Vial slots), plus the add-to-bag popup with a ready-made
+      // trio (outside this element, which is inert while closed).
+      this.pop = document.getElementById('PerfumeSetPopup');
+      this.popOffer = this.pop?.querySelector('[data-pop]') || null;
+      this.offers = [this.offer].filter(Boolean);
+      this.offers.forEach((offer) => {
+        offer.addEventListener('change', (e) => {
+          if (!e.target.matches('input[type="radio"]')) return;
+          this.offerCount = e.target.value;
+          this.renderOffer(this.cart);
+        }, { signal });
+        offer.addEventListener('click', (e) => this.onOfferLink(e), { signal });
+      });
+      this.offer?.querySelector('[data-offer-dismiss]')?.addEventListener('click', () => {
+        if (this.offerSelection) this.dismissedOffers.add(String(this.offerSelection.variant.id));
+        this.offer.hidden = true;
+        this.querySelector('.pcd__checkout')?.focus({ preventScroll: true });
+      }, { signal });
+      if (this.pop && this.popOffer) {
+        this.popOffer.querySelectorAll('[data-pop-close]').forEach((b) =>
+          b.addEventListener('click', () => this.closePopup(), { signal }));
+        this.popOffer.addEventListener('click', (e) => this.onOfferLink(e), { signal });
+        this.popOffer.querySelector('[data-pop-add]')?.addEventListener('click', () => this.addPopupTrio(), { signal });
+        // Escape and the backdrop also lead to the bag.
+        this.pop.addEventListener('cancel', (e) => { e.preventDefault(); this.closePopup(); }, { signal });
+        this.pop.addEventListener('click', (e) => { if (e.target === this.pop) this.closePopup(); }, { signal });
+      }
       this.ship = this.querySelector('[data-pcd-ship]');
       this.noteField = this.querySelector('[data-pcd-note]');
       this.noteStatus = this.querySelector('[data-pcd-note-status]');
@@ -109,8 +141,14 @@
     }
 
     async show(opener, added) {
+      // An eligible loose 1 ml / 2 ml vial was just added: the set popup goes first.
+      if (added && !added.skipPopup && (await this.offerPopup(opener, added))) return;
       this.opener = opener || document.activeElement;
       this.newVariant = added?.variant_id || added?.id || null;
+      if (this.notice) {
+        this.notice.textContent = added?.notice || '';
+        this.notice.hidden = !added?.notice;
+      }
       // Items rise in only when the drawer opens, not on every quantity change.
       this.classList.add('is-entering');
       clearTimeout(this.enterTimer);
@@ -123,6 +161,142 @@
       this.classList.add('is-open');
       document.documentElement.style.overflow = 'hidden';
       requestAnimationFrame(() => this.querySelector('.pcd__close')?.focus({ preventScroll: true }));
+    }
+
+    popupSeen() {
+      try { return sessionStorage.getItem('sangyo-set-popup-seen') === '1'; } catch (e) { return !!this.popSeen; }
+    }
+
+    async offerPopup(opener, added) {
+      const id = Number(added.variant_id || added.id);
+      if (!this.pop || !this.popOffer || !id || this.pop.open || typeof this.pop.showModal !== 'function') return false;
+      if (this.pop.dataset.frequency === 'once' && this.popupSeen()) return false;
+      const from = opener || document.activeElement;
+      // Needs the bag WITH the new vial; give up quietly (plain drawer) if it is slow.
+      this.newVariant = id;
+      const fresh = await Promise.race([this.load().then(() => true), new Promise((r) => setTimeout(() => r(false), 2500))]);
+      const pick = this.offerSelection;
+      if (!fresh || !pick || Number(pick.item.variant_id) !== id || this.isOpen) return false;
+      if (!this.fillPopup(pick, this.cart)) return false;
+      this.popOpener = from;
+      this.popAdded = added;
+      this.pop.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      this.popSeen = true;
+      try { sessionStorage.setItem('sangyo-set-popup-seen', '1'); } catch (e) { /* optional */ }
+      return true;
+    }
+
+    closePopup(notice) {
+      if (!this.pop?.open) return;
+      this.pop.close();
+      document.documentElement.style.overflow = '';
+      this.show(this.popOpener, notice ? { notice, skipPopup: true } : { ...this.popAdded, skipPopup: true });
+    }
+
+    // The vial's two cheapest companions in the same size (one per perfume).
+    lowestPicks(variant, n) {
+      const seen = new Set([variant.handle]);
+      return this.offerCatalog
+        .filter((v) => String(v.size) === String(variant.size) && v.price > 0)
+        .sort((a, b) => a.price - b.price || String(a.title).localeCompare(String(b.title)))
+        .filter((v) => (seen.has(v.handle) ? false : seen.add(v.handle)))
+        .slice(0, n);
+    }
+
+    fillPopup(selection, cart) {
+      const api = window.SangyoCartSetOffer;
+      const root = this.popOffer;
+      const percent = Number(root?.dataset.trio);
+      if (!api || !root || !(percent > 0)) return false;
+      const { variant, item } = selection;
+      const picks = this.lowestPicks(variant, 2);
+      const link = api.builderUrl(root.dataset.builder, variant, 3);
+      if (picks.length < 2 || !link) return false;
+      const vials = [variant, ...picks];
+      const paid = vials.map((v) => api.price(v.price, percent));
+      const total = paid.reduce((a, b) => a + b, 0);
+      const solo = vials.reduce((a, v) => a + v.price, 0);
+      const cur = cart.currency;
+      const name = PerfumeCartDrawer.shortName(variant.title);
+      const text = (sel, value) => root.querySelectorAll(sel).forEach((el) => { el.textContent = value; });
+      this.popPicks = picks;
+      text('[data-pop-added]', `Added to your bag · ${name} ${variant.size} ml`);
+      text('[data-pop-meta]', `${item.product_title || variant.title} · ${variant.size} ml · ${money(variant.price, cur)}`);
+      text('[data-pop-total]', money(total, cur));
+      text('[data-pop-extra]', money(total - variant.price, cur));
+      text('[data-pop-name]', name);
+      text('[data-pop-save]', `Save ${money(solo - total, cur)}`);
+      text('[data-pop-add-label]', `Add this trio · ${money(total, cur)}`);
+      text('[data-pop-status]', '');
+      const photo = root.querySelector('[data-pop-image]');
+      const src = sized(item.featured_image?.url || item.image, 600);
+      photo.hidden = !src;
+      if (src && photo.getAttribute('src') !== src) photo.src = src;
+      const vialImg = this.dataset[`vial-${variant.size}`] || this.dataset.vial1 || '';
+      const notes = ['Your vial', 'lowest price', 'next lowest'];
+      root.querySelector('[data-pop-picks]').innerHTML = vials.map((v, i) => `<li class="pcd-pop__pick${i ? '' : ' is-yours'}">
+        <img src="${esc(sized(i ? v.image || vialImg : item.featured_image?.url || item.image || vialImg, 120))}" alt="" width="40" height="40" loading="lazy">
+        <span class="pcd-pop__pick-name">${esc(PerfumeCartDrawer.shortName(v.title))}<small>${esc(i ? `${v.vendor ? `${v.vendor} · ` : ''}${notes[i]}` : notes[0])}</small></span>
+        <span class="pcd-pop__pick-price"><s>${money(v.price, cur)}</s> ${money(paid[i], cur)}</span></li>`).join('');
+      root.querySelectorAll('a[data-offer-link]').forEach((a) => { a.href = link.href; });
+      const add = root.querySelector('[data-pop-add]');
+      add.disabled = false;
+      add.removeAttribute('aria-busy');
+      return true;
+    }
+
+    // "Add this trio": the three vials as ONE set (same line properties as the
+    // builder), then one loose copy of the added vial moves into it. The automatic
+    // trio discount in Shopify gives the set price at checkout.
+    async addPopupTrio() {
+      const api = window.SangyoCartSetOffer;
+      const selection = this.offerSelection;
+      const add = this.popOffer?.querySelector('[data-pop-add]');
+      const status = this.popOffer?.querySelector('[data-pop-status]');
+      if (!api || !selection || !this.popPicks || !add || add.disabled) return;
+      const { variant } = selection;
+      const label = `${variant.size === '2' ? 'Wear trio' : 'Try trio'} · 3 × ${variant.size} ml`;
+      const setId = Math.random().toString(36).slice(2, 6);
+      const items = [variant, ...this.popPicks].map((v) => ({ id: Number(v.id), quantity: 1, properties: { Set: label, _set: setId } }));
+      add.disabled = true;
+      add.setAttribute('aria-busy', 'true');
+      if (status) status.textContent = 'Adding your trio…';
+      const token = api.remember(this.cart, selection);
+      try {
+        const res = await fetch(`${this.dataset.addUrl || '/cart/add'}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.description || data.message || '');
+        // Only AFTER the set was accepted: move one loose vial into it.
+        const moved = token ? await api.finish(token, items, { cart: this.dataset.cartUrl, change: this.dataset.changeUrl }) : '';
+        const name = PerfumeCartDrawer.shortName(variant.title);
+        const notice = moved || `Trio added. Your single ${name} vial is still in the bag; remove it if you only want the trio.`;
+        if (typeof window.publish === 'function' && window.PUB_SUB_EVENTS?.cartUpdate) {
+          window.publish(window.PUB_SUB_EVENTS.cartUpdate, { source: 'perfume-cart-drawer' });
+        }
+        document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+        this.closePopup(notice);
+      } catch (e) {
+        add.disabled = false;
+        add.removeAttribute('aria-busy');
+        if (status) status.textContent = e.message || 'Could not add the trio. Please try again, or choose your own scents.';
+      }
+    }
+
+    // Slots and the button all open the builder; a one-time token lets the builder
+    // move this loose vial into the set after the set is added.
+    onOfferLink(event) {
+      const link = event.target.closest('a[data-offer-link]');
+      if (!link || !this.offerSelection || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const token = window.SangyoCartSetOffer?.remember(this.cart, this.offerSelection);
+      const url = new URL(link.href);
+      url.searchParams.delete('upgrade'); // never reuse an old token
+      if (token) url.searchParams.set('upgrade', token);
+      link.href = url.href;
     }
 
     // Read the bag ahead of time so the first open already has the items.
@@ -147,7 +321,7 @@
         return;
       }
       if (e.key !== 'Tab') return;
-      const items = [...this.panel.querySelectorAll('a[href], button:not([disabled]), input, [tabindex="0"]')].filter(
+      const items = [...this.panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea, summary, [tabindex="0"]')].filter(
         (el) => el.offsetParent !== null
       );
       if (!items.length) return;
@@ -203,7 +377,72 @@
         bySet.get(set).lines.push(item);
       });
       this.list.innerHTML = groups.map((g, i) => (g.set ? this.setCard(g, i, cart) : this.itemRow(g.item, i, cart))).join('');
+      this.renderOffer(cart);
       this.newVariant = null;
+    }
+
+    renderOffer(cart) {
+      const api = window.SangyoCartSetOffer;
+      const base = this.offer;
+      if (!base || !api || !cart) return;
+      const selection = cart.currency === base.dataset.currency
+        ? api.candidate(cart, this.offerCatalog, this.newVariant, this.dismissedOffers) : null;
+      this.offerSelection = selection;
+      // Shows only with an eligible vial (the popup reads the same selection).
+      const ok = selection ? this.fillOffer(this.offer, selection, cart, api) : false;
+      this.offer.hidden = !ok;
+      if (selection && !ok) this.offerSelection = null;
+    }
+
+    // "Your Sauvage, plus 2 more." Product title without its concentration.
+    static shortName(title) {
+      const short = String(title || '').replace(/\s+(eau\s+de\s+(parfum|toilette|cologne)|extrait(\s+de\s+parfum)?|parfum|cologne|edp|edt)$/i, '').trim();
+      return short || String(title || '');
+    }
+
+    fillOffer(offer, selection, cart, api) {
+      const { variant, item } = selection;
+      const six = offer.querySelector('input[value="6"]');
+      six.disabled = api.counts(this.offerCatalog, variant.size) < 6 || !(Number(offer.dataset.six) > 0);
+      six.closest('label').hidden = six.disabled;
+      const trio = offer.querySelector('input[value="3"]');
+      trio.disabled = !(Number(offer.dataset.trio) > 0);
+      trio.closest('label').hidden = trio.disabled;
+      const wanted = offer.querySelector(`input[value="${this.offerCount}"]`);
+      if (wanted && !wanted.disabled) wanted.checked = true;
+      let input = offer.querySelector('input:checked');
+      if (!input || input.disabled) {
+        input = [trio, six].find((el) => !el.disabled);
+        if (input) input.checked = true;
+      }
+      if (!input) return false;
+      const count = Number(input.value);
+      const percent = Number(count === 3 ? offer.dataset.trio : offer.dataset.six);
+      const paid = api.price(variant.price, percent);
+      const link = api.builderUrl(offer.dataset.builder, variant, count);
+      if (!link) return false;
+      const name = PerfumeCartDrawer.shortName(variant.title);
+      const all = (selector, value) => offer.querySelectorAll(selector).forEach((el) => { el.textContent = value; });
+      offer.dataset.count = String(count);
+      all('[data-offer-scent]', name);
+      all('[data-offer-short]', name);
+      all('[data-offer-more]', `${count - 1} more`);
+      all('[data-offer-name="3"]', variant.size === '2' ? 'Wear trio' : 'Try trio');
+      all('[data-offer-name="6"]', variant.size === '2' ? 'Wardrobe six' : 'Discovery six');
+      all('[data-offer-added]', `Added to your bag · ${name} ${variant.size} ml`);
+      all('[data-offer-description]', `${name} ${variant.size} ml in a ${count === 3 ? 'trio' : 'six'}`);
+      all('[data-offer-original]', money(variant.price, cart.currency));
+      all('[data-offer-paid]', money(paid, cart.currency));
+      all('[data-offer-saving]', `Save ${money(variant.price - paid, cart.currency)}`);
+      all('[data-offer-pct]', `${percent}%`);
+      const img = offer.querySelector('[data-offer-image]');
+      if (img) {
+        const src = sized(item.featured_image?.url || item.image, 120);
+        img.hidden = !src;
+        if (src && img.getAttribute('src') !== src) img.src = src;
+      }
+      offer.querySelectorAll('a[data-offer-link]').forEach((a) => { a.href = link.href; });
+      return true;
     }
 
     itemRow(item, i, cart) {

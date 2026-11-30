@@ -187,7 +187,7 @@ const globals = {
     account_url: '/account',
     all_products_collection_url: '/collections/all',
   },
-  shop: { name: 'Sangyo', customer_accounts_enabled: true, enabled_payment_types: [] },
+  shop: { currency: 'PHP', name: 'Sangyo', customer_accounts_enabled: true, enabled_payment_types: [] },
   cart: { item_count: 2 },
   customer: null,
   template: { name: 'index' },
@@ -419,12 +419,19 @@ if (decantPricing) {
   }
 }
 
+// Shopify wraps every group section in <div id="shopify-section-…" class="shopify-section
+// shopify-section-group-<group> <schema class>">; mirror it so sticky/fixed behave as live.
+const wrapGroup = (file, key, type, html) => {
+  const src = readFileSync(join(root, `sections/${type}.liquid`), 'utf8');
+  const cls = (src.match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
+  return `<div id="shopify-section-${key}" class="shopify-section shopify-section-group-${file.replace('.json', '')}${cls ? ` ${cls}` : ''}">${html}</div>`;
+};
 async function renderGroup(file, fallbackType, id) {
   const path = join(root, `sections/${file}`);
   if (!existsSync(path)) return renderSection(fallbackType, id);
   const group = JSON.parse(readFileSync(path, 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, ''));
   const out = [];
-  for (const key of group.order) out.push(await renderSection(group.sections[key].type, key, {}, group.sections[key]));
+  for (const key of group.order) out.push(wrapGroup(file, key, group.sections[key].type, await renderSection(group.sections[key].type, key, {}, group.sections[key])));
   return out.join('\n');
 }
 const header = await renderGroup('header-group.json', 'perfume-header', 'header');
@@ -641,7 +648,7 @@ console.log('wrote dev/collection.html');
 async function renderGroupScoped(file, scope) {
   const group = readJSON(join(root, `sections/${file}`));
   const out = [];
-  for (const key of group.order) out.push(await renderSection(group.sections[key].type, key, {}, group.sections[key], {}, scope));
+  for (const key of group.order) out.push(wrapGroup(file, key, group.sections[key].type, await renderSection(group.sections[key].type, key, {}, group.sections[key], {}, scope)));
   return out.join('\n');
 }
 
@@ -797,14 +804,14 @@ async function renderGroupScoped(file, scope) {
 // New fragrances without an owner-supplied photo have an empty image slot.
 {
   if (!decantPricing) throw new Error('Generate dev/pricing/decant-preview.json before rendering the decant previews.');
-  const SCENTS = decantPricing.products.map(p => [p.title, p.vendor, p.image, p.prices, p.handle]);
+  const SCENTS = decantPricing.products.map(p => [p.title, p.vendor, p.image, p.soloPrices || p.prices, p.handle]);
   let vVar = 8000;
   const vProducts = SCENTS.map(([title, vendor, img, prices, handle], i) => ({
     title, vendor, url: 'product.html', tags: [], handle,
     featured_media: img ? { id: 900 + i, alt: '', preview_image: { src: `../dev/shop-images/${img}` } } : null,
     variants: [
-      { id: ++vVar, option1: '100 ml', price: 0, available: true },
-      ...(prices || []).map((p, j) => ({ id: ++vVar, option1: `${[1, 2, 5, 10][j]} ml`, price: p * 100, available: true })),
+      { id: ++vVar, option1: '100 ml', options: ['100 ml'], price: 0, available: true },
+      ...(prices || []).map((p, j) => ({ id: ++vVar, option1: `${[1, 2, 5, 10][j]} ml`, options: [`${[1, 2, 5, 10][j]} ml`], price: p * 100, available: true })),
     ],
   }));
   const vScope = { template: { name: 'page', suffix: 'decant-builder' }, collections: { all: { products: vProducts } }, cart: { currency: { iso_code: 'PHP' } } };
@@ -820,6 +827,19 @@ async function renderGroupScoped(file, scope) {
   for (const key of vTpl.order) vParts.push(await renderSection(vTpl.sections[key].type, key, {}, vTpl.sections[key], {}, vScope));
   writeFileSync(join(root, 'dev/vial-picker.html'), page('Sangyo vial picker preview', `${vHeader}\n<main id="MainContent">${vParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/vial-picker.html');
+  // Integration fixture: production drawer + builder, safe session-only fake cart.
+  // Prices and variants are shared with the actual preview builder above.
+  const qaScope = { ...vScope, pages: { 'build-your-set': { url: '/dev/cart-set-offer-check.html' } } };
+  const qaHeader = await renderGroupScoped('header-group.json', qaScope);
+  const qaVariants = vProducts.flatMap(p => p.variants.filter(v => v.price > 0).map(v => ({
+    id: v.id, variant_id: v.id, price: v.price, original_price: v.price, product_title: p.title,
+    variant_title: v.option1, vendor: p.vendor, handle: p.handle,
+    image: p.featured_media?.preview_image.src || '', url: 'product.html',
+  })));
+  const fixture = page('Sangyó · actual cart set offer check', `${qaHeader}<main id="MainContent"><div style="padding:100px 24px 24px;font:14px var(--pf-font-sans)"><p>Local test of the actual theme drawer and builder. No live cart or checkout.</p><button type="button" data-qa-reset style="min-height:44px">Start with two Sauvage 1ml vials</button> <button type="button" data-cart-drawer-open style="min-height:44px">Open bag</button> <button type="button" data-qa-add="1 ml" style="min-height:44px">Add Sauvage 1 ml (product page)</button> <button type="button" data-qa-add="2 ml" style="min-height:44px">Add Sauvage 2 ml</button> <button type="button" data-qa-add="5 ml" style="min-height:44px">Add Sauvage 5 ml</button></div>${vParts.join('\n')}</main>`, false)
+    .replace('</head>', `<script type="application/json" id="qa-variants">${JSON.stringify(qaVariants)}</script><script src="cart-set-offer-check.js"></script></head>`);
+  writeFileSync(join(root, 'dev/cart-set-offer-check.html'), fixture);
+
   // Trio takes SOLO variant prices and applies the set adjustment exactly once.
   const trioProducts = vProducts.map((p, i) => ({ ...p, variants: p.variants.map((v, j) => j === 0 ? v : { ...v, price: Math.round((decantPricing.products[i].soloPrices || decantPricing.products[i].prices)[j - 1] * 100) }) }));
   const trio = await renderSection('perfume-try-trio', 'try-trio', { size: '1', count: 3, discount: 26 }, null, {}, { ...vScope, product: trioProducts[0], collections: { all: { products: trioProducts } } });

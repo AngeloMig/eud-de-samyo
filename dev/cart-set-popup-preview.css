@@ -1,0 +1,68 @@
+/* Popup → bag flow preview. Loads after cart-set-offer-10.css (drawer + Vial slots). */
+body.flow{background:var(--paper)}
+body:has(dialog[open]){overflow:hidden}
+.preview-note{background:var(--ink);color:var(--paper);padding:8px 16px;text-align:center;font-size:11px}
+.site-head{display:flex;align-items:center;justify-content:space-between;padding:22px 40px}
+.site-head .wordmark{font:400 38px/1 var(--serif);font-style:normal}
+.site-head .wordmark small{font:italic 14px var(--serif)}
+.site-head button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--rule);background:#fff;border-radius:30px;font-size:12px}
+.site-head button span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px}
+.product{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1240px;margin:auto;padding:20px 40px 80px}
+.product-img{width:100%;max-height:520px;object-fit:contain}
+.brand{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.product h1{font-size:clamp(48px,5.6vw,84px);line-height:.97;margin-top:14px}
+.product-price{font:400 34px/1 var(--serif);margin:24px 0}
+.product-sizes{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 26px}
+.product-sizes legend{font-size:11px;margin-bottom:10px;color:var(--muted)}
+.product-sizes label{position:relative;display:inline-flex}
+.product-sizes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.product-sizes span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #a9a094;border-radius:30px;font-size:12px}
+.product-sizes input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.product-sizes input:focus-visible+span{outline:2px solid var(--gold-deep);outline-offset:3px}
+.add{display:inline-flex;align-items:center;gap:28px;min-height:52px;padding:12px 26px;border:0;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500;letter-spacing:.06em}
+.product-note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
+
+/* Shared dialog basics */
+dialog{padding:0;border:0;color:var(--ink);overflow:visible}
+dialog::backdrop{background:#26221f73}
+.pop-wrap,.bag-wrap{container:frame/inline-size}
+
+/* Step 1: popup (centred card on desktop, bottom sheet on phones) */
+.pop{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);background:transparent}
+.pop-wrap{background:#fff;border-radius:16px;padding:14px 14px 16px;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 60px -30px #26221f99}
+.pop-added{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);font-weight:500;padding:4px 6px 12px}
+.pop-added svg{stroke-width:1.8}
+.pop .offer{margin:0}
+.pop .o3 h3{font-size:30px}
+.pop-skip{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;font-size:12px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.pop[open]{animation:pop-in .45s var(--ease)}
+.pop[open]::backdrop{animation:fade-in .3s ease}
+@keyframes pop-in{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes fade-in{from{opacity:0}}
+
+/* Step 2: bag drawer from the right */
+.bag{margin:0 0 0 auto;width:min(440px,100%);max-width:100%;height:100dvh;max-height:100dvh;background:#fff}
+.bag-wrap,.bag .drawer{height:100%}
+.bag .drawer{display:flex;flex-direction:column}
+.bag .d-title{font-size:30px}
+.bag .d-body{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#c3b8a7 #fff}
+.bag-empty{padding:40px 22px;text-align:center;color:var(--muted)}
+.bag[open]{animation:bag-in .5s var(--ease)}
+.bag[open]::backdrop{animation:fade-in .3s ease}
+@keyframes bag-in{from{transform:translateX(100%)}}
+
+@media(max-width:749px){
+  .site-head{padding:16px 18px}
+  .site-head .wordmark{font-size:32px}
+  .product{grid-template-columns:1fr;gap:16px;padding:10px 18px 50px}
+  .product-img{max-height:300px}
+  .product h1{font-size:50px}
+  .add{width:100%;justify-content:space-between}
+  .pop{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh}
+  .pop-wrap{border-radius:16px 16px 0 0;max-height:92dvh;padding:12px 10px calc(14px + env(safe-area-inset-bottom))}
+  .pop[open]{animation-name:sheet-in}
+  @keyframes sheet-in{from{transform:translateY(100%)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .pop[open],.bag[open],.pop[open]::backdrop,.bag[open]::backdrop{animation:none}
+}
