@@ -45,7 +45,10 @@
           "type": "notes",
           "settings": {
             "label": "Smells like",
-            "limit": 5
+            "limit": 5,
+            "profile_label": "Explore the full scent profile",
+            "profile_sub": "Scent DNA · Notes · Performance · Best for · For you",
+            "profile_anchor": "scent-dna"
           }
         },
         "sizes": {
@@ -68,13 +71,6 @@
             "text": "<p>100% authentic designer fragrances · Secure checkout</p>"
           }
         },
-        "profile_links": {
-          "type": "profile",
-          "settings": {
-            "label": "Explore its scent",
-            "links": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you"
-          }
-        },
         "where_to_buy": {
           "type": "where_to_buy",
           "settings": {
@@ -90,7 +86,6 @@
         "price",
         "description",
         "notes",
-        "profile_links",
         "sizes",
         "buy",
         "where_to_buy",
@@ -169,94 +164,6 @@
         "overlap": 5,
         "padding_bottom": 48
       }
-    },
-    "nav": {
-      "type": "perfume-discovery-nav",
-      "blocks": {
-        "l1": {
-          "type": "link",
-          "settings": {
-            "label": "Overview",
-            "anchor": "overview"
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "label": "Scent DNA",
-            "anchor": "scent-dna"
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "label": "Notes",
-            "anchor": "notes"
-          }
-        },
-        "l4": {
-          "type": "link",
-          "settings": {
-            "label": "Performance",
-            "anchor": "performance"
-          }
-        },
-        "l5": {
-          "type": "link",
-          "settings": {
-            "label": "Best for",
-            "anchor": "best-for"
-          }
-        },
-        "l6": {
-          "type": "link",
-          "settings": {
-            "label": "Reviews",
-            "anchor": "reviews"
-          }
-        },
-        "l7": {
-          "type": "link",
-          "settings": {
-            "label": "Where to buy",
-            "anchor": "where-to-buy"
-          }
-        },
-        "l8": {
-          "type": "link",
-          "settings": {
-            "label": "Similar",
-            "anchor": "similar"
-          }
-        },
-        "l9": {
-          "type": "link",
-          "settings": {
-            "label": "For you",
-            "anchor": "for-you"
-          }
-        },
-        "l10": {
-          "type": "link",
-          "settings": {
-            "label": "Compare",
-            "anchor": "compare"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3",
-        "l4",
-        "l5",
-        "l9",
-        "l8",
-        "l10",
-        "l6",
-        "l7"
-      ],
-      "settings": {}
     },
     "dna": {
       "type": "perfume-scent-dna",
@@ -361,7 +268,6 @@
   "order": [
     "main",
     "trio",
-    "nav",
     "profile",
     "dna",
     "journey",

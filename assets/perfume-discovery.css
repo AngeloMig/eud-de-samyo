@@ -1804,6 +1804,66 @@ perfume-tabs.is-ready .pwr__panel.is-on {
   padding: 0;
 }
 
+/* "Scent match" cards (snippets/perfume-similar-card.liquid, owner 2026-12-01): the bottle
+   rises out of its tile; the tile is clear at the top and fades in going down, solid
+   from 85% (owner: the fade runs top to bottom). */
+.psim--match .psim__grid { gap: 40px 20px; padding-top: 40px; }
+.psim-card { display: flex; flex-direction: column; min-width: 0; }
+.psim-card__media { display: block; position: relative; aspect-ratio: 4 / 5; isolation: isolate; }
+.psim-card__tile {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 0%, transparent) 0%, var(--bg) 85%);
+  border-radius: 4px;
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+.psim-card__img {
+  display: block;
+  filter: drop-shadow(0 18px 18px rgba(38, 34, 31, 0.16));
+  height: 100%;
+  left: 50%;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  transition: transform 0.55s var(--pd-ease);
+  width: 78%;
+}
+.psim-card:hover .psim-card__img { transform: translate(-50%, -10px); }
+.psim-card__body { display: flex; flex: 1; flex-direction: column; gap: 6px; margin-top: 14px; }
+.psim-card__vendor { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; margin: 0; text-transform: uppercase; }
+.psim-card__name { color: inherit; font: 400 22px/1.1 var(--pd-serif); text-decoration: none; }
+.psim-card__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.psim-card__why { display: grid; font-size: 11px; gap: 2px; line-height: 1.45; margin: 2px 0 0; opacity: 0.8; }
+.psim-card__why .is-match { align-items: center; color: #386243; display: inline-flex; font-weight: 500; gap: 6px; opacity: 1; }
+.psim-card__why .is-match i { background: #b8955a; border-radius: 50%; flex-shrink: 0; height: 6px; width: 6px; }
+.psim-card__row { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+.psim-card__price { font-size: 12px; }
+.psim-card__try {
+  align-items: center;
+  border: 1px solid var(--psim-ink);
+  border-radius: 999px;
+  color: inherit;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.psim-card__try:hover { background: var(--psim-ink); color: var(--psim-bg); }
+.psim-card a:focus-visible { outline: 2px solid #826e48; outline-offset: 3px; }
+@media (max-width: 749px) {
+  .psim--match .psim__grid { gap: 32px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .psim-card__name { font-size: 19px; }
+  .psim-card__try { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .psim-card__img, .psim-card__try { transition: none; }
+  .psim-card:hover .psim-card__img { transform: translateX(-50%); }
+}
+
 .psim__item[hidden] {
   display: none;
 }

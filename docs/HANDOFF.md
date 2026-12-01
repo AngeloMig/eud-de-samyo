@@ -1,5 +1,44 @@
 # Handoff: Sangyo perfume theme
 
+## Built: scent profile link, Scent match cards, section nav removed (2026-12-01)
+
+- Placement study #1 chosen: the Smells like block's “See all N notes” is replaced
+  by “Explore the full scent profile ↗” + a line listing the popup's sections
+  (`main-product-perfume` notes block: new `profile_label`, `profile_sub`,
+  `profile_anchor`; blank label brings See all back). The `profile_links` chip
+  block was removed from `templates/product.json` (block type still exists).
+- Similar study #01 Scent match built into `sections/perfume-similar.liquid` (new
+  `card_style` = match [default] / classic; `builder_page`, `try_label`,
+  `from_label`). New `snippets/perfume-similar-card.liquid`: what it shares (the
+  section's existing transparent scoring), “1 ml from ₱…” when a 1 ml variant
+  exists (else “From ₱…”), “Try a 1 ml” to the builder with set=3x1&scent=handle
+  (only with an available 1 ml variant). Image idea #02: the bottle sits above the
+  tile; owner's fade = tile clear at the top, colour fading in down to solid at
+  85% (`.psim-card__tile` in perfume-discovery.css). Liquid uses `nil`, not
+  `blank`, for the 1 ml lookup (liquidjs treats `blank` differently).
+- Section nav (`perfume-discovery-nav`, key `nav`) removed from the product template
+  at the owner's request; the section file remains. The popup, chips-less product
+  info and Where to buy fold-out work without it.
+- Schemas OK (option labels ≤ 50 chars); theme check 15 pre-existing.
+
+## Studies: “Explore its scent” placement (10) + “You might also like” (5) (2026-12-01)
+
+- Owner asked for previews of the 10 placement ideas and 5 similar-products designs.
+  `node dev/tools/build-product-page-ideas.mjs` writes `dev/scent-profile-placement-10.html`
+  and `dev/similar-designs-5.html` (+ `dev/product-page-ideas.css/.js`; study chrome
+  from `cart-set-offer-10.css`). Desktop/Phone switch and View all, like the others.
+- Placements use a mock Sauvage product info; every entry links to
+  `product.html#scent-dna`, which opens the real profile popup. Recommended: #1
+  (merge into the notes link). Similar designs: recommended #1 Scent match.
+  Shared notes come ONLY from note data already in the preview (Sauvage, The One,
+  Stronger With You Intensely, Homme Intense); Terre d'Hermès and Eros say “Notes
+  not added yet”. The scent map's positions are labelled examples (live they would
+  come from Scent DNA scores). 1 ml prices = current solo prices.
+- Layout gotcha: the frame (`.pframe2`) is the size container, so its content sits
+  in an inner `.mp` / `.sx`; container queries can't style the container itself.
+- Owner then asked to put the example stars and testimonials live: declined (they
+  are invented); see the Customer voices entry below. Live stays real-reviews-only.
+
 ## Customer voices section + preview examples (2026-12-01)
 
 - Owner asked for the testimonial design from their agency site (KNB-GRANT-WEBSITE,

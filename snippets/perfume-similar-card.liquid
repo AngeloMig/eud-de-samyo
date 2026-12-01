@@ -1,0 +1,47 @@
+{%- comment -%}
+  "Scent match" card for sections/perfume-similar.liquid (owner 2026-12-01: study #01
+  Scent match with study #02's bottle breaking out of its tile; the tile colour fades
+  down to nothing at 85%). Says what the perfume shares with the one on the page, the
+  1 ml price when there is a 1 ml vial, and "Try a 1 ml" (opens the set builder with
+  this scent) next to a link to the product.
+
+  Accepts: product, bg (tile colour), why (HTML: what it shares, from the section),
+  builder (set builder page URL), try_label, from_label, key.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign one_ml = nil
+  for v in p.variants
+    for option in v.options
+      assign o = option | downcase | remove: ' '
+      if o == '1ml'
+        assign one_ml = v
+        break
+      endif
+    endfor
+    if one_ml
+      break
+    endif
+  endfor
+-%}
+<article class="psim-card" style="--bg: {{ bg | default: '#E9D3C9' }};">
+  <a class="psim-card__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+    <span class="psim-card__tile"></span>
+    {%- if p.featured_media != blank -%}
+      {{ p.featured_media.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600', class: 'psim-card__img' }}
+    {%- endif -%}
+  </a>
+  <div class="psim-card__body">
+    {%- if p.vendor != blank -%}<p class="psim-card__vendor">{{ p.vendor | escape }}</p>{%- endif -%}
+    <a class="psim-card__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+    {%- if why != blank -%}<p class="psim-card__why">{{ why }}</p>{%- endif -%}
+    <div class="psim-card__row">
+      <span class="psim-card__price">
+        {%- if one_ml -%}1 ml {{ from_label | default: 'from' | escape }} {{ one_ml.price | money }}{%- else -%}{{ from_label | default: 'from' | capitalize | escape }} {{ p.price_min | money }}{%- endif -%}
+      </span>
+      {%- if one_ml and one_ml.available and builder != blank -%}
+        <a class="psim-card__try" href="{{ builder }}?set=3x1&amp;scent={{ p.handle | url_encode }}">{{ try_label | default: 'Try a 1 ml' | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

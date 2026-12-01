@@ -359,7 +359,14 @@
               <div class="pp__notes pp__part" {{ block.shopify_attributes }}>
                 <p class="pp__label">{{ block.settings.label | escape }}</p>
                 <ul class="pp-chips" role="list">{{ chips }}</ul>
-                {%- if block.settings.see_all_label != blank -%}
+                {%- comment -%}
+                  Owner 2026-12-01 (placement study #1): one line into the scent profile popup
+                  replaces "See all notes". Blank "Scent profile link" brings that link back.
+                {%- endcomment -%}
+                {%- if block.settings.profile_label != blank -%}
+                  <a class="pp__see-all pp__profile-link" href="#{{ block.settings.profile_anchor | default: 'scent-dna' | remove: '#' }}">{{ block.settings.profile_label | escape }} <span aria-hidden="true">↗</span></a>
+                  {%- if block.settings.profile_sub != blank -%}<p class="pp__profile-sub">{{ block.settings.profile_sub | escape }}</p>{%- endif -%}
+                {%- elsif block.settings.see_all_label != blank -%}
                   {%- liquid
                     assign total_notes = top_notes.size | plus: heart_notes.size | plus: base_notes.size
                     assign see_all = block.settings.see_all_label | replace: '[count]', total_notes
@@ -755,7 +762,10 @@
         { "type": "paragraph", "content": "From the fragrance.top_notes, middle_notes and base_notes metafields (docs/METAFIELDS.md)." },
         { "type": "text", "id": "label", "label": "Label", "default": "Smells like" },
         { "type": "range", "id": "limit", "label": "Notes shown", "min": 2, "max": 8, "step": 1, "default": 5 },
-        { "type": "text", "id": "see_all_label", "label": "See all link", "info": "Scrolls to the notes section (anchor #notes). [count] becomes the number of notes. Empty hides it.", "default": "See all [count] notes" }
+        { "type": "text", "id": "see_all_label", "label": "See all link", "info": "Scrolls to the notes section (anchor #notes). [count] becomes the number of notes. Empty hides it.", "default": "See all [count] notes" },
+        { "type": "text", "id": "profile_label", "label": "Scent profile link", "info": "Opens the Scent profile popup. When set, it replaces the See all link.", "default": "Explore the full scent profile" },
+        { "type": "text", "id": "profile_sub", "label": "Line under it", "default": "Scent DNA · Notes · Performance · Best for · For you" },
+        { "type": "text", "id": "profile_anchor", "label": "Opens at (section anchor)", "default": "scent-dna" }
       ]
     },
     {

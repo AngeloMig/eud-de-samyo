@@ -1465,3 +1465,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pp__where-chev, .pp__profile-chip { transition: none; }
 }
+
+/* "Explore the full scent profile" (replaces See all notes; opens the profile popup) */
+.pp__profile-link span { color: #a8874f; }
+.pp__profile-sub { color: rgba(38, 34, 31, 0.6); font-size: 11px; line-height: 1.4; margin: 4px 0 0; }
