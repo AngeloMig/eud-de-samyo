@@ -360,4 +360,29 @@
   }
 
   customElements.define('perfume-product', PerfumeProduct);
+
+  // "Where to buy" block (owner 2026-12-01): the Where to buy section moves into the
+  // product info as a fold-out. Only when it has shops besides Sangyó (the buy button
+  // is right above), and not in the theme editor (it stays editable in place).
+  const placeWhereToBuy = () => {
+    if (window.Shopify?.designMode) return;
+    document.querySelectorAll('[data-pp-where]').forEach((box) => {
+      const slot = box.querySelector('[data-pp-where-slot]');
+      const anchor = document.getElementById('where-to-buy');
+      if (!slot || !anchor || box.contains(anchor)) return;
+      const section = anchor.closest('.pwb');
+      if (!section || !section.querySelector('.pwb__row:not(.pwb__row--samyo)')) return;
+      const outer = anchor.closest('.shopify-section') || section;
+      slot.appendChild(outer);
+      box.hidden = false;
+      // Links to #where-to-buy (section nav, hero) open the fold-out first.
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest?.('a[href$="#where-to-buy"]');
+        if (a) box.open = true;
+      }, true);
+      if (location.hash === '#where-to-buy') box.open = true;
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeWhereToBuy, { once: true });
+  else placeWhereToBuy();
 })();

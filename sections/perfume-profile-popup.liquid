@@ -1,0 +1,63 @@
+{%- comment -%}
+  Scent profile popup (owner 2026-12-01): Scent DNA, Notes, Performance, Best for and
+  For you open in one popup instead of filling the product page.
+
+  It holds no content of its own. assets/perfume-profile.js finds each listed section
+  by its anchor (the sections stay in the template, so every setting stays editable)
+  and moves them into this <dialog>, in the listed order. Then every link to those
+  anchors (section nav, "See all notes", the product info chips) opens the popup at
+  that section. Without JavaScript, and in the theme editor, the sections simply stay
+  on the page. A section not on the page is skipped; with none, nothing shows.
+
+  Styles: assets/perfume-profile.css.
+{%- endcomment -%}
+{%- liquid
+  assign pid = 'PerfumeProfile-' | append: section.id
+  assign lines = section.settings.items | newline_to_br | split: '<br />'
+-%}
+{{ 'perfume-profile.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-profile.js' | asset_url }}" defer="defer"></script>
+
+<perfume-profile class="ppm-host" data-design-mode="{{ request.design_mode }}">
+  <script type="application/json" data-ppm-items>[
+    {%- assign comma = '' -%}
+    {%- for line in lines -%}
+      {%- assign parts = line | split: '|' -%}
+      {%- assign label = parts[0] | strip -%}
+      {%- assign anchor = parts[1] | strip | remove: '#' -%}
+      {%- if label == blank or anchor == blank -%}{%- continue -%}{%- endif -%}
+      {{- comma -}}{"label":{{ label | json }},"anchor":{{ anchor | json }}}
+      {%- assign comma = ',' -%}
+    {%- endfor -%}
+  ]</script>
+  <dialog class="ppm" id="{{ pid }}" aria-labelledby="{{ pid }}-h" data-ppm>
+    <div class="ppm__head">
+      <div class="ppm__title">
+        <p class="ppm__kicker">{{ section.settings.kicker | escape }}</p>
+        <h2 class="ppm__h" id="{{ pid }}-h">{{ product.title | default: section.settings.fallback_title | escape }}</h2>
+      </div>
+      <nav class="ppm__tabs" aria-label="{{ section.settings.kicker | escape }}" data-ppm-tabs></nav>
+      <button type="button" class="ppm__close" data-ppm-close aria-label="{{ section.settings.close_label | escape }}">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <div class="ppm__body" data-ppm-body tabindex="-1"></div>
+  </dialog>
+</perfume-profile>
+
+{% schema %}
+{
+  "name": "Scent profile popup",
+  "tag": "div",
+  "class": "section-perfume-profile-popup",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Moves the listed sections into one popup on the live page. In the theme editor they stay on the page so you can edit them." },
+    { "type": "textarea", "id": "items", "label": "Sections in the popup", "info": "One per line: Tab label | section anchor. Anchors: scent-dna, notes, performance, best-for, for-you.", "default": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Scent profile" },
+    { "type": "text", "id": "fallback_title", "label": "Title off product pages", "default": "Scent profile" },
+    { "type": "text", "id": "close_label", "label": "Close (screen readers)", "default": "Close scent profile" }
+  ],
+  "presets": [{ "name": "Scent profile popup" }]
+}
+{% endschema %}

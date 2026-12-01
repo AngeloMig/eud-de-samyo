@@ -582,12 +582,19 @@ if (homme) {
   // PREVIEW ONLY: placeholder reviews so the Testimonials design can be seen. Never real.
   const EXAMPLE = (i, stars) => ({ type: 'review', settings: { stars, quote: 'Example review: a real customer\'s words go here, exactly as they wrote them.', name: `Example name ${i}`, city: 'City', product_name: 'Dior Homme Intense', verified: i % 2 === 1 } });
   const exampleReviews = { blocks: { r1: EXAMPLE(1, 5), r2: EXAMPLE(2, 5), r3: EXAMPLE(3, 4), r4: EXAMPLE(4, 5) }, block_order: ['r1', 'r2', 'r3', 'r4'] };
+  // PREVIEW ONLY: placeholder letters so the Scent letters design can be seen. Never real.
+  const LETTER = (i, stars, colour, perfume) => ({ type: 'letter', settings: { stars, colour, perfume_name: perfume, quote: `Example letter ${i}: a real customer's own words go here, exactly as they wrote them, about how the scent wears and how it makes them feel.`, name: `Example name ${i}`, city: 'City', verified: i % 2 === 1 } });
+  const exampleLetters = { blocks: { l1: LETTER(1, 5, '#B59570', 'Dior Homme Intense'), l2: LETTER(2, 5, '#AE9BD8', 'Sauvage'), l3: LETTER(3, 4, '#EBA2B9', 'Bright Crystal'), l4: LETTER(4, 5, '#94C2DE', 'Light Blue') }, block_order: ['l1', 'l2', 'l3', 'l4'] };
   for (const key of productTpl.order) {
     const sec = productTpl.sections[key];
-    const tpl = sec.type === 'perfume-testimonials' ? { ...sec, ...exampleReviews } : sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] };
+    const tpl = sec.type === 'perfume-testimonials' ? { ...sec, ...exampleReviews } : sec.type === 'perfume-scent-letters' ? { ...sec, ...exampleLetters } : sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] };
     let html = await renderSection(sec.type, key, {}, tpl, {}, pScope);
+    if (sec.type === 'perfume-scent-letters') html = html.replace('<span class="pd-anchor"', '<p style="position:absolute;right:16px;top:16px;margin:0;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px;z-index:5">Example placeholders, not real reviews</p><span class="pd-anchor"');
     if (sec.type === 'perfume-testimonials') html = html.replace('<span class="prv__anchor"', '<p style="position:absolute;right:16px;top:16px;margin:0;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example placeholders, not real reviews</p><span class="prv__anchor"');
-    pParts.push(html);
+    // Like Shopify: every template section sits in <div class="shopify-section <class>">
+    // (the scent profile popup and Where to buy placement rely on it).
+    const cls = (readFileSync(join(root, `sections/${sec.type}.liquid`), 'utf8').match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
+    pParts.push(`<div id="shopify-section-template--product__${key}" class="shopify-section${cls ? ` ${cls}` : ''}">${html}</div>`);
   }
   writeFileSync(join(root, 'dev/product.html'), page('Sangyo product preview', `${pHeader}\n<main id="MainContent">${pParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/product.html (Dior Homme Intense)');

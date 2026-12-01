@@ -1,5 +1,47 @@
 # Handoff: Sangyo perfume theme
 
+## Product page: profile popup, Where to buy in the info, stars, Scent letters (2026-12-01)
+
+- **Scent profile popup** (new `sections/perfume-profile-popup.liquid`,
+  `assets/perfume-profile.js/.css`; template key `profile`, after `nav`). On the live
+  page, `<perfume-profile>` moves the sections behind the listed anchors (setting
+  “Label | anchor” lines; default scent-dna, notes, performance, best-for,
+  for-you) into one `<dialog>` with capsule tabs. Every same-page link to those
+  anchors (section nav, “See all notes”, the new chips) opens it there (document
+  click listener in capture phase, before the nav's own handler). Theme editor
+  and no-JS: the sections stay inline, all settings editable. Images load only on
+  open, so a ResizeObserver keeps the chosen section pinned for 2.5s until the
+  shopper scrolls. At the bottom, the last tab counts as current.
+  `perfume-discovery.js`: page nav ignores targets inside a dialog; the Notes
+  timeline (`perfume-journey`) listens to scroll in capture on `document`, so it
+  also follows scrolling inside the popup.
+- **Product info** (`sections/main-product-perfume.liquid`, `perfume-product.css`):
+  - Rating block: new `corner` (default on: top right, centred on the brand
+    line; 44px tap target on phones) and `empty_text` (default “No reviews yet”
+    with empty stars; blank hides). Still only real reviews.rating metafields.
+  - New `profile` block “Explore its scent”: chips (“Label | anchor” lines) that
+    open the popup.
+  - New `where_to_buy` block: a `<details>` fold-out. `perfume-product.js` moves
+    the Where to buy section into it, but only if it has rows besides Sangyó (that
+    row is hidden there; Add to bag is right above). Hidden without JS or when
+    there is nothing extra; not moved in the editor. Links to #where-to-buy
+    open it. Verified on `dev/product-decant.html` (FragranceX example offer).
+- **Scent letters** (new `sections/perfume-scent-letters.liquid`,
+  `assets/perfume-letters.js/.css`; template key `letters`, after `reviews`, NO
+  blocks, so the live page shows nothing until the owner adds genuine reviews).
+  Letter blocks: quote, title, stars, name, city, product, perfume name, verified,
+  scent colour. Cards = letter paper with writing lines, a watercolour wash in the
+  scent colour, a wax seal with the perfume's initial, a gold quote mark. With JS:
+  a stack (top + two peeking, tilted), arrows / ←→ keys / drag or swipe; letters
+  behind are inert; aria-live “Letter n of N”; no autoplay; reduced motion swaps
+  without flying. No JS: a grid. Product rating summary from the metafield.
+  Preview only: `dev/render-preview.mjs` injects four “Example letter” blocks with
+  a red “Example placeholders, not real reviews” label.
+- `dev/render-preview.mjs` now wraps product-page sections in
+  `<div class="shopify-section <schema class>">` like Shopify.
+- Checks: theme check 15 pre-existing; schemas OK (75 sections);
+  `check-cart-set-offer.mjs` passes; no console errors; desktop + 375px verified.
+
 ## Product page nav, Scent DNA, popup fixes, bag hint (2026-12-01)
 
 - **Section nav** (`assets/perfume-discovery.css` §2): owner asked for compact,

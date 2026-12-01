@@ -246,7 +246,14 @@
             {%- endif -%}
 
           {%- when 'rating' -%}
+            {%- comment -%}
+              Real reviews only (reviews.rating / rating_count from a reviews app). Top right
+              of the product info by default (owner 2026-12-01). Without reviews: empty stars
+              and "No reviews yet" (or nothing, if that text is blank). Never an invented score.
+            {%- endcomment -%}
             {%- assign rating = product.metafields.reviews.rating.value -%}
+            {%- assign r_cls = 'pp__rating pp__part' -%}
+            {%- if block.settings.corner -%}{%- assign r_cls = r_cls | append: ' pp__rating--corner' -%}{%- endif -%}
             {%- if rating != blank -%}
               {%- liquid
                 assign rating_value = rating.rating | times: 1.0
@@ -254,11 +261,50 @@
                 assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count | default: 0
                 assign pct = rating_value | divided_by: rating_max | times: 100
               -%}
-              <a class="pp__rating pp__part" href="#{{ block.settings.anchor | default: 'reviews' }}" {{ block.shopify_attributes }}>
+              <a class="{{ r_cls }}" href="#{{ block.settings.anchor | default: 'reviews' }}" {{ block.shopify_attributes }}>
                 <span class="pp__stars" style="--pct: {{ pct }}%;" aria-hidden="true"><span>★★★★★</span></span>
-                <span>{{ rating_value | round: 1 }} · {{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</span>
+                <span class="pp__rating-text"><b>{{ rating_value | round: 1 }}</b> · {{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</span>
+              </a>
+            {%- elsif block.settings.empty_text != blank -%}
+              <a class="{{ r_cls }} is-empty" href="#{{ block.settings.anchor | default: 'reviews' }}" {{ block.shopify_attributes }}>
+                <span class="pp__stars" style="--pct: 0%;" aria-hidden="true"><span>★★★★★</span></span>
+                <span class="pp__rating-text">{{ block.settings.empty_text | escape }}</span>
               </a>
             {%- endif -%}
+
+          {%- when 'profile' -%}
+            {%- comment -%}
+              Shortcuts into the scent profile popup (sections/perfume-profile-popup.liquid):
+              one chip per line "Label | anchor". Without the popup they scroll to the section.
+            {%- endcomment -%}
+            {%- assign p_lines = block.settings.links | newline_to_br | split: '<br />' -%}
+            <div class="pp__profile pp__part" {{ block.shopify_attributes }} data-pp-profile>
+              {%- if block.settings.label != blank -%}<p class="pp__profile-label">{{ block.settings.label | escape }}</p>{%- endif -%}
+              <ul class="pp__profile-list" role="list">
+                {%- for line in p_lines -%}
+                  {%- assign parts = line | split: '|' -%}
+                  {%- assign p_label = parts[0] | strip -%}
+                  {%- assign p_anchor = parts[1] | strip | remove: '#' -%}
+                  {%- if p_label == blank or p_anchor == blank -%}{%- continue -%}{%- endif -%}
+                  <li><a class="pp__profile-chip" href="#{{ p_anchor }}" data-pp-anchor="{{ p_anchor }}">{{ p_label | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+
+          {%- when 'where_to_buy' -%}
+            {%- comment -%}
+              The Where to buy section moves in here (assets/perfume-product.js) and shows
+              its other shops; the Sangyó row is left out (the buy button is right above).
+              Hidden until then, so without JS the section simply stays further down.
+            {%- endcomment -%}
+            <details class="pp__where pp__part" data-pp-where hidden {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary>
+                <span class="pp__where-title">{{ block.settings.label | escape }}</span>
+                {%- if block.settings.sub != blank -%}<span class="pp__where-sub">{{ block.settings.sub | escape }}</span>{%- endif -%}
+                <svg class="pp__where-chev" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+              </summary>
+              <div class="pp__where-body" data-pp-where-slot></div>
+            </details>
 
           {%- when 'description' -%}
             {%- if product.description != blank -%}
@@ -664,8 +710,30 @@
       "name": "Rating",
       "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "Only real reviews: reads the reviews.rating and reviews.rating_count metafields a reviews app fills. Hidden without them." },
-        { "type": "text", "id": "anchor", "label": "Link to (section anchor)", "default": "reviews" }
+        { "type": "paragraph", "content": "Only real reviews: reads the reviews.rating and reviews.rating_count metafields a reviews app fills." },
+        { "type": "text", "id": "anchor", "label": "Link to (section anchor)", "default": "reviews" },
+        { "type": "checkbox", "id": "corner", "label": "Top right of the product info", "default": true },
+        { "type": "text", "id": "empty_text", "label": "Text without reviews", "info": "Shown with empty stars. Leave blank to hide the stars until there are reviews.", "default": "No reviews yet" }
+      ]
+    },
+    {
+      "type": "profile",
+      "name": "Scent profile links",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Explore its scent" },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "One per line: Label | section anchor. They open the Scent profile popup.", "default": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you" }
+      ]
+    },
+    {
+      "type": "where_to_buy",
+      "name": "Where to buy",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shows the Where to buy section here, as a fold-out. Keep that section in the template." },
+        { "type": "text", "id": "label", "label": "Title", "default": "Where to buy" },
+        { "type": "text", "id": "sub", "label": "Line under the title", "default": "The brand's own site and partner shops" },
+        { "type": "checkbox", "id": "open", "label": "Open at first", "default": false }
       ]
     },
     {

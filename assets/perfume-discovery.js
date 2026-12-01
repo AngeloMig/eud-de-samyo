@@ -80,6 +80,8 @@
         const line = this.getBoundingClientRect().bottom + 40;
         let current = null;
         this.targets.forEach((t, a) => {
+          // Sections moved into the scent profile popup (perfume-profile.js) open it instead.
+          if (t.closest('dialog')) return;
           if (t.getBoundingClientRect().top <= line) current = a;
         });
         this.links.forEach((a) => a.classList.toggle('is-current', a === current));
@@ -386,7 +388,8 @@
         });
       };
       const queue = () => frame || (frame = requestAnimationFrame(sync));
-      window.addEventListener('scroll', queue, { passive: true });
+      // Capture: also hears the scent profile popup scrolling (perfume-profile.js).
+      document.addEventListener('scroll', queue, { passive: true, capture: true });
       window.addEventListener('resize', queue);
       sync();
 

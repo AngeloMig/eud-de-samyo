@@ -1392,3 +1392,76 @@
     filter: blur(6px);
   }
 }
+
+/* ---------- Owner 2026-12-01: stars top right, scent profile chips, Where to buy ---------- */
+/* Stars sit top right of the product info, on the brand line. */
+.pp__rating--corner {
+  position: absolute;
+  right: 0;
+  top: 31px; /* centred on the brand line (info padding 36px) */
+  z-index: 1;
+}
+.pp__info:has(.pp__rating--corner) .pp__brand { padding-right: 150px; }
+.pp__rating { font-size: 12px; gap: 8px; min-height: 28px; }
+.pp__rating .pp__stars { color: #a8874f; font-size: 14px; letter-spacing: 1px; }
+.pp__rating-text { color: rgba(38, 34, 31, 0.72); white-space: nowrap; }
+.pp__rating-text b { color: var(--pf-ink, #26221f); font-weight: 600; }
+.pp__rating.is-empty .pp__rating-text { color: rgba(38, 34, 31, 0.55); }
+.pp__rating:hover .pp__rating-text { text-decoration: underline; text-underline-offset: 3px; }
+.pp__rating:focus-visible { outline: 2px solid #826e48; outline-offset: 3px; }
+
+/* Shortcuts into the scent profile popup */
+.pp__profile-label { color: rgba(38, 34, 31, 0.6); font-size: 11px; letter-spacing: 0.14em; margin: 0 0 8px; text-transform: uppercase; }
+.pp__profile-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.pp__profile-chip {
+  align-items: center;
+  border: 1px solid rgba(38, 34, 31, 0.18);
+  border-radius: 30px;
+  color: inherit;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pp__profile-chip::after { content: '↗'; color: #a8874f; font-size: 10px; }
+.pp__profile-chip:hover { background: rgba(255, 255, 255, 0.6); border-color: var(--pf-ink, #26221f); }
+.pp__profile-chip:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+
+/* Where to buy fold-out, with the moved section made compact */
+.pp__where { border-bottom: 1px solid rgba(38, 34, 31, 0.12); border-top: 1px solid rgba(38, 34, 31, 0.12); }
+.pp__where[hidden] { display: none; }
+.pp__where summary {
+  align-items: center;
+  cursor: pointer;
+  display: grid;
+  gap: 2px 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  list-style: none;
+  min-height: 56px;
+  padding: 10px 0;
+}
+.pp__where summary::-webkit-details-marker { display: none; }
+.pp__where-title { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.pp__where-sub { color: rgba(38, 34, 31, 0.6); font-size: 12px; grid-column: 1; }
+.pp__where-chev { grid-column: 2; grid-row: 1 / span 2; transition: transform 0.3s ease; }
+.pp__where[open] .pp__where-chev { transform: rotate(180deg); }
+.pp__where summary:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+.pp__where-body { padding: 0 0 12px; }
+.pp__where-body .pwb { background: none; padding: 0; }
+.pp__where-body .pd-head,
+.pp__where-body .pwb__row--samyo { display: none; }
+.pp__where-body .pwb__list { border-top: 0; }
+.pp__where-body .pwb__row { gap: 8px 16px; grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+.pp__where-body .pwb__row:last-of-type { border-bottom: 0; }
+.pp__where-body .pwb__merchant { font-size: 21px; }
+
+@media screen and (max-width: 989px) {
+  .pp__rating--corner { min-height: 44px; top: 8px; } /* 44px tap target, centred on the brand line */
+  .pp__profile-chip { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp__where-chev, .pp__profile-chip { transition: none; }
+}

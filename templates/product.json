@@ -21,7 +21,9 @@
         "rating": {
           "type": "rating",
           "settings": {
-            "anchor": "reviews"
+            "anchor": "reviews",
+            "corner": true,
+            "empty_text": "No reviews yet"
           }
         },
         "price": {
@@ -65,6 +67,21 @@
           "settings": {
             "text": "<p>100% authentic designer fragrances · Secure checkout</p>"
           }
+        },
+        "profile_links": {
+          "type": "profile",
+          "settings": {
+            "label": "Explore its scent",
+            "links": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you"
+          }
+        },
+        "where_to_buy": {
+          "type": "where_to_buy",
+          "settings": {
+            "label": "Where to buy",
+            "sub": "The brand's own site and partner shops",
+            "open": false
+          }
         }
       },
       "block_order": [
@@ -73,8 +90,10 @@
         "price",
         "description",
         "notes",
+        "profile_links",
         "sizes",
         "buy",
+        "where_to_buy",
         "trust"
       ],
       "settings": {
@@ -322,12 +341,28 @@
         "padding_top": 144,
         "padding_bottom": 48
       }
+    },
+    "profile": {
+      "type": "perfume-profile-popup",
+      "settings": {
+        "items": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you",
+        "kicker": "Scent profile",
+        "fallback_title": "Scent profile",
+        "close_label": "Close scent profile"
+      }
+    },
+    "letters": {
+      "type": "perfume-scent-letters",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
     }
   },
   "order": [
     "main",
     "trio",
     "nav",
+    "profile",
     "dna",
     "journey",
     "lab",
@@ -336,6 +371,7 @@
     "similar",
     "compare",
     "reviews",
+    "letters",
     "where",
     "details",
     "lineup"
