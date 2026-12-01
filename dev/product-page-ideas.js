@@ -6,6 +6,38 @@
     document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
   }));
 
+  // Compact Where to buy study: [data-open] toggles its panel; × , Escape, the scrim
+  // and an outside click close it; focus goes back to the button.
+  const close = (btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    const scrim = document.querySelector(`[data-scrim="${panel.id}"]`);
+    if (scrim) scrim.hidden = true;
+  };
+  const closeAll = (except) => document.querySelectorAll('[data-open][aria-expanded="true"]').forEach((b) => { if (b !== except) close(b); });
+  document.querySelectorAll('[data-open]').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const open = panel.hidden;
+    closeAll(btn);
+    if (!open) return close(btn);
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const scrim = document.querySelector(`[data-scrim="${panel.id}"]`);
+    if (scrim) scrim.hidden = false;
+    panel.querySelector('a, button')?.focus({ preventScroll: true });
+    panel.querySelectorAll('[data-close]').forEach((x) => { x.onclick = () => { close(btn); btn.focus(); }; });
+    if (scrim) scrim.onclick = () => { close(btn); btn.focus(); };
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.wc-panel')) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const btn = document.querySelector('[data-open][aria-expanded="true"]');
+    if (btn) { close(btn); btn.focus(); }
+  });
+
   const ideas = [...document.querySelectorAll('.idea')];
   const links = [...document.querySelectorAll('[data-idea]')];
   const compare = document.getElementById('compare');

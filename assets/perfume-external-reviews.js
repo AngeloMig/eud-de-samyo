@@ -19,13 +19,22 @@
       label.replaceChildren();
       const value = document.createElement('b');
       value.textContent = `${score.toFixed(1)}/5`;
-      label.append(value, document.createTextNode(` · ${total.toLocaleString('en-PH')} ${countLabel === 'ratings' ? 'ratings' : 'reviews'} on ${name}`));
+      label.append(value, document.createTextNode(` · ${total.toLocaleString('en-PH')} community ${countLabel === 'ratings' ? 'ratings' : 'reviews'}`));
       badge.href = url.href;
       badge.target = '_blank';
       badge.rel = 'noopener noreferrer';
       badge.classList.remove('is-empty');
       badge.classList.add('pp__rating--external');
       badge.setAttribute('aria-label', `External fragrance rating: ${score} out of 5, ${total} ${countLabel || 'reviews'} on ${name}. Opens in a new tab.`);
+      // Flow with the brand instead of overlapping long brand names absolutely.
+      const title = badge.closest('.pp__info')?.querySelector('.pp__title');
+      const brand = title?.querySelector('.pp__brand');
+      if (brand && !badge.closest('.pp__brand-rating-row')) {
+        const row = document.createElement('div');
+        row.className = 'pp__brand-rating-row';
+        title.insertBefore(row, brand);
+        row.append(brand, badge);
+      }
     });
   };
   if (!window.sangyoExternalReviewListener) {

@@ -1469,3 +1469,14 @@
 /* "Explore the full scent profile" (replaces See all notes; opens the profile popup) */
 .pp__profile-link span { color: #a8874f; }
 .pp__profile-sub { color: rgba(38, 34, 31, 0.6); font-size: 11px; line-height: 1.4; margin: 4px 0 0; }
+
+/* Header floating over the product page (perfume-header "Float over product pages
+   too"): the product's tint runs under the header; its content starts below it. */
+html:has(.ph--overlay) .pp { padding-top: calc(var(--ph-h, 126px) + 18px); }
+
+/* Brand and community score share flow space and wrap without collisions. */
+.pp__brand-rating-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+.pp__info .pp__brand-rating-row .pp__brand { padding-right: 0; margin: 0; }
+.pp__brand-rating-row .pp__rating--corner { position: static; max-width: 100%; min-height: 28px; }
+.pp__brand-rating-row .pp__rating-text { white-space: normal; line-height: 1.4; }
+@media(max-width:989px) { .pp__brand-rating-row .pp__rating--corner { min-height: 44px; } }

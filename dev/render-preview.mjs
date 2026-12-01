@@ -284,11 +284,21 @@ async function renderSection(name, id, overrides = {}, templateSection = null, b
   stubMenus(schema.settings, settings);
   const blockDefaults = Object.fromEntries((schema.blocks || []).map((b) => [b.type, defaults(b.settings || [])]));
   const source_blocks = templateSection
-    ? (templateSection.block_order || Object.keys(templateSection.blocks || {})).map((key) => templateSection.blocks[key])
+    ? (templateSection.block_order || Object.keys(templateSection.blocks || {})).map((key) => templateSection.blocks[key]).filter((b) => b && !b.disabled) // like Shopify: hidden blocks don't render
     : schema.presets?.[0]?.blocks || [];
   const blocks = source_blocks.map((b, i) => {
     const blockSchema = (schema.blocks || []).find((x) => x.type === b.type)?.settings || [];
     const st = { ...blockDefaults[b.type], image: null, ...resolveSettings(b.settings), product: demoProduct(name, i), ...(blockOverrides[i] || {}) };
+    if (name === 'perfume-voices' && (b.settings?.product_handle || b.settings?.product)) {
+      const record = JSON.parse(readFileSync(join(root, 'docs/research/fragrance-ratings-2026-12-01.json'), 'utf8')).find(r => r.handle === (b.settings.product_handle || b.settings.product));
+      const missing = {
+        y: '../dev/source-photos/fragrancex/ysl-y-edp.jpg',
+        wss: '../dev/source-photos/fragrancex/jo-malone-wood-sage-sea-salt.jpg',
+        lightblue: 'https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg',
+        bright: 'https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg',
+      };
+      if (record) st.product = { handle: record.handle, title: record.title, featured_image: { src: record.image ? '../dev/shop-images/' + record.image : missing[record.id] }, variants: [] };
+    }
     stubMenus(blockSchema, st);
     if (st.product) {
       for (const v of st.product.variants) {
@@ -582,6 +592,7 @@ if (homme) {
   // Reviews now use the same sourced, attributed blocks as the actual template.
   for (const key of productTpl.order) {
     const sec = productTpl.sections[key];
+    if (sec.disabled) continue; // like Shopify: hidden sections don't render
     const tpl = sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] };
     let html = await renderSection(sec.type, key, {}, tpl, {}, pScope);
     // Like Shopify: every template section sits in <div class="shopify-section <class>">
@@ -591,6 +602,35 @@ if (homme) {
   }
   writeFileSync(join(root, 'dev/product.html'), page('Sangyo product preview', `${pHeader}\n<main id="MainContent">${pParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/product.html (Dior Homme Intense)');
+  // Isolated, clearly labelled design demo. Never part of templates/product.json.
+  const demoTestimonials = readJSON(join(root, 'dev/preview-testimonials.json'));
+  const demoBlocks = Object.fromEntries(demoTestimonials.map((record, i) => ['demo_' + i, { type: 'demo_review', settings: record }]));
+  const demoVoices = await renderSection('perfume-voices', 'demo-voices', {
+    ...productTpl.sections.voices.settings, review_language: 'original', show_summary: false,
+    kicker: 'Design demo · fictional testimonials',
+  }, { blocks: demoBlocks, block_order: Object.keys(demoBlocks) }, {}, { ...pScope, product: null });
+  const demoNotice = '<div class="demo-review-notice" role="note"><b>DEMO ONLY</b> · 15 fictional Taglish / Tagalog testimonials for design review. These are not real customer reviews and are not included in the live theme. <a href="product.html#PerfumeVoices-voices">View genuine reviews ↗</a></div>';
+  const demoStyle = '<style>.demo-review-notice{position:sticky;top:0;z-index:150;background:#26221f;color:#fff;padding:14px 24px;font:12px/1.6 var(--pf-font-sans);text-align:center}.demo-review-notice a{color:#e5c583;display:inline-flex;align-items:center;min-height:44px;margin-left:16px}.demo-review-notice+main .pvo{padding-top:48px}.demo-review-notice+main .pvo__head{margin-bottom:32px}</style>';
+  writeFileSync(join(root, 'dev/reviews-demo-taglish.html'), page('SANGYÓ · 15 fictional testimonial design examples', demoStyle + demoNotice + '<main>' + demoVoices + '</main>', false));
+  // Exact Shopify page-template preview for the separately labelled demo page.
+  const liveDemoTemplate = readJSON(join(root, 'templates/page.reviews-demo.json'));
+  const liveDemoParts = [];
+  for (const key of liveDemoTemplate.order) {
+    const sec = liveDemoTemplate.sections[key];
+    liveDemoParts.push(await renderSection(sec.type, key, {}, { blocks: {}, block_order: [], ...sec }, {}, { ...pScope, product: null, template: { name: 'page' } }));
+  }
+  writeFileSync(join(root, 'dev/reviews-publish-preview.html'), page('SANGYÓ · labelled combined reviews demo', '<main>' + liveDemoParts.join('\n') + '</main>', false));
+  writeFileSync(join(root, 'dev/reviews-combined-preview.html'), page('SANGYÓ · English & Taglish combined demo', '<main>' + liveDemoParts.join('\n') + '</main>', false));
+  const swyProduct = demoProducts.find(p => /Stronger With You Intensely/.test(p.title));
+  if (swyProduct) {
+    const swyScope = { ...pScope, product: { ...swyProduct, handle: 'emporio-armani-stronger-with-you-intensely', vendor: 'EMPORIO ARMANI' } };
+    const swyMain = await renderSection('main-product-perfume', 'rating-check', {}, productTpl.sections.main, {}, swyScope);
+    const swyVoices = await renderSection('perfume-voices', 'rating-source', {}, productTpl.sections.voices, {}, swyScope);
+    writeFileSync(join(root, 'dev/product-rating-check.html'), page('SANGYÓ · Stronger With You rating layout', '<main>' + swyMain + swyVoices + '</main>', false));
+  }
+
+
+
 }
 
 // Affiliate listing preview (dev/product-affiliate.html): Sauvage as if imported from

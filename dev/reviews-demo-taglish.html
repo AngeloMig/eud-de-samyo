@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANGYÓ · 15 fictional testimonial design examples</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=Italiana&family=Mrs+Saint+Delafield&display=swap"
+>
+<link rel="stylesheet" href="../assets/perfume-tokens.css?v=1795619949471">
+
+<style>
+  :root {
+    --font-body-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-body-style: normal;
+    --font-body-weight: 400;
+    --font-body-weight-bold: 600;
+    --font-heading-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+    --font-heading-style: normal;
+    --font-heading-weight: 500;
+  }
+</style>
+
+<style>
+  body { margin: 0; background: var(--pf-paper); color: var(--pf-ink); }
+  .preview-next { padding: 96px var(--pf-gutter); font-family: var(--pf-font-serif); font-size: var(--pf-display-sm); }
+</style>
+</head>
+<body>
+<script>
+  // PREVIEW ONLY: a fake cart (add, change, read) so Add to bag and the drawer work without a store.
+  (() => {
+    const variants = {"9001":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9002":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9003":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9004":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9005":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9006":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9007":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9008":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9009":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9010":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9011":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9012":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9013":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9014":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9015":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9016":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9017":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9018":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9019":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9020":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9021":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9022":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9023":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9024":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9025":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9026":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9027":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9028":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9029":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9030":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9031":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9032":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9033":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9034":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9035":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9036":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9037":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9038":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9039":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9040":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9041":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9042":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9043":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9044":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9045":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9046":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9047":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9048":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9049":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9050":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9051":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9052":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9053":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9054":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9055":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9056":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9057":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9058":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9059":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9060":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9061":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9062":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9063":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9064":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9065":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9066":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9067":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9068":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9069":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9070":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9071":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9072":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9073":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9074":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9075":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9076":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9077":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9078":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9079":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9080":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9081":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9082":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9083":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9084":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9085":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9086":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9087":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9088":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9089":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9090":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9091":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9092":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9097":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"60 ml","price":620000,"final_line_price":620000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9098":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"100 ml","price":890000,"final_line_price":890000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9099":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"200 ml","price":1390000,"final_line_price":1390000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9100":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"50 ml","price":610000,"final_line_price":610000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"product.html","currency":"PHP"},"9101":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"100 ml","price":850000,"final_line_price":850000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"product.html","currency":"PHP"},"9102":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"50 ml","price":430000,"final_line_price":430000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"product.html","currency":"PHP"},"9103":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"100 ml","price":590000,"final_line_price":590000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"product.html","currency":"PHP"},"9104":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"50 ml","price":520000,"final_line_price":520000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"product.html","currency":"PHP"},"9105":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"100 ml","price":720000,"final_line_price":720000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"product.html","currency":"PHP"}};
+    const ids = Object.keys(variants);
+    const items = [];
+    let note = '';
+    const put = (id, qty) => {
+      const v = variants[id];
+      if (!v) return;
+      const it = items.find((x) => x.key === 'k' + id);
+      if (it) it.quantity += qty;
+      else items.push({ key: 'k' + id, variant_id: Number(id), quantity: qty, ...v });
+    };
+    // Start with two items, like the header's demo count.
+    if (ids.length) { put(ids[1] || ids[0], 1); put(ids[ids.length - 1], 1); }
+    const cart = () => {
+      items.forEach((x) => { x.final_price = x.price; x.final_line_price = x.price * x.quantity; });
+      return { item_count: items.reduce((a, x) => a + x.quantity, 0), total_price: items.reduce((a, x) => a + x.final_line_price, 0), currency: 'PHP', note, items };
+    };
+    const realFetch = window.fetch.bind(window);
+    const json = (o) => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    window.fetch = async (url, opts = {}) => {
+      const u = String(url);
+      if (u.endsWith('/cart/add.js')) {
+        await new Promise((r) => setTimeout(r, 900));
+        const id = opts.body && opts.body.get ? opts.body.get('id') : null;
+        put(id, 1);
+        const it = items.find((x) => x.key === 'k' + id) || {};
+        return json({ ...it, quantity: 1 });
+      }
+      if (u.endsWith('/cart/change.js')) {
+        await new Promise((r) => setTimeout(r, 350));
+        const b = JSON.parse(opts.body || '{}');
+        const i = items.findIndex((x) => x.key === b.id);
+        if (i > -1) { if (b.quantity > 0) items[i].quantity = b.quantity; else items.splice(i, 1); }
+        return json(cart());
+      }
+      if (u.endsWith('/cart/update.js')) {
+        const b = JSON.parse(opts.body || '{}');
+        if (typeof b.note === 'string') note = b.note;
+        return json(cart());
+      }
+      if (u.endsWith('/cart.js')) return json(cart());
+      return realFetch(url, opts);
+    };
+  })();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
+<style>.demo-review-notice{position:sticky;top:0;z-index:150;background:#26221f;color:#fff;padding:14px 24px;font:12px/1.6 var(--pf-font-sans);text-align:center}.demo-review-notice a{color:#e5c583;display:inline-flex;align-items:center;min-height:44px;margin-left:16px}.demo-review-notice+main .pvo{padding-top:48px}.demo-review-notice+main .pvo__head{margin-bottom:32px}</style><div class="demo-review-notice" role="note"><b>DEMO ONLY</b> · 15 fictional Taglish / Tagalog testimonials for design review. These are not real customer reviews and are not included in the live theme. <a href="product.html#PerfumeVoices-voices">View genuine reviews ↗</a></div><main><link rel="stylesheet" href="../assets/perfume-voices.css?v=1796107826033">
+  <script src="../assets/perfume-testimonial-drag.js?v=1796105855730" defer="defer"></script>
+
+  <section id="PerfumeVoices-demo-voices" class="pvo" data-pvo-draggable="true" style="--pvo-bg: #F3F0EB; --pvo-ink: #26221F; --pvo-pt: 96px; --pvo-pb: 96px; --pvo-speed: 80s;" aria-labelledby="PerfumeVoices-demo-voices-h">
+    <span class="pd-anchor" id="voices"></span>
+    <div class="pvo__head"><p class="pvo__ghost" aria-hidden="true">Loved</p><p class="pvo__kicker"><span aria-hidden="true">★</span> Design demo · fictional testimonials</p><h2 class="pvo__h" id="PerfumeVoices-demo-voices-h">Loved on skin, <em>worn every day</em></h2></div><div class="pvo__rows" role="region" aria-label="Loved on skin," tabindex="0"><div class="pvo__row pvo__row--1">
+              <div class="pvo__track">
+                <div class="pvo__set"><figure class="pvo__card is-featured" style="--tag: #E5C583;" data-block-id="demo-voices-b1"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Grabe, the 1 ml vial was perfect para ma-test ko muna bago bumili ng full bottle. Sauvage na talaga ang signature ko.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">PR</span><span>Paolo R.</span> · Bocaue, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b3"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Ang bango! My husband kept asking what I was wearing.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CM</span><span>Carla M.</span> · Mandaluyong</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b5"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Sakto lang yung size for travel, hindi na ako nagdadala ng buong bote.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">JL</span><span>Jessa L.</span> · Pasig</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b7"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Legit and authentic, no doubts. Mabilis pa ang delivery.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">KA</span><span>Kat A.</span> · Quezon City</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b9"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Stronger With You Intensely</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“First time ko mag-order ng decant online and super smooth ng experience.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">JP</span><span>Joshua P.</span> · Manila</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b11"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-tom-ford-3.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Oud Wood</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Nakakatuwa yung handwritten note sa package. Small touch, big impression.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">LG</span><span>Leo G.</span> · San Fernando, Pampanga</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b13"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Swabe ang amoy, hindi masakit sa ulo. Pang-opisina talaga.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MB</span><span>Mark B.</span> · Meycauayan, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card is-featured" style="--tag: #E5C583;" data-block-id="demo-voices-b15"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Since then, ito na ang go-to scent ko for date nights.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CN</span><span>Carlo N.</span> · San Jose del Monte, Bulacan</span></figcaption>
+              </figure></div>
+                <div class="pvo__set" aria-hidden="true" inert><figure class="pvo__card is-featured" style="--tag: #E5C583;" data-block-id="demo-voices-b1"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Grabe, the 1 ml vial was perfect para ma-test ko muna bago bumili ng full bottle. Sauvage na talaga ang signature ko.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">PR</span><span>Paolo R.</span> · Bocaue, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b3"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Ang bango! My husband kept asking what I was wearing.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CM</span><span>Carla M.</span> · Mandaluyong</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b5"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Sakto lang yung size for travel, hindi na ako nagdadala ng buong bote.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">JL</span><span>Jessa L.</span> · Pasig</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b7"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Legit and authentic, no doubts. Mabilis pa ang delivery.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">KA</span><span>Kat A.</span> · Quezon City</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b9"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Stronger With You Intensely</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“First time ko mag-order ng decant online and super smooth ng experience.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">JP</span><span>Joshua P.</span> · Manila</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b11"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-tom-ford-3.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Oud Wood</p><p class="pvo__compact-rating" aria-label="4.9 out of 5 stars"><span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Nakakatuwa yung handwritten note sa package. Small touch, big impression.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">LG</span><span>Leo G.</span> · San Fernando, Pampanga</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b13"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Swabe ang amoy, hindi masakit sa ulo. Pang-opisina talaga.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MB</span><span>Mark B.</span> · Meycauayan, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card is-featured" style="--tag: #E5C583;" data-block-id="demo-voices-b15"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Since then, ito na ang go-to scent ko for date nights.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CN</span><span>Carlo N.</span> · San Jose del Monte, Bulacan</span></figcaption>
+              </figure></div>
+              </div>
+            </div><div class="pvo__row pvo__row--2">
+              <div class="pvo__track">
+                <div class="pvo__set"><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b2"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Finally found my everyday scent. The trio let me try three without committing to one big bottle.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">BS</span><span>Bea S.</span> · Guiguinto, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b4"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Packed so carefully, and the vial looked exactly like the photos.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MT</span><span>Miguel T.</span> · Taguig</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b6"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../assets/sample-decant-square.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Discovery six</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“I gave the Discovery six as a gift and she loved every single one.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">RD</span><span>Ramon D.</span> · Malolos, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b8"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">The One</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“The scent notes on the site helped me pick something I actually like.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">AV</span><span>Andrea V.</span> · Angeles City, Pampanga</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b10"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Smells exactly like the bottle I tried at the mall, for a fraction of the price.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">NC</span><span>Nina C.</span> · Makati</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b12"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“I wore it to my sister&#39;s wedding and got so many compliments.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">PY</span><span>Patricia Y.</span> · Balanga, Bataan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b14"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Clear prices, honest descriptions, and they actually answered my questions.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">EF</span><span>Elaine F.</span> · Marilao, Bulacan</span></figcaption>
+              </figure></div>
+                <div class="pvo__set" aria-hidden="true" inert><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b2"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Finally found my everyday scent. The trio let me try three without committing to one big bottle.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">BS</span><span>Bea S.</span> · Guiguinto, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b4"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Packed so carefully, and the vial looked exactly like the photos.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MT</span><span>Miguel T.</span> · Taguig</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b6"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../assets/sample-decant-square.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Discovery six</p><p class="pvo__compact-rating" aria-label="4.6 out of 5 stars"><span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“I gave the Discovery six as a gift and she loved every single one.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">RD</span><span>Ramon D.</span> · Malolos, Bulacan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b8"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">The One</p><p class="pvo__compact-rating" aria-label="4.5 out of 5 stars"><span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“The scent notes on the site helped me pick something I actually like.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">AV</span><span>Andrea V.</span> · Angeles City, Pampanga</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b10"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Smells exactly like the bottle I tried at the mall, for a fraction of the price.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">NC</span><span>Nina C.</span> · Makati</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b12"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal</p><p class="pvo__compact-rating" aria-label="4.8 out of 5 stars"><span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“I wore it to my sister&#39;s wedding and got so many compliments.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">PY</span><span>Patricia Y.</span> · Balanga, Bataan</span></figcaption>
+              </figure><figure class="pvo__card" style="--tag: #E5C583;" data-block-id="demo-voices-b14"
+                data-demo-review
+                >
+                <span class="pvo__demo-label">Demo · fictional testimonial</span>
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès</p><p class="pvo__compact-rating" aria-label="4.7 out of 5 stars"><span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span></p></div>
+                </div><blockquote class="pvo__quote"><p>“Clear prices, honest descriptions, and they actually answered my questions.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">EF</span><span>Elaine F.</span> · Marilao, Bulacan</span></figcaption>
+              </figure></div>
+              </div>
+            </div></div></section>
+</main>
+
+</body>
+</html>

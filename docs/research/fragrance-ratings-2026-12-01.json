@@ -15,7 +15,9 @@
     "stars": 0,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Official Sauvage EDP listing; source search snapshot. No excerpt copied because the review body could not be retrieved."
+    "scope_note": "Official Sauvage EDP listing; source search snapshot. No excerpt copied because the review body could not be retrieved.",
+    "translated_quote": "",
+    "translation_label": ""
   },
   {
     "id": "homme",
@@ -33,7 +35,19 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Review excerpt, 21 August 2023. Listing includes different packaging/formulations; rating is not batch-specific."
+    "scope_note": "Review excerpt, 21 August 2023. Listing includes different packaging/formulations; rating is not batch-specific.",
+    "translated_quote": "Powdery at floral ang amoy, na may pagka-earthy.",
+    "translation_label": "Salin mula sa English",
+    "additional_reviews": [
+      {
+        "key": "mixed",
+        "quote": "It lasts long on the skin or clothing but doesn't project that well.",
+        "translated_quote": "Matagal sa balat o damit, pero hindi gaanong kumakalat ang amoy.",
+        "author": "Ady",
+        "stars": 4,
+        "scope_note": "Genuine mixed review on FragranceX, 5 May 2026. Excerpt retains the positive longevity observation and negative projection observation together."
+      }
+    ]
   },
   {
     "id": "terre",
@@ -51,7 +65,9 @@
     "stars": 0,
     "checked": "2026-12-01",
     "incentivized": true,
-    "scope_note": "Exact EDT listing. 25 ratings / 8 text reviews. Individual score not exposed; hide individual stars. Source contains some gifted reviews."
+    "scope_note": "Exact EDT listing. 25 ratings / 8 text reviews. Individual score not exposed; hide individual stars. Source contains some gifted reviews.",
+    "translated_quote": "Maganda, pero medyo amoy sabon sa bandang huli.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "roma",
@@ -69,7 +85,9 @@
     "stars": 4,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Review excerpt, 6 August 2026. EDT listing; retain the reviewer’s qualification."
+    "scope_note": "Review excerpt, 6 August 2026. EDT listing; retain the reviewer’s qualification.",
+    "translated_quote": "Bibili ako ulit nito, pero sana mas malakas ang amoy.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "eros",
@@ -87,7 +105,9 @@
     "stars": 0,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Exact EDT listing. 31 ratings / 8 text reviews in retrieved review page. Individual star score was not exposed; hide individual stars."
+    "scope_note": "Exact EDT listing. 31 ratings / 8 text reviews in retrieved review page. Individual star score was not exposed; hide individual stars.",
+    "translated_quote": "Mabango at matagal ang kapit.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "y",
@@ -105,7 +125,9 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": true,
-    "scope_note": "Exact Y EDP listing. Average includes incentivized reviews (disclosed on the source); the selected review is not labelled incentivized in retrieved text."
+    "scope_note": "Exact Y EDP listing. Average includes incentivized reviews (disclosed on the source); the selected review is not labelled incentivized in retrieved text.",
+    "translated_quote": "Ang bango nito; dalawang beses na akong umorder.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "wss",
@@ -123,7 +145,19 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Excerpt from review dated 15 February 2025."
+    "scope_note": "Excerpt from review dated 15 February 2025.",
+    "translated_quote": "Ito ang signature scent ko.",
+    "translation_label": "Salin mula sa English",
+    "additional_reviews": [
+      {
+        "key": "mixed",
+        "quote": "The scent is great, but definitely is not long-lasting.",
+        "translated_quote": "Mabango, pero talagang hindi nagtatagal.",
+        "author": "My Cherie",
+        "stars": 3,
+        "scope_note": "Genuine mixed review on FragranceX, 2 August 2021. Full comment also criticizes price; excerpt retains the longevity qualification."
+      }
+    ]
   },
   {
     "id": "one",
@@ -141,7 +175,9 @@
     "stars": 0,
     "checked": "2026-12-01",
     "incentivized": true,
-    "scope_note": "Exact men’s EDP listing. 34 ratings / 8 text reviews. Individual score not exposed; hide individual stars. The source also includes gifted reviews."
+    "scope_note": "Exact men’s EDP listing. 34 ratings / 8 text reviews. Individual score not exposed; hide individual stars. The source also includes gifted reviews.",
+    "translated_quote": "Maganda ang lakas ng amoy!",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "swy",
@@ -159,7 +195,9 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Review, 6 September 2025; personal experience, not our performance guarantee."
+    "scope_note": "Review, 6 September 2025; personal experience, not our performance guarantee.",
+    "translated_quote": "Matagal ang kapit; bibili ulit ako.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "lightblue",
@@ -177,7 +215,9 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Excerpt from review dated 18 November 2026. Reviewer uses the display name None. Women’s EDT listing; pooled packaging/formulations, not batch-specific."
+    "scope_note": "Excerpt from review dated 18 November 2026. Reviewer uses the display name None. Women’s EDT listing; pooled packaging/formulations, not batch-specific.",
+    "translated_quote": "Fresh ang amoy, may konting citrus.",
+    "translation_label": "Salin mula sa English"
   },
   {
     "id": "bright",
@@ -195,6 +235,8 @@
     "stars": 5,
     "checked": "2026-12-01",
     "incentivized": false,
-    "scope_note": "Review, 28 July 2026, Newburgh NY; Bright Crystal, not Absolu."
+    "scope_note": "Review, 28 July 2026, Newburgh NY; Bright Crystal, not Absolu.",
+    "translated_quote": "Gustong-gusto ko ang pabangong ito!",
+    "translation_label": "Salin mula sa English"
   }
 ]

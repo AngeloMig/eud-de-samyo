@@ -77,7 +77,8 @@
             "label": "Where to buy",
             "sub": "The brand's own site and partner shops",
             "open": false
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -183,7 +184,8 @@
     },
     "where": {
       "type": "perfume-where-to-buy",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "details": {
       "type": "perfume-details",
@@ -273,6 +275,7 @@
             "count": 2476,
             "count_label": "reviews",
             "quote": "",
+            "translated_quote": "",
             "name": "",
             "stars": 0,
             "incentivized": false,
@@ -293,6 +296,7 @@
             "count": 171,
             "count_label": "reviews",
             "quote": "smells like a powdery, floral, and earthy fragrance.",
+            "translated_quote": "Powdery at floral ang amoy, na may pagka-earthy.",
             "name": "Sam22",
             "stars": 5,
             "incentivized": false,
@@ -313,6 +317,7 @@
             "count": 25,
             "count_label": "ratings",
             "quote": "Nice, but a bit soapy after scent",
+            "translated_quote": "Maganda, pero medyo amoy sabon sa bandang huli.",
             "name": "Carl C.",
             "stars": 0,
             "incentivized": true,
@@ -333,6 +338,7 @@
             "count": 15,
             "count_label": "reviews",
             "quote": "would buy this product again, although I wish it were stronger",
+            "translated_quote": "Bibili ako ulit nito, pero sana mas malakas ang amoy.",
             "name": "T",
             "stars": 4,
             "incentivized": false,
@@ -353,6 +359,7 @@
             "count": 31,
             "count_label": "ratings",
             "quote": "it smells good and last long",
+            "translated_quote": "Mabango at matagal ang kapit.",
             "name": "Rocklinne",
             "stars": 0,
             "incentivized": false,
@@ -373,6 +380,7 @@
             "count": 5995,
             "count_label": "reviews",
             "quote": "This cologne smells amazing, I’ve ordered twice now.",
+            "translated_quote": "Ang bango nito; dalawang beses na akong umorder.",
             "name": "Slim",
             "stars": 5,
             "incentivized": true,
@@ -393,6 +401,7 @@
             "count": 10,
             "count_label": "reviews",
             "quote": "This is my signature scent.",
+            "translated_quote": "Ito ang signature scent ko.",
             "name": "Kristal",
             "stars": 5,
             "incentivized": false,
@@ -413,6 +422,7 @@
             "count": 34,
             "count_label": "ratings",
             "quote": "Great smell strength!",
+            "translated_quote": "Maganda ang lakas ng amoy!",
             "name": "Sam",
             "stars": 0,
             "incentivized": true,
@@ -433,6 +443,7 @@
             "count": 28,
             "count_label": "reviews",
             "quote": "good longevity, i will buy again.",
+            "translated_quote": "Matagal ang kapit; bibili ulit ako.",
             "name": "mimi",
             "stars": 5,
             "incentivized": false,
@@ -453,6 +464,7 @@
             "count": 2055,
             "count_label": "reviews",
             "quote": "It is fresh, with a hit of citrus.",
+            "translated_quote": "Fresh ang amoy, may konting citrus.",
             "name": "None",
             "stars": 5,
             "incentivized": false,
@@ -473,12 +485,57 @@
             "count": 1253,
             "count_label": "reviews",
             "quote": "Love this fragrance!",
+            "translated_quote": "Gustong-gusto ko ang pabangong ito!",
             "name": "Deb",
             "stars": 5,
             "incentivized": false,
             "featured": false,
             "tag": "External review",
             "tag_colour": "#E5C583"
+          }
+        },
+        "source_homme_mixed": {
+          "type": "external_review",
+          "settings": {
+            "product": "dior-homme-intense",
+            "product_handle": "dior-homme-intense",
+            "perfume": "Dior Homme Intense",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne",
+            "rating": 4.5,
+            "count": 171,
+            "count_label": "reviews",
+            "quote": "It lasts long on the skin or clothing but doesn't project that well.",
+            "translated_quote": "Matagal sa balat o damit, pero hindi gaanong kumakalat ang amoy.",
+            "name": "Ady",
+            "stars": 4,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583",
+            "card_score": "reviewer"
+          }
+        },
+        "source_wss_mixed": {
+          "type": "external_review",
+          "settings": {
+            "product": "wood-sage-sea-salt-cologne",
+            "product_handle": "wood-sage-sea-salt-cologne",
+            "perfume": "Wood Sage & Sea Salt Cologne",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne",
+            "rating": 4.5,
+            "count": 10,
+            "count_label": "reviews",
+            "quote": "The scent is great, but definitely is not long-lasting.",
+            "translated_quote": "Mabango, pero talagang hindi nagtatagal.",
+            "name": "My Cherie",
+            "stars": 3,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583",
+            "card_score": "reviewer"
           }
         }
       },
@@ -493,12 +550,16 @@
         "source_one",
         "source_swy",
         "source_lightblue",
-        "source_bright"
+        "source_bright",
+        "source_homme_mixed",
+        "source_wss_mixed"
       ],
       "settings": {
         "show_dates": false,
-        "kicker": "Around the fragrance community",
-        "summary_text": "reviews from Sangyó customers"
+        "kicker": "Fragrance community reviews",
+        "summary_text": "reviews from Sangyó customers",
+        "review_language": "original",
+        "external_disclosure": "Selected independent perfume reviews, not SANGYÓ purchase reviews. Original sources are linked below."
       }
     }
   },

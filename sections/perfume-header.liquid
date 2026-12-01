@@ -36,6 +36,8 @@
     header), so the header stays visible on any background.
   - Inner pages (sticky header): its background takes the colour of the section
     under it, so it blends with the product's tint instead of showing a band.
+    Product pages float like the home page by default ("Float over product pages
+    too"); the product section leaves room for the header (--ph-h, set by the JS).
 
   Script: assets/perfume-header.js (<perfume-header>). Styles: assets/perfume-header.css.
 {%- endcomment -%}
@@ -45,6 +47,10 @@
   assign cards = section.blocks | where: 'type', 'card'
   assign overlay = false
   if section.settings.overlay and template.name == 'index'
+    assign overlay = true
+  endif
+  # Owner 2026-12-01: transparent like the homepage on product pages too.
+  if section.settings.overlay_product and template.name == 'product'
     assign overlay = true
   endif
   assign logo_text = section.settings.logo_text | default: shop.name
@@ -424,6 +430,7 @@
     { "type": "checkbox", "id": "show_search", "label": "Show Search link", "default": true },
     { "type": "checkbox", "id": "show_account", "label": "Show account link", "default": true },
     { "type": "checkbox", "id": "overlay", "label": "Float over the home page hero", "default": true },
+    { "type": "checkbox", "id": "overlay_product", "label": "Float over product pages too", "info": "Transparent like the home page: only the boxes show; the product sits underneath.", "default": true },
     { "type": "checkbox", "id": "adapt_dark", "label": "Turn charcoal over dark sections", "default": true },
     { "type": "checkbox", "id": "blend", "label": "Header background follows the page", "info": "Inner pages: behind the boxes the header takes the colour of the section under it, so it disappears into the page. Off: the page background shows behind the boxes.", "default": true },
     {

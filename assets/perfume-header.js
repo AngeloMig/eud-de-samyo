@@ -25,6 +25,15 @@
       this.abort = new AbortController();
       const signal = this.abort.signal;
 
+      // The header's height, for pages it floats over (product pages leave this much room).
+      const publish = () => document.documentElement.style.setProperty('--ph-h', `${Math.round(this.offsetHeight)}px`);
+      publish();
+      if ('ResizeObserver' in window) {
+        this.heightObserver?.disconnect();
+        this.heightObserver = new ResizeObserver(publish);
+        this.heightObserver.observe(this);
+      }
+
       // Stagger index for the items' entrance.
       this.panel.querySelectorAll('.ph__item').forEach((item, i) => item.style.setProperty('--i', i));
       this.setOpen(false);

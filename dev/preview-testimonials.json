@@ -1,0 +1,182 @@
+[
+  {
+    "quote": "Grabe, the 1 ml vial was perfect para ma-test ko muna bago bumili ng full bottle. Sauvage na talaga ang signature ko.",
+    "name": "Paolo R.",
+    "city": "Bocaue, Bulacan",
+    "perfume": "Sauvage Eau de Parfum",
+    "featured": true,
+    "stars": 4.8,
+    "image": {
+      "src": "../dev/shop-images/samyo-dior-sauvage-edp.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Finally found my everyday scent. The trio let me try three without committing to one big bottle.",
+    "name": "Bea S.",
+    "city": "Guiguinto, Bulacan",
+    "perfume": "Light Blue",
+    "featured": false,
+    "stars": 4.7,
+    "image": {
+      "src": "https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Ang bango! My husband kept asking what I was wearing.",
+    "name": "Carla M.",
+    "city": "Mandaluyong",
+    "perfume": "Bright Crystal",
+    "featured": false,
+    "stars": 4.6,
+    "image": {
+      "src": "https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Packed so carefully, and the vial looked exactly like the photos.",
+    "name": "Miguel T.",
+    "city": "Taguig",
+    "perfume": "Terre d'Hermès",
+    "featured": false,
+    "stars": 4.5,
+    "image": {
+      "src": "../dev/shop-images/samyo-brand-hermes-1.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Sakto lang yung size for travel, hindi na ako nagdadala ng buong bote.",
+    "name": "Jessa L.",
+    "city": "Pasig",
+    "perfume": "Eros",
+    "featured": false,
+    "stars": 4.9,
+    "image": {
+      "src": "../dev/shop-images/samyo-brand-versace-1.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "I gave the Discovery six as a gift and she loved every single one.",
+    "name": "Ramon D.",
+    "city": "Malolos, Bulacan",
+    "perfume": "Discovery six",
+    "featured": false,
+    "stars": 4.6,
+    "image": {
+      "src": "../assets/sample-decant-square.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Legit and authentic, no doubts. Mabilis pa ang delivery.",
+    "name": "Kat A.",
+    "city": "Quezon City",
+    "perfume": "Dior Homme Intense",
+    "featured": false,
+    "stars": 4.6,
+    "image": {
+      "src": "../dev/shop-images/samyo-dior-homme-intense.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "The scent notes on the site helped me pick something I actually like.",
+    "name": "Andrea V.",
+    "city": "Angeles City, Pampanga",
+    "perfume": "The One",
+    "featured": false,
+    "stars": 4.5,
+    "image": {
+      "src": "../dev/shop-images/samyo-dg-the-one.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "First time ko mag-order ng decant online and super smooth ng experience.",
+    "name": "Joshua P.",
+    "city": "Manila",
+    "perfume": "Stronger With You Intensely",
+    "featured": false,
+    "stars": 4.9,
+    "image": {
+      "src": "../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Smells exactly like the bottle I tried at the mall, for a fraction of the price.",
+    "name": "Nina C.",
+    "city": "Makati",
+    "perfume": "Sauvage Eau de Parfum",
+    "featured": false,
+    "stars": 4.7,
+    "image": {
+      "src": "../dev/shop-images/samyo-dior-sauvage-edp.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Nakakatuwa yung handwritten note sa package. Small touch, big impression.",
+    "name": "Leo G.",
+    "city": "San Fernando, Pampanga",
+    "perfume": "Oud Wood",
+    "featured": false,
+    "stars": 4.9,
+    "image": {
+      "src": "../dev/shop-images/samyo-brand-tom-ford-3.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "I wore it to my sister's wedding and got so many compliments.",
+    "name": "Patricia Y.",
+    "city": "Balanga, Bataan",
+    "perfume": "Bright Crystal",
+    "featured": false,
+    "stars": 4.8,
+    "image": {
+      "src": "https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Swabe ang amoy, hindi masakit sa ulo. Pang-opisina talaga.",
+    "name": "Mark B.",
+    "city": "Meycauayan, Bulacan",
+    "perfume": "Light Blue",
+    "featured": false,
+    "stars": 4.8,
+    "image": {
+      "src": "https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Clear prices, honest descriptions, and they actually answered my questions.",
+    "name": "Elaine F.",
+    "city": "Marilao, Bulacan",
+    "perfume": "Terre d'Hermès",
+    "featured": false,
+    "stars": 4.7,
+    "image": {
+      "src": "../dev/shop-images/samyo-brand-hermes-1.webp"
+    },
+    "demo": true
+  },
+  {
+    "quote": "Since then, ito na ang go-to scent ko for date nights.",
+    "name": "Carlo N.",
+    "city": "San Jose del Monte, Bulacan",
+    "perfume": "Eros",
+    "featured": true,
+    "stars": 4.5,
+    "image": {
+      "src": "../dev/shop-images/samyo-brand-versace-1.webp"
+    },
+    "demo": true
+  }
+]

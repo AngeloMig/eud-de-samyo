@@ -166,3 +166,39 @@ body.phone .pframe2 { max-width: 390px; }
 @media (prefers-reduced-motion: reduce) {
   .sx-tile img, .sx-break img, .sx-break-notes, .sx-orb img, .sx-orb-card, .ex-icons .ico { transition: none; }
 }
+
+/* ---------- Where to buy in the product info (where-to-buy-ideas.html) ---------- */
+.wb-list { display: grid; gap: 8px; margin-top: 6px; }
+.wb-row { align-items: center; background: rgba(255,255,255,.55); border: 1px solid rgba(38,34,31,.1); border-radius: 10px; display: grid; gap: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; }
+.wb-row.is-best { background: #fff; border-color: rgba(38,34,31,.35); }
+.wb-row.is-best .wb-btn { grid-column: 1 / -1; min-height: 46px; }
+.wb-row.is-sangyo { background: color-mix(in srgb, #e5c583 18%, #fff); border-style: dashed; }
+.wb-who { display: grid; gap: 2px; min-width: 0; }
+.wb-who b { font: 500 19px/1.1 var(--serif); }
+.wb-who small { color: var(--muted); font-size: 11px; }
+.wb-aff { border: 1px solid rgba(38,34,31,.25); border-radius: 30px; font-size: 9px; font-weight: 600; letter-spacing: .12em; padding: 4px 8px; text-transform: uppercase; white-space: nowrap; }
+.wb-btn { align-items: center; border: 1px solid var(--ink); border-radius: 30px; display: inline-flex; font-size: 11px; font-weight: 600; gap: 6px; justify-content: center; min-height: 40px; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.wb-btn--dark { background: var(--ink); color: #fff; border-radius: 4px; letter-spacing: .06em; }
+.wb-btn--big { flex: 1; min-height: 50px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.wb-btn:hover { background: var(--ink); color: #fff; }
+.wb-main { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 6px; }
+.wb-main .wb-btn--big { flex-basis: 100%; }
+.wb-fold { border-bottom: 1px solid rgba(38,34,31,.12); border-top: 1px solid rgba(38,34,31,.12); }
+.wb-fold summary { align-items: center; cursor: pointer; display: flex; justify-content: space-between; list-style: none; min-height: 54px; }
+.wb-fold summary::-webkit-details-marker { display: none; }
+.wb-fold summary span { display: grid; gap: 2px; }
+.wb-fold summary b { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.wb-fold summary small { color: var(--muted); font-size: 11px; }
+.wb-fold[open] summary svg { transform: rotate(180deg); }
+.wb-fold .wb-row { margin-bottom: 8px; }
+.wb-disclose { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.wb-sets { font-size: 12px; }
+.wb-sets span { color: #a8874f; margin-right: 4px; }
+.wb-sets a { font-weight: 600; text-underline-offset: 3px; }
+.wb-gone { border: 1px dashed rgba(38,34,31,.3); border-radius: 8px; color: var(--muted); font-size: 11px; padding: 8px 10px; }
+.wb-example { background: #9b2c2c; border-radius: 4px; color: #fff; font: 11px sans-serif; padding: 4px 8px; position: absolute; right: 12px; top: 12px; z-index: 5; }
+.mp a.wb-btn:focus-visible, .wb-fold summary:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+@container frame (max-width: 600px) {
+  .wb-btn { min-height: 44px; }
+  .wb-main { flex-wrap: wrap; }
+}

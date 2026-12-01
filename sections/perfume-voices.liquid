@@ -8,40 +8,29 @@
   still under reduced motion (then they scroll sideways). The second copy of each row,
   needed for the endless loop, is hidden from assistive tech and from the keyboard.
 
-  Real reviews only: one "Review" block per genuine customer review, as written.
+  Genuine reviews use Review / Sourced perfume review blocks. Fictional examples
+  use Demo testimonial blocks, which always show a visible Demo label.
   With none, shoppers see nothing (an editor hint only). The rating summary reads the
   reviews.rating / rating_count metafields a reviews app fills; hidden without them.
   Styles: assets/perfume-voices.css.
 {%- endcomment -%}
 {%- liquid
   assign vid = 'PerfumeVoices-' | append: section.id
-  assign reviews = section.blocks | where: 'type', 'review'
-  assign external_reviews = section.blocks | where: 'type', 'external_review'
-  assign reviews = reviews | concat: external_reviews
-  assign external_summary = nil
-  for block in external_reviews
-    assign external_handle = block.settings.product.handle | default: block.settings.product_handle
-    if product.handle != blank and product.handle == external_handle
-      assign external_summary = block
-      break
-    endif
-  endfor
+  assign reviews = section.blocks
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
 -%}
 
 {%- if reviews.size > 0 or request.design_mode -%}
   {{ 'perfume-voices.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'perfume-testimonial-drag.js' | asset_url }}" defer="defer"></script>
 
-  <section id="{{ vid }}" class="pvo" style="--pvo-bg: {{ section.settings.background_color }}; --pvo-ink: {{ section.settings.text_color }}; --pvo-pt: {{ section.settings.padding_top }}px; --pvo-pb: {{ section.settings.padding_bottom }}px; --pvo-speed: {{ section.settings.speed }}s;" aria-labelledby="{{ vid }}-h">
+  <section id="{{ vid }}" class="pvo" data-pvo-draggable="{{ section.settings.draggable }}" style="--pvo-bg: {{ section.settings.background_color }}; --pvo-ink: {{ section.settings.text_color }}; --pvo-pt: {{ section.settings.padding_top }}px; --pvo-pb: {{ section.settings.padding_bottom }}px; --pvo-speed: {{ section.settings.speed }}s;" aria-labelledby="{{ vid }}-h">
     <span class="pd-anchor" id="{{ section.settings.anchor | default: 'voices' | remove: '#' }}"></span>
     <div class="pvo__head">
       {%- if section.settings.watermark != blank -%}<p class="pvo__ghost" aria-hidden="true">{{ section.settings.watermark | escape }}</p>{%- endif -%}
       {%- if section.settings.kicker != blank -%}<p class="pvo__kicker"><span aria-hidden="true">★</span> {{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h2 class="pvo__h" id="{{ vid }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
-      {%- if external_reviews.size > 0 -%}
-        <p class="pvo__disclosure">{{ section.settings.external_disclosure | escape }}</p>
-      {%- endif -%}
       {%- if section.settings.show_summary and rating != blank -%}
         {%- liquid
           assign r_value = rating.rating | times: 1.0
@@ -52,12 +41,6 @@
           <span class="pvo__stars" style="--pct: {{ r_pct }}%;" aria-hidden="true">★★★★★</span>
           <b>{{ r_value | round: 1 }}</b> <span aria-hidden="true">·</span>
           <b>{{ rating_count | default: 0 }}</b> {{ section.settings.summary_text | escape }}
-        </p>
-      {%- elsif section.settings.show_summary and external_summary != nil -%}
-        <p class="pvo__summary pvo__summary--external">
-          <span class="pvo__stars" style="--pct: {{ external_summary.settings.rating | times: 20 }}%;" aria-hidden="true">★★★★★</span>
-          <b>{{ external_summary.settings.rating }}/5</b>
-          <span>{{ external_summary.settings.count }} {{ external_summary.settings.count_label | escape }} for {{ product.title | escape }} on <a href="{{ external_summary.settings.source_url }}" target="_blank" rel="noopener noreferrer">{{ external_summary.settings.source | escape }}</a></span>
         </p>
       {%- endif -%}
     </div>
@@ -72,11 +55,19 @@
               {%- if row == 2 and which == 1 -%}{%- continue -%}{%- endif -%}
               {%- liquid
                 assign who = block.settings.name | default: 'Sangyó customer'
+                assign demo_review = false
+                if block.type == 'demo_review'
+                  assign demo_review = true
+                endif
                 assign external = false
                 if block.type == 'external_review'
                   assign external = true
                   assign external_handle = block.settings.product.handle | default: block.settings.product_handle
                   assign who = block.settings.name | default: block.settings.source
+                endif
+                assign normalized_name = who | strip | downcase
+                if normalized_name == 'none' or normalized_name == 'anonymous'
+                  assign who = 'Anonymous reviewer'
                 endif
                 assign parts = who | split: ' '
                 assign initials = parts.first | slice: 0, 1
@@ -85,35 +76,55 @@
                   assign initials = initials | append: last_initial
                 endif
                 assign stars = block.settings.stars | default: 0
+                assign review_product = block.settings.product
+                if review_product == blank and external
+                  assign review_product = all_products[external_handle]
+                endif
+                assign bottle = block.settings.image | default: review_product.featured_image
+                assign perfume_name = block.settings.perfume | default: review_product.title
+                assign card_score = block.settings.rating
+                if block.settings.card_score == 'reviewer' and stars > 0
+                  assign card_score = stars
+                endif
+                assign review_quote = block.settings.quote
+                assign translated = false
+                if section.settings.review_language == 'translated' and block.settings.translated_quote != blank
+                  assign review_quote = block.settings.translated_quote
+                  assign translated = true
+                endif
               -%}
               <figure class="pvo__card{% if block.settings.featured %} is-featured{% endif %}{% if external %} pvo__card--external{% endif %}" style="--tag: {{ block.settings.tag_colour | default: '#E5C583' }};" {{ block.shopify_attributes }}
+                {% if demo_review %}data-demo-review{% endif %}
                 {% if external %}data-external-review data-product-handle="{{ external_handle | escape }}" data-rating="{{ block.settings.rating }}" data-count="{{ block.settings.count }}" data-count-label="{{ block.settings.count_label | escape }}" data-source="{{ block.settings.source | escape }}" data-source-url="{{ block.settings.source_url }}"{% endif %}>
-                <span class="pvo__mark" aria-hidden="true">”</span>
-                {%- if block.settings.featured -%}<p class="pvo__featured"><span aria-hidden="true">★</span> {{ section.settings.featured_label | escape }}</p>{%- endif -%}
-                <div class="pvo__top">
-                  <span class="pvo__avatar" aria-hidden="true">{{ initials | upcase }}</span>
-                  {%- if block.settings.tag != blank -%}<span class="pvo__tag">{{ block.settings.tag | escape }}</span>{%- endif -%}
+                {% if demo_review %}<span class="pvo__demo-label">Demo · fictional testimonial</span>{% endif %}
+                <div class="pvo__bottle-head">
+                  {%- if bottle != blank -%}
+                    <span class="pvo__bottle">{{ bottle | image_url: width: 180 | image_tag: width: 60, height: 76, loading: 'lazy', alt: '' }}</span>
+                  {%- elsif block.settings.sample_decants -%}
+                    <span class="pvo__bottle"><img src="{{ 'sample-decant-set.webp' | asset_url }}" width="60" height="76" loading="lazy" alt=""></span>
+                  {%- endif -%}
+                  <div class="pvo__bottle-info">
+                    {%- if perfume_name != blank -%}<p class="pvo__perfume">{{ perfume_name | escape }}</p>{%- endif -%}
+                    {%- if external -%}
+                      <p class="pvo__compact-rating" aria-label="{% if block.settings.card_score == 'reviewer' %}Individual review: {{ card_score }} out of 5{% else %}{{ card_score }} out of 5, {{ block.settings.count }} {{ block.settings.count_label | escape }}{% endif %} on {{ block.settings.source | escape }}">
+                        <span class="pvo__stars" style="--pct: {{ card_score | times: 20 }}%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">{{ card_score }}<small>/5</small></span>
+                        {% if block.settings.card_score == 'reviewer' %}<small class="pvo__score-kind">Review rating</small>{% endif %}
+                      </p>
+                    {%- elsif stars > 0 -%}
+                      <p class="pvo__compact-rating" aria-label="{{ stars }} out of 5 stars"><span class="pvo__stars" style="--pct: {{ stars | times: 20 }}%;" aria-hidden="true">★★★★★</span><span class="pvo__score-number" aria-hidden="true">{{ stars }}<small>/5</small></span></p>
+                    {%- endif -%}
+                  </div>
                 </div>
-                {%- if external -%}
-                  <p class="pvo__community-score"><b>{{ block.settings.rating }}/5</b> · {{ block.settings.count }} {{ block.settings.count_label | escape }} on {{ block.settings.source | escape }}</p>
-                {%- endif -%}
-                {%- if stars > 0 -%}
-                  <p class="pvo__card-stars" aria-label="{{ stars }} out of 5 stars">{%- for i in (1..5) -%}<span{% if i > stars %} class="is-off"{% endif %} aria-hidden="true">★</span>{%- endfor -%}</p>
-                {%- endif -%}
-                {%- if block.settings.quote != blank -%}
-                  <blockquote class="pvo__quote"><p>“{{ block.settings.quote | escape }}”</p></blockquote>
+                {%- if review_quote != blank -%}
+                  <blockquote class="pvo__quote"><p>“{{ review_quote | escape }}”</p></blockquote>
+                  {%- if translated -%}<p class="pvo__translation">Salin mula sa English</p>{%- endif -%}
                 {%- elsif external -%}
-                  <p class="pvo__quote">Explore the original fragrance reviews on {{ block.settings.source | escape }}.</p>
+                  <p class="pvo__quote">No written review excerpt selected.</p>
                 {%- endif -%}
                 <figcaption class="pvo__who">
-                  <span>{{ who | escape }}{% if block.settings.city != blank %} · {{ block.settings.city | escape }}{% endif %}</span>
-                  {%- if block.settings.perfume != blank or section.settings.show_dates and block.settings.date != blank -%}
-                    <small>{% if block.settings.perfume != blank %}on {{ block.settings.perfume | escape }}{% endif %}{% if section.settings.show_dates and block.settings.date != blank %}{% if block.settings.perfume != blank %} · {% endif %}{{ block.settings.date | escape }}{% endif %}</small>
-                  {%- endif -%}
-                  {%- if external -%}
-                    <a class="pvo__source" href="{{ block.settings.source_url }}" target="_blank" rel="noopener noreferrer">{% if block.settings.quote != blank %}Read full review{% else %}Read reviews{% endif %} on {{ block.settings.source | escape }} ↗</a>
-                    {%- if block.settings.incentivized -%}<small class="pvo__incentive">Source average includes gifted or incentivized reviews.</small>{%- endif -%}
-                  {%- endif -%}
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">{{ initials | upcase }}</span><span>{{ who | escape }}</span>{% if block.settings.city != blank %} · {{ block.settings.city | escape }}{% endif %}</span>
+                  {%- if section.settings.show_dates and block.settings.date != blank -%}<small>{{ block.settings.date | escape }}</small>{%- endif -%}
                 </figcaption>
               </figure>
             {%- endfor -%}
@@ -140,41 +151,450 @@
   "tag": "div",
   "class": "section-perfume-voices",
   "settings": [
-    { "type": "paragraph", "content": "Real reviews only: one Review block per genuine customer review, in their own words." },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "What customers say" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved on skin," },
-    { "type": "text", "id": "heading_italic", "label": "Heading, italic part", "default": "worn every day" },
-    { "type": "text", "id": "watermark", "label": "Big blurred word behind", "default": "Loved" },
-    { "type": "checkbox", "id": "show_summary", "label": "Show the product's rating", "info": "Product pages: from the reviews app (reviews.rating metafield). Hidden without it.", "default": true },
-    { "type": "checkbox", "id": "show_dates", "label": "Show review dates", "default": false },
-    { "type": "textarea", "id": "external_disclosure", "label": "External reviews explanation", "default": "Selected excerpts and ratings from independent fragrance sites. These describe the full-size perfumes, not purchases or service from SANGYÓ. Ratings are a researched snapshot and may change." },
-    { "type": "text", "id": "summary_text", "label": "After the review count", "default": "reviews from Sangyó customers" },
-    { "type": "text", "id": "featured_label", "label": "Featured label", "default": "Featured" },
-    { "type": "range", "id": "speed", "label": "Drift speed (one loop)", "min": 30, "max": 150, "step": 5, "unit": "s", "default": 80 },
-    { "type": "text", "id": "anchor", "label": "Section anchor", "default": "voices" },
-    { "type": "color", "id": "background_color", "label": "Background", "default": "#F3F0EB" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#26221F" },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+    {
+      "type": "paragraph",
+      "content": "Use Review blocks for genuine feedback. Fictional design examples must use Demo testimonial blocks, which always display a Demo label."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved on skin,"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading, italic part",
+      "default": "worn every day"
+    },
+    {
+      "type": "text",
+      "id": "watermark",
+      "label": "Big blurred word behind",
+      "default": "Loved"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Show the product's rating",
+      "info": "Product pages: from the reviews app (reviews.rating metafield). Hidden without it.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "review_language",
+      "label": "Review language",
+      "options": [
+        {
+          "value": "original",
+          "label": "Original language"
+        },
+        {
+          "value": "translated",
+          "label": "Tagalog / Taglish translations"
+        }
+      ],
+      "default": "original",
+      "info": "Translations are labelled. Original wording is preserved in each block."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dates",
+      "label": "Show review dates",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "external_disclosure",
+      "label": "External reviews explanation",
+      "default": "Selected independent perfume reviews, not SANGYÓ purchase reviews. Original sources are linked below."
+    },
+    {
+      "type": "text",
+      "id": "summary_text",
+      "label": "After the review count",
+      "default": "reviews from Sangyó customers"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Featured label",
+      "default": "Featured"
+    },
+    {
+      "type": "checkbox",
+      "id": "draggable",
+      "label": "Drag or swipe testimonials",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Drift speed (one loop)",
+      "min": 30,
+      "max": 150,
+      "step": 5,
+      "unit": "s",
+      "default": 80
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor",
+      "default": "voices"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#F3F0EB"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#26221F"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
   ],
   "blocks": [
-{"type": "external_review", "name": "Sourced perfume review", "settings": [{"type": "product", "id": "product", "label": "Perfume"}, {"type": "text", "id": "product_handle", "label": "Product handle fallback", "info": "Used for matching until a product is chosen."}, {"type": "text", "id": "perfume", "label": "Perfume name"}, {"type": "text", "id": "source", "label": "Review source"}, {"type": "url", "id": "source_url", "label": "Original reviews link"}, {"type": "range", "id": "rating", "label": "Source overall score", "min": 0, "max": 5, "step": 0.1, "default": 0}, {"type": "number", "id": "count", "label": "Source rating or review count"}, {"type": "select", "id": "count_label", "label": "What the source counts", "options": [{"value": "reviews", "label": "Reviews"}, {"value": "ratings", "label": "Ratings"}], "default": "reviews"}, {"type": "textarea", "id": "quote", "label": "Short exact excerpt", "info": "Use the reviewer’s words. Keep total quoted words per source page under 25."}, {"type": "text", "id": "name", "label": "Reviewer display name"}, {"type": "range", "id": "stars", "label": "Individual review stars", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 when the individual score is not available."}, {"type": "checkbox", "id": "incentivized", "label": "Source includes incentivized reviews", "default": false}, {"type": "checkbox", "id": "featured", "label": "Featured dark card", "default": false}, {"type": "color", "id": "tag_colour", "label": "Tag colour", "default": "#E5C583"}, {"type": "text", "id": "tag", "label": "Tag", "default": "External review"}]},
+    {
+      "type": "external_review",
+      "name": "Sourced perfume review",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Perfume"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bottle picture",
+          "info": "Defaults to the selected perfume’s image."
+        },
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "Product handle fallback",
+          "info": "Used for matching until a product is chosen."
+        },
+        {
+          "type": "text",
+          "id": "perfume",
+          "label": "Perfume name"
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Review source"
+        },
+        {
+          "type": "url",
+          "id": "source_url",
+          "label": "Original reviews link"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Source overall score",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "card_score",
+          "label": "Score shown on card",
+          "options": [
+            {
+              "value": "overall",
+              "label": "Source overall score"
+            },
+            {
+              "value": "reviewer",
+              "label": "Individual review score"
+            }
+          ],
+          "default": "overall"
+        },
+        {
+          "type": "number",
+          "id": "count",
+          "label": "Source rating or review count"
+        },
+        {
+          "type": "select",
+          "id": "count_label",
+          "label": "What the source counts",
+          "options": [
+            {
+              "value": "reviews",
+              "label": "Reviews"
+            },
+            {
+              "value": "ratings",
+              "label": "Ratings"
+            }
+          ],
+          "default": "reviews"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Short exact excerpt",
+          "info": "Use the reviewer’s words. Keep total quoted words per source page under 25."
+        },
+        {
+          "type": "textarea",
+          "id": "translated_quote",
+          "label": "Tagalog / Taglish translation",
+          "info": "Faithful translation of the original excerpt, not a new review."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Reviewer display name"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Individual review stars",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 0,
+          "info": "0 when the individual score is not available."
+        },
+        {
+          "type": "checkbox",
+          "id": "incentivized",
+          "label": "Source includes incentivized reviews",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured dark card",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "tag_colour",
+          "label": "Tag colour",
+          "default": "#E5C583"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "External review"
+        }
+      ]
+    },
     {
       "type": "review",
       "name": "Review",
       "settings": [
-        { "type": "textarea", "id": "quote", "label": "Review", "info": "Exactly as the customer wrote it." },
-        { "type": "range", "id": "stars", "label": "Stars", "min": 0, "max": 5, "step": 1, "default": 5, "info": "The customer's own rating. 0 hides the stars." },
-        { "type": "text", "id": "name", "label": "Name", "info": "Ask first; a first name and initial is common." },
-        { "type": "text", "id": "city", "label": "City" },
-        { "type": "text", "id": "perfume", "label": "Perfume reviewed" },
-        { "type": "text", "id": "date", "label": "Date", "info": "When they wrote it, e.g. March 2025." },
-        { "type": "text", "id": "tag", "label": "Tag", "info": "Small label top right, e.g. the scent family or vial size." },
-        { "type": "color", "id": "tag_colour", "label": "Tag colour", "default": "#E5C583" },
-        { "type": "checkbox", "id": "featured", "label": "Featured (dark card)", "default": false }
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Perfume"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bottle picture",
+          "info": "Defaults to the selected perfume’s image."
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review",
+          "info": "Exactly as the customer wrote it."
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 5,
+          "info": "Use the review’s actual score. 0 hides the stars."
+        },
+        {
+          "type": "textarea",
+          "id": "translated_quote",
+          "label": "Tagalog / Taglish translation",
+          "info": "Faithful translation of the customer’s words."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Ask first; a first name and initial is common."
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "text",
+          "id": "perfume",
+          "label": "Perfume reviewed"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "info": "When they wrote it, e.g. March 2025."
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "info": "Small label top right, e.g. the scent family or vial size."
+        },
+        {
+          "type": "color",
+          "id": "tag_colour",
+          "label": "Tag colour",
+          "default": "#E5C583"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured (dark card)",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "sample_decants",
+          "label": "Show decant vial illustration",
+          "default": false,
+          "info": "For a decant set only, when no product image is chosen."
+        }
+      ]
+    },
+    {
+      "type": "demo_review",
+      "name": "Demo testimonial",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Perfume"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bottle picture",
+          "info": "Defaults to the selected perfume’s image."
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Fictional example",
+          "info": "Design demo only. Never presented as real customer feedback."
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 5,
+          "info": "Example score for the demo card."
+        },
+        {
+          "type": "textarea",
+          "id": "translated_quote",
+          "label": "Tagalog / Taglish translation",
+          "info": "Faithful translation of the customer’s words."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Ask first; a first name and initial is common."
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "text",
+          "id": "perfume",
+          "label": "Perfume reviewed"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "info": "When they wrote it, e.g. March 2025."
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "info": "Small label top right, e.g. the scent family or vial size."
+        },
+        {
+          "type": "color",
+          "id": "tag_colour",
+          "label": "Tag colour",
+          "default": "#E5C583"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured (dark card)",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "sample_decants",
+          "label": "Show decant vial illustration",
+          "default": false,
+          "info": "For a decant set only, when no product image is chosen."
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Customer voices" }]
+  "presets": [
+    {
+      "name": "Customer voices"
+    }
+  ]
 }
 {% endschema %}

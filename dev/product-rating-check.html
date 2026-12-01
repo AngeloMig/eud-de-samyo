@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANGYÓ · Stronger With You rating layout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=Italiana&family=Mrs+Saint+Delafield&display=swap"
+>
+<link rel="stylesheet" href="../assets/perfume-tokens.css?v=1795619949471">
+
+<style>
+  :root {
+    --font-body-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-body-style: normal;
+    --font-body-weight: 400;
+    --font-body-weight-bold: 600;
+    --font-heading-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+    --font-heading-style: normal;
+    --font-heading-weight: 500;
+  }
+</style>
+
+<style>
+  body { margin: 0; background: var(--pf-paper); color: var(--pf-ink); }
+  .preview-next { padding: 96px var(--pf-gutter); font-family: var(--pf-font-serif); font-size: var(--pf-display-sm); }
+</style>
+</head>
+<body>
+<script>
+  // PREVIEW ONLY: a fake cart (add, change, read) so Add to bag and the drawer work without a store.
+  (() => {
+    const variants = {"9001":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9002":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9003":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9004":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9005":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9006":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9007":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9008":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9009":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9010":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9011":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9012":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9013":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9014":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9015":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9016":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9017":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9018":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9019":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9020":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9021":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9022":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9023":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9024":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9025":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9026":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9027":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9028":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9029":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9030":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9031":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9032":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9033":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9034":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9035":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9036":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9037":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9038":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9039":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9040":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9041":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9042":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9043":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9044":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9045":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9046":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9047":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9048":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9049":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9050":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9051":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9052":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9053":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9054":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9055":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9056":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9057":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9058":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9059":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9060":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9061":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9062":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9063":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9064":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9065":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9066":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9067":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9068":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9069":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9070":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9071":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9072":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9073":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9074":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9075":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9076":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9077":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"1 ml","price":44000,"final_line_price":44000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9078":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"2 ml","price":80000,"final_line_price":80000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9079":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"5 ml","price":175000,"final_line_price":175000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9080":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"10 ml","price":254500,"final_line_price":254500,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"#product","currency":"PHP"},"9081":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"1 ml","price":51500,"final_line_price":51500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9082":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"2 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9083":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"5 ml","price":210000,"final_line_price":210000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9084":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"10 ml","price":306500,"final_line_price":306500,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"#product","currency":"PHP"},"9085":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"1 ml","price":52500,"final_line_price":52500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9086":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"2 ml","price":97500,"final_line_price":97500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9087":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"5 ml","price":212500,"final_line_price":212500,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9088":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"10 ml","price":311000,"final_line_price":311000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"#product","currency":"PHP"},"9089":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"1 ml","price":26500,"final_line_price":26500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9090":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"2 ml","price":46000,"final_line_price":46000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9091":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"5 ml","price":96000,"final_line_price":96000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9092":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"10 ml","price":137500,"final_line_price":137500,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"#product","currency":"PHP"},"9097":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"60 ml","price":620000,"final_line_price":620000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9098":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"100 ml","price":890000,"final_line_price":890000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9099":{"product_title":"Sauvage Eau de Parfum","vendor":"Dior","variant_title":"200 ml","price":1390000,"final_line_price":1390000,"image":"../dev/shop-images/samyo-dior-sauvage-edp.webp","url":"product.html","currency":"PHP"},"9100":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"50 ml","price":610000,"final_line_price":610000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"product.html","currency":"PHP"},"9101":{"product_title":"Dior Homme Intense","vendor":"Dior","variant_title":"100 ml","price":850000,"final_line_price":850000,"image":"../dev/shop-images/samyo-dior-homme-intense.webp","url":"product.html","currency":"PHP"},"9102":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"50 ml","price":430000,"final_line_price":430000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"product.html","currency":"PHP"},"9103":{"product_title":"The One","vendor":"Dolce & Gabbana","variant_title":"100 ml","price":590000,"final_line_price":590000,"image":"../dev/shop-images/samyo-dg-the-one.webp","url":"product.html","currency":"PHP"},"9104":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"50 ml","price":520000,"final_line_price":520000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"product.html","currency":"PHP"},"9105":{"product_title":"Stronger With You Intensely","vendor":"Emporio Armani","variant_title":"100 ml","price":720000,"final_line_price":720000,"image":"../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp","url":"product.html","currency":"PHP"}};
+    const ids = Object.keys(variants);
+    const items = [];
+    let note = '';
+    const put = (id, qty) => {
+      const v = variants[id];
+      if (!v) return;
+      const it = items.find((x) => x.key === 'k' + id);
+      if (it) it.quantity += qty;
+      else items.push({ key: 'k' + id, variant_id: Number(id), quantity: qty, ...v });
+    };
+    // Start with two items, like the header's demo count.
+    if (ids.length) { put(ids[1] || ids[0], 1); put(ids[ids.length - 1], 1); }
+    const cart = () => {
+      items.forEach((x) => { x.final_price = x.price; x.final_line_price = x.price * x.quantity; });
+      return { item_count: items.reduce((a, x) => a + x.quantity, 0), total_price: items.reduce((a, x) => a + x.final_line_price, 0), currency: 'PHP', note, items };
+    };
+    const realFetch = window.fetch.bind(window);
+    const json = (o) => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    window.fetch = async (url, opts = {}) => {
+      const u = String(url);
+      if (u.endsWith('/cart/add.js')) {
+        await new Promise((r) => setTimeout(r, 900));
+        const id = opts.body && opts.body.get ? opts.body.get('id') : null;
+        put(id, 1);
+        const it = items.find((x) => x.key === 'k' + id) || {};
+        return json({ ...it, quantity: 1 });
+      }
+      if (u.endsWith('/cart/change.js')) {
+        await new Promise((r) => setTimeout(r, 350));
+        const b = JSON.parse(opts.body || '{}');
+        const i = items.findIndex((x) => x.key === b.id);
+        if (i > -1) { if (b.quantity > 0) items[i].quantity = b.quantity; else items.splice(i, 1); }
+        return json(cart());
+      }
+      if (u.endsWith('/cart/update.js')) {
+        const b = JSON.parse(opts.body || '{}');
+        if (typeof b.note === 'string') note = b.note;
+        return json(cart());
+      }
+      if (u.endsWith('/cart.js')) return json(cart());
+      return realFetch(url, opts);
+    };
+  })();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
+<main><link rel="stylesheet" href="../assets/perfume-product.css?v=1796106427293">
+<script src="../assets/perfume-external-reviews.js?v=1796106427286" defer="defer"></script>
+<script src="../assets/perfume-product.js?v=1796073064391" defer="defer"></script><style>#PerfumeProduct-rating-check {
+    --pp-bg: #F1D2C6;
+    --pp-ink: #26221F;
+    --pp-scale: 1;
+  }</style><perfume-product
+  id="PerfumeProduct-rating-check"
+  class="pp"
+  data-url="product.html"
+  data-mode="media"
+  data-active="0"
+  data-cart-add="/cart/add"
+
+>
+  <span class="pd-anchor" id="overview"></span><nav class="pp__crumbs" aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href="collection.html">Shop all</a></li><li><a href="collection.html">Emporio Armani</a></li><li><a href="product.html" aria-current="page">Stronger With You Intensely</a></li>
+      </ol>
+    </nav><div class="pp__main">
+    <div class="pp__info"><div class="pp__title pp__part" data-block-id="rating-check-b1"><p class="pp__brand">EMPORIO ARMANI</p><h1 class="pp__name">Stronger With You Intensely</h1>
+              <p class="pp__meta"><span>Eau de Parfum</span><span class="pp__stock is-in" data-pp-stock data-in="In stock" data-out="Sold out">In stock</span></p>
+            </div><a class="pp__rating pp__part pp__rating--corner is-empty" data-perfume-external-rating data-product-handle="emporio-armani-stronger-with-you-intensely" href="#reviews" data-block-id="rating-check-b2">
+                <span class="pp__stars" style="--pct: 0%;" aria-hidden="true"><span>★★★★★</span></span>
+                <span class="pp__rating-text">No reviews yet</span>
+              </a><div class="pp__price-block pp__part" data-block-id="rating-check-b3">
+              <p class="pp__price" role="status">
+                <span data-pp-price>₱5,200.00</span>
+                <s class="pp__compare" data-pp-compare hidden></s>
+              </p><p class="pp__small">Shipping worked out at checkout.</p><form method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" id="PerfumeInstallment-rating-check" class="pp__installments" novalidate><input type="hidden" name="id" value="9104">
+                </form></div><div class="pp__notes pp__part" data-block-id="rating-check-b5">
+                <p class="pp__label">Smells like</p>
+                <ul class="pp-chips" role="list"><li class="pp-chip" style="--n: 1;">
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo" style="--tint: #F1DCD6;" aria-hidden="true">
+    <img src="../assets/sample-scent-pepper.webp?v=1795619949475" alt="" loading="lazy" width="160" height="160">
+  </span></span>
+                    <span class="pp-chip__label">Pink pepper</span>
+                  </li><li class="pp-chip" style="--n: 2;">
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1553499944-e4297a0af1bd?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
+  </span></span>
+                    <span class="pp-chip__label">Cinnamon</span>
+                  </li><li class="pp-chip" style="--n: 3;">
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1682482198446-4cbf92f85a4b?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
+  </span></span>
+                    <span class="pp-chip__label">Vanilla</span>
+                  </li><li class="pp-chip" style="--n: 4;">
+                    <span class="pp-chip__art" aria-hidden="true"><svg class="pf-note-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#EADBCB"/><g fill="none" stroke="#3E271B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.12 0 0 1.12 -2.88 -2.88)"><path d="M11.5 25.5c-1-5 3-8.8 9-9.8 7-1.1 13 .9 14 4.9.9 3.9-4 6.9-11 7.9-6 .9-11.2 0-12-3Z" fill="#5A3A26"/><path d="M15.5 22.2c3-.9 6-1 9 0M17.5 25.3c3 .1 7-.4 10-1.9M21.8 19.3c3 0 6 .5 8 1.5" stroke="#A07A5E" stroke-width="1"/><path d="M22.5 34.5c0-3 3-5 7-5 4 0 6.5 1.5 6.5 3.5s-3 3.6-7 3.6c-3.5 0-6.5-.5-6.5-2.1Z" fill="#6E4A32"/><path d="M25.5 33c2-.6 4.5-.8 7-.2" stroke="#A07A5E" stroke-width="1"/></g></svg></span>
+                    <span class="pp-chip__label">Tonka</span>
+                  </li></ul><a class="pp__see-all pp__profile-link" href="#scent-dna">Explore the full scent profile <span aria-hidden="true">↗</span></a><p class="pp__profile-sub">Scent DNA · Notes · Performance · Best for · For you</p></div><div class="pp__picker pp__part" data-block-id="rating-check-b6" data-pp-picker><fieldset class="pp__option">
+                    <legend class="pp__label">Size</legend>
+                    <div class="pp__pills"><label class="pp-pill">
+                          <input
+                            type="radio"
+                            name="pp-option-rating-check-0"
+                            value="50 ml"
+                            data-option-index="0"
+                            checked
+                          >
+                          <span>50 ml</span>
+                        </label><label class="pp-pill">
+                          <input
+                            type="radio"
+                            name="pp-option-rating-check-0"
+                            value="100 ml"
+                            data-option-index="0"
+
+                          >
+                          <span>100 ml</span>
+                        </label></div>
+                  </fieldset></div><div class="pp__buy pp__part" data-block-id="rating-check-b7"><form method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" id="PerfumeProductForm-rating-check" class="pp__form" data-pp-form="true" novalidate><input type="hidden" name="id" value="9104" data-pp-variant-input>
+                <div class="pp__buy-row"><div class="pp__qty" role="group" aria-label="Quantity">
+                      <button type="button" data-pp-qty="-1" aria-label="One fewer">−</button>
+                      <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity" data-pp-qty-input>
+                      <button type="button" data-pp-qty="1" aria-label="One more">+</button>
+                    </div><button
+                    type="submit"
+                    class="pf-button pp__add"
+                    data-pp-add
+                    data-label="Add to bag"
+                    data-soldout="Sold out"
+                    data-adding="Adding…"
+                    data-added="Added ✓"
+
+                  >
+                    <span class="pp-roll" aria-hidden="true">
+                      <span class="pp-roll__track">
+                        <span data-pp-add-label>Add to bag</span>
+                        <span>Adding…</span>
+                        <span>Added ✓</span>
+                      </span>
+                    </span>
+                    <span class="pf-visually-hidden" data-pp-add-sr>Add to bag</span>
+                    <span class="pp__add-price" aria-hidden="true" data-pp-add-price>₱5,200.00</span>
+                  </button>
+                </div><p class="pp__status" role="status" data-pp-status></p></form></div><div class="pp__text pp__part rte" data-block-id="rating-check-b8"><p>100% authentic designer fragrances · Secure checkout</p></div></div>
+
+    <div class="pp__stage" data-pp-stage role="region" aria-roledescription="carousel" aria-label="Stronger With You Intensely"><p class="pp__big" aria-hidden="true">Stronger With You Intensely</p><div class="pp__floor"><button
+              type="button"
+              class="pp-slide"
+              data-index="0"
+              data-offset="0"
+              data-media-id="505"
+              aria-label="Stronger With You Intensely"
+              aria-current="true"
+            >
+              <span class="pp-slide__pose">
+                <img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="Stronger With You Intensely" class="pp-slide__img" loading="eager">
+              </span>
+            </button><button
+              type="button"
+              class="pp-slide"
+              data-index="1"
+              data-offset="1"
+              data-media-id="506"
+              aria-label="Stronger With You Intensely"
+
+            >
+              <span class="pp-slide__pose">
+                <img src="../dev/shop-images/with-box/samyo-armani-stronger-with-you-intensely.webp" alt="Stronger With You Intensely" class="pp-slide__img" loading="eager">
+              </span>
+            </button></div><div class="pp__controls">
+          <button type="button" class="pp__arrow" data-pp-prev aria-label="Previous">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12 4l-6 6 6 6"/></svg>
+          </button>
+          <p class="pp__count" aria-live="polite"><span data-pp-index>01</span><i aria-hidden="true"></i><span>02</span></p>
+          <button type="button" class="pp__arrow" data-pp-next aria-label="Next">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8 4l6 6-6 6"/></svg>
+          </button>
+        </div></div>
+  </div><div class="pp-sticky" data-pp-sticky aria-hidden="true" inert>
+      <span class="pp-sticky__img"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span>
+      <span class="pp-sticky__text">
+        <span class="pp-sticky__name">Stronger With You Intensely</span>
+        <span class="pp-sticky__meta"><span data-pp-sticky-variant>50 ml</span> · <span data-pp-price-copy>₱5,200.00</span>
+        </span>
+      </span><button type="button" class="pf-button pp-sticky__btn" data-pp-sticky-add tabindex="-1" >
+          <span data-pp-sticky-label>Add to bag</span>
+        </button></div><script type="application/json" data-pp-variants>
+    [{
+          "id": 9104,
+          "title": "50 ml",
+          "options": ["50 ml"],
+          "available": true,
+          "price": "₱5,200.00",
+          "compare": null,
+          "media": null
+        },{
+          "id": 9105,
+          "title": "100 ml",
+          "options": ["100 ml"],
+          "available": true,
+          "price": "₱7,200.00",
+          "compare": null,
+          "media": null
+        }]
+  </script>
+</perfume-product><script type="application/ld+json">
+    {}
+  </script>
+<link rel="stylesheet" href="../assets/perfume-voices.css?v=1796107826033">
+  <script src="../assets/perfume-testimonial-drag.js?v=1796105855730" defer="defer"></script>
+
+  <section id="PerfumeVoices-rating-source" class="pvo" data-pvo-draggable="true" style="--pvo-bg: #F3F0EB; --pvo-ink: #26221F; --pvo-pt: 96px; --pvo-pb: 96px; --pvo-speed: 80s;" aria-labelledby="PerfumeVoices-rating-source-h">
+    <span class="pd-anchor" id="voices"></span>
+    <div class="pvo__head"><p class="pvo__ghost" aria-hidden="true">Loved</p><p class="pvo__kicker"><span aria-hidden="true">★</span> Fragrance community reviews</p><h2 class="pvo__h" id="PerfumeVoices-rating-source-h">Loved on skin, <em>worn every day</em></h2></div><div class="pvo__rows" role="region" aria-label="Loved on skin," tabindex="0"><div class="pvo__row pvo__row--1">
+              <div class="pvo__track">
+                <div class="pvo__set"><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b1"
+
+                data-external-review data-product-handle="dior-sauvage-eau-de-parfum" data-rating="4.6" data-count="2476" data-count-label="reviews" data-source="Dior" data-source-url="https://eco-beauty-sfra.dior.com/en_us/beauty/products/sauvage-eau-de-parfum-Y0785220.html">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 2476 reviews on Dior">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><p class="pvo__quote">No written review excerpt selected.</p><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">D</span><span>Dior</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b3"
+
+                data-external-review data-product-handle="hermes-terre-d-hermes-eau-de-toilette" data-rating="4.9" data-count="25" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/hermes/terre-dhermes-eau-de-toilette-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.9 out of 5, 25 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Nice, but a bit soapy after scent”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CC</span><span>Carl C.</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b5"
+
+                data-external-review data-product-handle="eros-eau-de-toilette" data-rating="4.4" data-count="31" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/versace/eros-eau-de-toilette-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.4 out of 5, 31 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 88%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.4<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“it smells good and last long”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">R</span><span>Rocklinne</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b7"
+
+                data-external-review data-product-handle="wood-sage-sea-salt-cologne" data-rating="4.5" data-count="10" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/jo-malone-wood-sage-sea-salt.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Wood Sage &amp; Sea Salt Cologne</p><p class="pvo__compact-rating" aria-label="4.5 out of 5, 10 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“This is my signature scent.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">K</span><span>Kristal</span></span></figcaption>
+              </figure><figure class="pvo__card is-featured pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b9"
+
+                data-external-review data-product-handle="emporio-armani-stronger-with-you-intensely" data-rating="4.9" data-count="28" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/giorgio-armani/stronger-with-you-intensely-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Stronger With You Intensely</p><p class="pvo__compact-rating" aria-label="4.9 out of 5, 28 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“good longevity, i will buy again.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">M</span><span>mimi</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b11"
+
+                data-external-review data-product-handle="bright-crystal-eau-de-toilette" data-rating="4.6" data-count="1253" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/versace/bright-crystal-perfume">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 1253 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Love this fragrance!”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">D</span><span>Deb</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b13"
+
+                data-external-review data-product-handle="wood-sage-sea-salt-cologne" data-rating="4.5" data-count="10" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/jo-malone-wood-sage-sea-salt.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Wood Sage &amp; Sea Salt Cologne</p><p class="pvo__compact-rating" aria-label="Individual review: 3 out of 5 on FragranceX">
+                        <span class="pvo__stars" style="--pct: 60%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">3<small>/5</small></span>
+                        <small class="pvo__score-kind">Review rating</small>
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“The scent is great, but definitely is not long-lasting.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MC</span><span>My Cherie</span></span></figcaption>
+              </figure></div>
+                <div class="pvo__set" aria-hidden="true" inert><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b1"
+
+                data-external-review data-product-handle="dior-sauvage-eau-de-parfum" data-rating="4.6" data-count="2476" data-count-label="reviews" data-source="Dior" data-source-url="https://eco-beauty-sfra.dior.com/en_us/beauty/products/sauvage-eau-de-parfum-Y0785220.html">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Sauvage Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 2476 reviews on Dior">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><p class="pvo__quote">No written review excerpt selected.</p><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">D</span><span>Dior</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b3"
+
+                data-external-review data-product-handle="hermes-terre-d-hermes-eau-de-toilette" data-rating="4.9" data-count="25" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/hermes/terre-dhermes-eau-de-toilette-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Terre d&#39;Hermès Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.9 out of 5, 25 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Nice, but a bit soapy after scent”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">CC</span><span>Carl C.</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b5"
+
+                data-external-review data-product-handle="eros-eau-de-toilette" data-rating="4.4" data-count="31" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/versace/eros-eau-de-toilette-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Eros Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.4 out of 5, 31 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 88%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.4<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“it smells good and last long”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">R</span><span>Rocklinne</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b7"
+
+                data-external-review data-product-handle="wood-sage-sea-salt-cologne" data-rating="4.5" data-count="10" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/jo-malone-wood-sage-sea-salt.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Wood Sage &amp; Sea Salt Cologne</p><p class="pvo__compact-rating" aria-label="4.5 out of 5, 10 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“This is my signature scent.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">K</span><span>Kristal</span></span></figcaption>
+              </figure><figure class="pvo__card is-featured pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b9"
+
+                data-external-review data-product-handle="emporio-armani-stronger-with-you-intensely" data-rating="4.9" data-count="28" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/giorgio-armani/stronger-with-you-intensely-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Stronger With You Intensely</p><p class="pvo__compact-rating" aria-label="4.9 out of 5, 28 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 98%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.9<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“good longevity, i will buy again.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">M</span><span>mimi</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b11"
+
+                data-external-review data-product-handle="bright-crystal-eau-de-toilette" data-rating="4.6" data-count="1253" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/versace/bright-crystal-perfume">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/bcrystalw.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Bright Crystal Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 1253 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Love this fragrance!”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">D</span><span>Deb</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b13"
+
+                data-external-review data-product-handle="wood-sage-sea-salt-cologne" data-rating="4.5" data-count="10" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/jo-malone-wood-sage-sea-salt.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Wood Sage &amp; Sea Salt Cologne</p><p class="pvo__compact-rating" aria-label="Individual review: 3 out of 5 on FragranceX">
+                        <span class="pvo__stars" style="--pct: 60%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">3<small>/5</small></span>
+                        <small class="pvo__score-kind">Review rating</small>
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“The scent is great, but definitely is not long-lasting.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">MC</span><span>My Cherie</span></span></figcaption>
+              </figure></div>
+              </div>
+            </div><div class="pvo__row pvo__row--2">
+              <div class="pvo__track">
+                <div class="pvo__set"><figure class="pvo__card is-featured pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b2"
+
+                data-external-review data-product-handle="dior-homme-intense" data-rating="4.5" data-count="171" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="4.5 out of 5, 171 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“smells like a powdery, floral, and earthy fragrance.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Sam22</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b4"
+
+                data-external-review data-product-handle="uomo-born-in-roma-eau-de-toilette" data-rating="4.8" data-count="15" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/valentino/valentino-uomo-born-in-roma-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-valentino-2.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Uomo Born in Roma Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.8 out of 5, 15 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“would buy this product again, although I wish it were stronger”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">T</span><span>T</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b6"
+
+                data-external-review data-product-handle="y-eau-de-parfum" data-rating="4.7" data-count="5995" data-count-label="reviews" data-source="YSL Beauty" data-source-url="https://www.yslbeautyus.com/refillable-fragrance/y-eau-de-parfum/3614274057348.html">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/ysl-y-edp.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Y Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.7 out of 5, 5995 reviews on YSL Beauty">
+                        <span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“This cologne smells amazing, I’ve ordered twice now.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Slim</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b8"
+
+                data-external-review data-product-handle="dolce-gabbana-the-one" data-rating="4.4" data-count="34" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/dolce-gabbana/the-one-for-men-eau-de-parfum-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">The One for Men Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.4 out of 5, 34 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 88%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.4<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Great smell strength!”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Sam</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b10"
+
+                data-external-review data-product-handle="light-blue-eau-de-toilette" data-rating="4.6" data-count="2055" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/dolce-and-gabbana/light-blue-perfume">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 2055 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“It is fresh, with a hit of citrus.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">AR</span><span>Anonymous reviewer</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b12"
+
+                data-external-review data-product-handle="dior-homme-intense" data-rating="4.5" data-count="171" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="Individual review: 4 out of 5 on FragranceX">
+                        <span class="pvo__stars" style="--pct: 80%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4<small>/5</small></span>
+                        <small class="pvo__score-kind">Review rating</small>
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“It lasts long on the skin or clothing but doesn&#39;t project that well.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">A</span><span>Ady</span></span></figcaption>
+              </figure></div>
+                <div class="pvo__set" aria-hidden="true" inert><figure class="pvo__card is-featured pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b2"
+
+                data-external-review data-product-handle="dior-homme-intense" data-rating="4.5" data-count="171" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="4.5 out of 5, 171 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 90%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.5<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“smells like a powdery, floral, and earthy fragrance.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Sam22</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b4"
+
+                data-external-review data-product-handle="uomo-born-in-roma-eau-de-toilette" data-rating="4.8" data-count="15" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/valentino/valentino-uomo-born-in-roma-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-brand-valentino-2.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Uomo Born in Roma Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.8 out of 5, 15 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 96%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.8<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“would buy this product again, although I wish it were stronger”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">T</span><span>T</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b6"
+
+                data-external-review data-product-handle="y-eau-de-parfum" data-rating="4.7" data-count="5995" data-count-label="reviews" data-source="YSL Beauty" data-source-url="https://www.yslbeautyus.com/refillable-fragrance/y-eau-de-parfum/3614274057348.html">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/source-photos/fragrancex/ysl-y-edp.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Y Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.7 out of 5, 5995 reviews on YSL Beauty">
+                        <span class="pvo__stars" style="--pct: 94%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.7<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“This cologne smells amazing, I’ve ordered twice now.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Slim</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b8"
+
+                data-external-review data-product-handle="dolce-gabbana-the-one" data-rating="4.4" data-count="34" data-count-label="ratings" data-source="Notino" data-source-url="https://www.notino.co.uk/reviews/dolce-gabbana/the-one-for-men-eau-de-parfum-for-men/">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">The One for Men Eau de Parfum</p><p class="pvo__compact-rating" aria-label="4.4 out of 5, 34 ratings on Notino">
+                        <span class="pvo__stars" style="--pct: 88%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.4<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“Great smell strength!”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">S</span><span>Sam</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b10"
+
+                data-external-review data-product-handle="light-blue-eau-de-toilette" data-rating="4.6" data-count="2055" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/dolce-and-gabbana/light-blue-perfume">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="https://img.fragrancex.com/images/products/sku/large/wlightblue.jpg" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Light Blue Eau de Toilette</p><p class="pvo__compact-rating" aria-label="4.6 out of 5, 2055 reviews on FragranceX">
+                        <span class="pvo__stars" style="--pct: 92%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4.6<small>/5</small></span>
+
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“It is fresh, with a hit of citrus.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">AR</span><span>Anonymous reviewer</span></span></figcaption>
+              </figure><figure class="pvo__card pvo__card--external" style="--tag: #E5C583;" data-block-id="rating-source-b12"
+
+                data-external-review data-product-handle="dior-homme-intense" data-rating="4.5" data-count="171" data-count-label="reviews" data-source="FragranceX" data-source-url="https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne">
+
+                <div class="pvo__bottle-head"><span class="pvo__bottle"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span><div class="pvo__bottle-info"><p class="pvo__perfume">Dior Homme Intense</p><p class="pvo__compact-rating" aria-label="Individual review: 4 out of 5 on FragranceX">
+                        <span class="pvo__stars" style="--pct: 80%;" aria-hidden="true">★★★★★</span>
+                        <span class="pvo__score-number" aria-hidden="true">4<small>/5</small></span>
+                        <small class="pvo__score-kind">Review rating</small>
+                      </p></div>
+                </div><blockquote class="pvo__quote"><p>“It lasts long on the skin or clothing but doesn&#39;t project that well.”</p></blockquote><figcaption class="pvo__who">
+                  <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">A</span><span>Ady</span></span></figcaption>
+              </figure></div>
+              </div>
+            </div></div></section>
+</main>
+
+</body>
+</html>
