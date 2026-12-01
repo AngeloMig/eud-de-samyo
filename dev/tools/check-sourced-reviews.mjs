@@ -59,7 +59,7 @@ assert.equal((preview.match(/data-demo-review/g)||[]).length,30);
 assert.ok(preview.includes('Design preview · Includes fictional'));
 assert.ok(!preview.includes('class="pvo__demo-label"'));
 const publicPreview=readFileSync('dev/product-public-review-check.html','utf8');
-assert.equal((publicPreview.match(/data-demo-review/g)||[]).length,0,'fictional cards automatically hide when store password is removed');
+assert.equal((publicPreview.match(/data-demo-review/g)||[]).length,0,'fictional product cards hide when private layout preview is switched off');
 assert.equal((publicPreview.match(/data-external-review/g)||[]).length,26);
 assert.ok(preview.includes('Review rating'));
 assert.ok(!preview.includes('Read full review'));
@@ -85,3 +85,5 @@ assert.equal((combinedPreview.match(/data-external-review/g)||[]).length,26);
 assert.equal((combinedPreview.match(/class="pvo__demo-label"/g)||[]).length,30);
 assert.equal((combinedPreview.match(/class="pvo__rows"/g)||[]).length,1,'one combined collection with two rows');
 console.log('Combined demo: 28 cards, both rows mixed, 15 visible demo labels, genuine data unchanged.');
+
+assert.ok(!readFileSync('sections/perfume-voices.liquid','utf8').includes('shop.password_enabled'),'never depend on unavailable Liquid shop property');

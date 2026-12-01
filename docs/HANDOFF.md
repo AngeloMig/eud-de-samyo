@@ -1,5 +1,20 @@
 # Handoff: Sangyo perfume theme
 
+## Fixed missing Taglish on Shopify after push (2026-12-01)
+
+- Previous automatic password guard was WRONG: `shop.password_enabled` is an
+  Admin API field, not a documented Liquid shop property. Local mock hid the
+  problem. Owner's commit 676c9fa reached GitHub, but Shopify omitted demos.
+- Replaced it with the section's explicit `private_preview` toggle (already on
+  in product.json). One preview notice, 28 mixed cards, no per-card Demo pills.
+  Turn this setting OFF before public launch to hide fictional product cards.
+  This is MANUAL; no claim of automatic password-removal detection remains valid.
+  Dedicated labelled demo-page cards keep their labels as before.
+- Removed the fake password field from local mocks. Regression assertion rejects
+  reintroducing the unavailable property; preview-off rendering must contain only
+  13 genuine cards. No commit/push performed; owner handles GitHub Desktop.
+
+
 ## Password-protected combined product preview (2026-12-01)
 
 - Owner clarified store is password protected and requested seeing the combined

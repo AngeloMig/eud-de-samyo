@@ -581,7 +581,6 @@ if (homme) {
   } };
   const productTpl = readJSON(join(root, 'templates/product.json'));
   const pScope = {
-    shop: { ...globals.shop, password_enabled: true },
     product: homme,
     collection: null,
     template: { name: 'product' },
@@ -603,7 +602,7 @@ if (homme) {
   }
   writeFileSync(join(root, 'dev/product.html'), page('Sangyo product preview', `${pHeader}\n<main id="MainContent">${pParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/product.html (Dior Homme Intense)');
-  const publicVoices = await renderSection('perfume-voices', 'public-review-check', {}, productTpl.sections.voices, {}, { ...pScope, shop: { ...globals.shop, password_enabled: false } });
+  const publicVoices = await renderSection('perfume-voices', 'public-review-check', { private_preview: false }, productTpl.sections.voices, {}, pScope);
   writeFileSync(join(root, 'dev/product-public-review-check.html'), page('SANGYÓ · public review guard check', '<main>' + publicVoices + '</main>', false));
   // Separate labelled demo page; product-template examples are password-gated.
   const demoTestimonials = readJSON(join(root, 'dev/preview-testimonials.json'));
