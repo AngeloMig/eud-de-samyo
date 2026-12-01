@@ -884,6 +884,289 @@
       "settings": {
         "link": "/pages/contact"
       }
+    },
+    "voices": {
+      "type": "perfume-voices",
+      "blocks": {
+        "source_homme": {
+          "type": "external_review",
+          "settings": {
+            "product": "dior-homme-intense",
+            "product_handle": "dior-homme-intense",
+            "perfume": "Dior Homme Intense",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne",
+            "rating": 4.5,
+            "count": 171,
+            "count_label": "reviews",
+            "quote": "smells like a powdery, floral, and earthy fragrance.",
+            "translated_quote": "Powdery at floral ang amoy, na may pagka-earthy.",
+            "name": "Sam22",
+            "stars": 5,
+            "incentivized": false,
+            "featured": true,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_terre": {
+          "type": "external_review",
+          "settings": {
+            "product": "hermes-terre-d-hermes-eau-de-toilette",
+            "product_handle": "hermes-terre-d-hermes-eau-de-toilette",
+            "perfume": "Terre d'Hermès Eau de Toilette",
+            "source": "Notino",
+            "source_url": "https://www.notino.co.uk/reviews/hermes/terre-dhermes-eau-de-toilette-for-men/",
+            "rating": 4.9,
+            "count": 25,
+            "count_label": "ratings",
+            "quote": "Nice, but a bit soapy after scent",
+            "translated_quote": "Maganda, pero medyo amoy sabon sa bandang huli.",
+            "name": "Carl C.",
+            "stars": 0,
+            "incentivized": true,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_roma": {
+          "type": "external_review",
+          "settings": {
+            "product": "uomo-born-in-roma-eau-de-toilette",
+            "product_handle": "uomo-born-in-roma-eau-de-toilette",
+            "perfume": "Uomo Born in Roma Eau de Toilette",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/valentino/valentino-uomo-born-in-roma-cologne",
+            "rating": 4.8,
+            "count": 15,
+            "count_label": "reviews",
+            "quote": "would buy this product again, although I wish it were stronger",
+            "translated_quote": "Bibili ako ulit nito, pero sana mas malakas ang amoy.",
+            "name": "T",
+            "stars": 4,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_eros": {
+          "type": "external_review",
+          "settings": {
+            "product": "eros-eau-de-toilette",
+            "product_handle": "eros-eau-de-toilette",
+            "perfume": "Eros Eau de Toilette",
+            "source": "Notino",
+            "source_url": "https://www.notino.co.uk/reviews/versace/eros-eau-de-toilette-for-men/",
+            "rating": 4.4,
+            "count": 31,
+            "count_label": "ratings",
+            "quote": "it smells good and last long",
+            "translated_quote": "Mabango at matagal ang kapit.",
+            "name": "Rocklinne",
+            "stars": 0,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_y": {
+          "type": "external_review",
+          "settings": {
+            "product": "y-eau-de-parfum",
+            "product_handle": "y-eau-de-parfum",
+            "perfume": "Y Eau de Parfum",
+            "source": "YSL Beauty",
+            "source_url": "https://www.yslbeautyus.com/refillable-fragrance/y-eau-de-parfum/3614274057348.html",
+            "rating": 4.7,
+            "count": 5995,
+            "count_label": "reviews",
+            "quote": "This cologne smells amazing, I’ve ordered twice now.",
+            "translated_quote": "Ang bango nito; dalawang beses na akong umorder.",
+            "name": "Slim",
+            "stars": 5,
+            "incentivized": true,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_wss": {
+          "type": "external_review",
+          "settings": {
+            "product": "wood-sage-sea-salt-cologne",
+            "product_handle": "wood-sage-sea-salt-cologne",
+            "perfume": "Wood Sage & Sea Salt Cologne",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne",
+            "rating": 4.5,
+            "count": 10,
+            "count_label": "reviews",
+            "quote": "This is my signature scent.",
+            "translated_quote": "Ito ang signature scent ko.",
+            "name": "Kristal",
+            "stars": 5,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_one": {
+          "type": "external_review",
+          "settings": {
+            "product": "dolce-gabbana-the-one",
+            "product_handle": "dolce-gabbana-the-one",
+            "perfume": "The One for Men Eau de Parfum",
+            "source": "Notino",
+            "source_url": "https://www.notino.co.uk/reviews/dolce-gabbana/the-one-for-men-eau-de-parfum-for-men/",
+            "rating": 4.4,
+            "count": 34,
+            "count_label": "ratings",
+            "quote": "Great smell strength!",
+            "translated_quote": "Maganda ang lakas ng amoy!",
+            "name": "Sam",
+            "stars": 0,
+            "incentivized": true,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_swy": {
+          "type": "external_review",
+          "settings": {
+            "product": "emporio-armani-stronger-with-you-intensely",
+            "product_handle": "emporio-armani-stronger-with-you-intensely",
+            "perfume": "Stronger With You Intensely",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/giorgio-armani/stronger-with-you-intensely-cologne",
+            "rating": 4.9,
+            "count": 28,
+            "count_label": "reviews",
+            "quote": "good longevity, i will buy again.",
+            "translated_quote": "Matagal ang kapit; bibili ulit ako.",
+            "name": "mimi",
+            "stars": 5,
+            "incentivized": false,
+            "featured": true,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_lightblue": {
+          "type": "external_review",
+          "settings": {
+            "product": "light-blue-eau-de-toilette",
+            "product_handle": "light-blue-eau-de-toilette",
+            "perfume": "Light Blue Eau de Toilette",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/dolce-and-gabbana/light-blue-perfume",
+            "rating": 4.6,
+            "count": 2055,
+            "count_label": "reviews",
+            "quote": "It is fresh, with a hit of citrus.",
+            "translated_quote": "Fresh ang amoy, may konting citrus.",
+            "name": "None",
+            "stars": 5,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_bright": {
+          "type": "external_review",
+          "settings": {
+            "product": "bright-crystal-eau-de-toilette",
+            "product_handle": "bright-crystal-eau-de-toilette",
+            "perfume": "Bright Crystal Eau de Toilette",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/versace/bright-crystal-perfume",
+            "rating": 4.6,
+            "count": 1253,
+            "count_label": "reviews",
+            "quote": "Love this fragrance!",
+            "translated_quote": "Gustong-gusto ko ang pabangong ito!",
+            "name": "Deb",
+            "stars": 5,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583"
+          }
+        },
+        "source_homme_mixed": {
+          "type": "external_review",
+          "settings": {
+            "product": "dior-homme-intense",
+            "product_handle": "dior-homme-intense",
+            "perfume": "Dior Homme Intense",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/christian-dior/dior-homme-intense-cologne",
+            "rating": 4.5,
+            "count": 171,
+            "count_label": "reviews",
+            "quote": "It lasts long on the skin or clothing but doesn't project that well.",
+            "translated_quote": "Matagal sa balat o damit, pero hindi gaanong kumakalat ang amoy.",
+            "name": "Ady",
+            "stars": 4,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583",
+            "card_score": "reviewer"
+          }
+        },
+        "source_wss_mixed": {
+          "type": "external_review",
+          "settings": {
+            "product": "wood-sage-sea-salt-cologne",
+            "product_handle": "wood-sage-sea-salt-cologne",
+            "perfume": "Wood Sage & Sea Salt Cologne",
+            "source": "FragranceX",
+            "source_url": "https://www.fragrancex.com/products/jo-malone/jo-malone-wood-sage-sea-salt-cologne",
+            "rating": 4.5,
+            "count": 10,
+            "count_label": "reviews",
+            "quote": "The scent is great, but definitely is not long-lasting.",
+            "translated_quote": "Mabango, pero talagang hindi nagtatagal.",
+            "name": "My Cherie",
+            "stars": 3,
+            "incentivized": false,
+            "featured": false,
+            "tag": "External review",
+            "tag_colour": "#E5C583",
+            "card_score": "reviewer"
+          }
+        }
+      },
+      "block_order": [
+        "source_homme",
+        "source_terre",
+        "source_roma",
+        "source_eros",
+        "source_y",
+        "source_wss",
+        "source_one",
+        "source_swy",
+        "source_lightblue",
+        "source_bright",
+        "source_homme_mixed",
+        "source_wss_mixed"
+      ],
+      "settings": {
+        "show_dates": false,
+        "kicker": "Fragrance community reviews",
+        "summary_text": "reviews from Sangyó customers",
+        "review_language": "original",
+        "external_disclosure": "Selected independent perfume reviews, not SANGYÓ purchase reviews. Original sources are linked below.",
+        "private_preview": false,
+        "show_summary": false,
+        "draggable": true
+      }
     }
   },
   "order": [
@@ -894,6 +1177,7 @@
     "shop_brands",
     "families",
     "why",
+    "voices",
     "journal",
     "faq"
   ]

@@ -1,5 +1,32 @@
 # Handoff: Sangyo perfume theme
 
+## Customer voices on the homepage (2026-12-01)
+
+- Owner asked for the testimonials on the homepage. `templates/index.json`: new
+  `voices` (perfume-voices) after `why`, with ONLY the sourced `external_review`
+  blocks copied from the product template that have a quote (12; the rating-only
+  Dior block is left out). No `demo_review` blocks; `private_preview: false`.
+- `sections/perfume-voices.liquid`: the `external_disclosure` setting was defined
+  but never shown; it now renders under the heading whenever external reviews are
+  present, and each external card shows “via <source>” linking to `source_url`
+  (new tab, rel noopener). Styles appended to `assets/perfume-voices.css`.
+- Open: the PRODUCT template's voices still holds 15 `demo_review` (fictional)
+  blocks with `private_preview: true` (added by another session); they show on the
+  product page with one “Design preview” notice. Turn that off before the store is
+  public. Homepage horizontal overflow comes from the hero grid (`phh__grid`), not
+  this section.
+
+## Product page big name = homepage “Crisp” style (2026-12-01)
+
+- Owner: the big text behind the product bottle should look like the homepage
+  showcase. `main-product-perfume`: new setting `big_name_style` (crisp [default] /
+  blur); `.pp__big--crisp` copies `.ps--name-crisp .ps-name__big`: thin (300) sharp
+  italic, no blur, opacity .75, colour = accent mixed 70% + 12% ink, mask fading
+  downward, size `min(16vw*1.3, 220vw/--len)` (phones 30vw*1.3), top 30% (18% on
+  phones). Accent = `fragrance.accent_color` metafield if set, else the tint made
+  deeper (`color-mix(--pp-bg 84%, ink 16%)`, like the homepage bg/accent pairs).
+  Entrance animation now opacity/transform only (no filter).
+
 ## Fixed missing Taglish on Shopify after push (2026-12-01)
 
 - Previous automatic password guard was WRONG: `shop.password_enabled` is an

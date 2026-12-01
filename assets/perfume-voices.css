@@ -233,3 +233,9 @@
 .pvo__card.is-featured .pvo__demo-label { border-color: #8c7957; color: #e5c583; }
 
 .pvo .pvo__preview-notice { color: inherit; font-size: 11px; line-height: 1.5; margin-top: 16px; max-width: 65ch; opacity: .75; }
+
+/* External reviews: the disclosure under the heading and the source on each card. */
+.pvo__disclosure { font-size: 12px; line-height: 1.5; margin-top: 14px !important; max-width: 60ch; opacity: 0.72; }
+.pvo__via { font-size: 11px; opacity: 0.75; }
+.pvo__via a { color: inherit; text-underline-offset: 3px; }
+.pvo__via a:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }

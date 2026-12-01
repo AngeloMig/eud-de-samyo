@@ -34,6 +34,11 @@
       {%- if section.settings.watermark != blank -%}<p class="pvo__ghost" aria-hidden="true">{{ section.settings.watermark | escape }}</p>{%- endif -%}
       {%- if section.settings.kicker != blank -%}<p class="pvo__kicker"><span aria-hidden="true">★</span> {{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h2 class="pvo__h" id="{{ vid }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
+      {%- comment -%} Reviews quoted from other sites must say so (owner's homepage, 2026-12-01). {%- endcomment -%}
+      {%- assign external_reviews = reviews | where: 'type', 'external_review' -%}
+      {%- if external_reviews.size > 0 and section.settings.external_disclosure != blank -%}
+        <p class="pvo__disclosure">{{ section.settings.external_disclosure | escape }}</p>
+      {%- endif -%}
       {%- if private_layout_preview and demo_reviews.size > 0 -%}
         <p class="pvo__preview-notice" role="note">Design preview · Includes fictional Taglish / English testimonials, names and ratings.</p>
       {%- endif -%}
@@ -132,6 +137,9 @@
                 <figcaption class="pvo__who">
                   <span class="pvo__credit"><span class="pvo__monogram" aria-hidden="true">{{ initials | upcase }}</span><span>{{ who | escape }}</span>{% if block.settings.city != blank %} · {{ block.settings.city | escape }}{% endif %}</span>
                   {%- if section.settings.show_dates and block.settings.date != blank -%}<small>{{ block.settings.date | escape }}</small>{%- endif -%}
+                  {%- if external and block.settings.source != blank -%}
+                    <small class="pvo__via">via {% if block.settings.source_url != blank %}<a href="{{ block.settings.source_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.source | escape }}<span class="pf-visually-hidden"> (opens in a new tab)</span></a>{% else %}{{ block.settings.source | escape }}{% endif %}</small>
+                  {%- endif -%}
                 </figcaption>
               </figure>
             {%- endfor -%}

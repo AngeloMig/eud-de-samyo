@@ -160,6 +160,9 @@
   #{{ pid }} {
     --pp-bg: {{ tint }};
     --pp-ink: {{ section.settings.text_color }};
+    {%- if product.metafields.fragrance.accent_color.value != blank %}
+    --pp-accent: {{ product.metafields.fragrance.accent_color.value }};
+    {%- endif %}
     --pp-scale: {{ section.settings.image_scale | divided_by: 100.0 }};
   }
 {%- endstyle -%}
@@ -521,7 +524,8 @@
 
     <div class="pp__stage" data-pp-stage role="region" aria-roledescription="carousel" aria-label="{{ product.title | escape }}">
       {%- if section.settings.show_big_name -%}
-        <p class="pp__big" aria-hidden="true">{{ product.title | escape }}</p>
+        {%- comment -%} Same "Crisp" name as the homepage showcase (owner 2026-12-01); sized by its length. {%- endcomment -%}
+        <p class="pp__big pp__big--{{ section.settings.big_name_style | default: 'crisp' }}" style="--len: {{ product.title.size | at_least: 4 }};" aria-hidden="true">{{ product.title | escape }}</p>
       {%- endif -%}
 
       <div class="pp__floor">
@@ -682,7 +686,8 @@
       "default": "#DFD9E6"
     },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#26221F" },
-    { "type": "checkbox", "id": "show_big_name", "label": "Big blurred name behind the bottle", "default": true },
+    { "type": "checkbox", "id": "show_big_name", "label": "Big name behind the bottle", "default": true },
+    { "type": "select", "id": "big_name_style", "label": "Big name style", "info": "Crisp matches the home page showcase. Its colour is the perfume's tint, a little deeper, or the fragrance.accent_color metafield.", "options": [ { "value": "crisp", "label": "Crisp: thin sharp letters fading downward" }, { "value": "blur", "label": "Soft blur (faint)" } ], "default": "crisp" },
     { "type": "checkbox", "id": "sticky_buy", "label": "Show the perfume and Add to bag in the header after scrolling", "info": "On phones it is a bar at the bottom.", "default": true },
     {
       "type": "range",
