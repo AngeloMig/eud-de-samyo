@@ -87,3 +87,20 @@ assert.equal((combinedPreview.match(/class="pvo__rows"/g)||[]).length,1,'one com
 console.log('Combined demo: 28 cards, both rows mixed, 15 visible demo labels, genuine data unchanged.');
 
 assert.ok(!readFileSync('sections/perfume-voices.liquid','utf8').includes('shop.password_enabled'),'never depend on unavailable Liquid shop property');
+
+const homeTemplate=JSON.parse(readFileSync('templates/index.json','utf8').replace(/^(?:\s*\/\*[\s\S]*?\*\/)+/,''));
+const homeVoices=homeTemplate.sections.voices;
+assert.equal(homeVoices.settings.private_preview,true);
+assert.equal(homeVoices.block_order.length,27);
+assert.equal(Object.values(homeVoices.blocks).filter(b=>b.type==='external_review').length,12);
+assert.equal(Object.values(homeVoices.blocks).filter(b=>b.type==='demo_review').length,15);
+for(const row of [0,1]){
+ const types=homeVoices.block_order.filter((_,i)=>i%2===row).map(id=>homeVoices.blocks[id].type);
+ assert.ok(types.includes('external_review') && types.includes('demo_review'));
+}
+const homePreview=readFileSync('dev/home.html','utf8');
+assert.equal((homePreview.match(/data-demo-review/g)||[]).length,30);
+assert.equal((homePreview.match(/data-external-review/g)||[]).length,24);
+assert.ok(homePreview.includes('Design preview · Includes fictional'));
+assert.ok(!homePreview.includes('class="pvo__demo-label"'));
+console.log('Homepage: 12 genuine English + 15 fictional Taglish/English cards mixed in both rows, one preview notice.');

@@ -1,5 +1,21 @@
 # Handoff: Sangyo perfume theme
 
+## Added Taglish examples to Claude's homepage section (2026-12-01)
+
+- Owner asked to add Taglish to the new homepage voices section. Preserved its
+  12 genuine quoted English cards, settings, position after Why Sangyó, and source
+  links/disclosure. Copied the existing 15 fictional `demo_review` examples from
+  the product section, with their bottle picks, stable scores and Luzon locations.
+- `templates/index.json` now has 27 cards mixed in BOTH draggable rows (6 genuine
+  +8 demo, 6 genuine +7 demo). `private_preview: true` gives one section notice
+  instead of repeated labels on cards. Section toggle off now excludes fictional
+  examples on BOTH index and product pages; turn off before public launch.
+- Local homepage preview rebuilt. Browser 390px: rows fit 375px content width,
+  no oversized bottle images, vertical touch scrolling retained, sideways drag
+  works and pauses the track. Schema/sourced-data/home-mix/drag checks pass.
+- Local changes only, ready for owner's GitHub Desktop push. No live update yet.
+
+
 ## Customer voices on the homepage (2026-12-01)
 
 - Owner asked for the testimonials on the homepage. `templates/index.json`: new
@@ -12,8 +28,8 @@
   (new tab, rel noopener). Styles appended to `assets/perfume-voices.css`.
 - Open: the PRODUCT template's voices still holds 15 `demo_review` (fictional)
   blocks with `private_preview: true` (added by another session); they show on the
-  product page with one “Design preview” notice. Turn that off before the store is
-  public. Homepage horizontal overflow comes from the hero grid (`phh__grid`), not
+  product page with one “Design preview” notice. Owner decision (2026-12-01): keep
+  them for now; turn them off before the store is public. Homepage horizontal overflow comes from the hero grid (`phh__grid`), not
   this section.
 
 ## Product page big name = homepage “Crisp” style (2026-12-01)

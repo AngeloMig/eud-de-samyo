@@ -61,7 +61,9 @@
         {%- for row in (1..2) -%}
           {%- capture cards -%}
             {%- for block in reviews -%}
-              {%- if block.type == 'demo_review' and template.name == 'product' and private_layout_preview != true -%}{%- continue -%}{%- endif -%}
+              {%- if block.type == 'demo_review' and private_layout_preview != true -%}
+                {%- if template.name == 'product' or template.name == 'index' -%}{%- continue -%}{%- endif -%}
+              {%- endif -%}
               {%- assign which = forloop.index | modulo: 2 -%}
               {%- if row == 1 and which == 0 -%}{%- continue -%}{%- endif -%}
               {%- if row == 2 and which == 1 -%}{%- continue -%}{%- endif -%}
@@ -174,7 +176,7 @@
       "type": "checkbox",
       "id": "private_preview",
       "label": "Private layout preview",
-      "info": "For design review on your password-protected store: show fictional cards with one section notice. Turn this off before launch to hide fictional cards on product pages.",
+      "info": "For design review on your password-protected store: show fictional cards with one section notice. Turn this off before launch to hide fictional cards on home and product pages.",
       "default": false
     },
     {

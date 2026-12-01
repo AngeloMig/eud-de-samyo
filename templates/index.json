@@ -1141,21 +1141,216 @@
             "tag_colour": "#E5C583",
             "card_score": "reviewer"
           }
+        },
+        "demo_1": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Grabe, the 1 ml vial was perfect para ma-test ko muna bago bumili ng full bottle. Sauvage na talaga ang signature ko.",
+            "name": "Paolo R.",
+            "city": "Bocaue, Bulacan",
+            "perfume": "Sauvage Eau de Parfum",
+            "featured": true,
+            "stars": 4.8,
+            "product": "dior-sauvage-eau-de-parfum"
+          }
+        },
+        "demo_2": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Finally found my everyday scent. The trio let me try three without committing to one big bottle.",
+            "name": "Bea S.",
+            "city": "Guiguinto, Bulacan",
+            "perfume": "Light Blue",
+            "featured": false,
+            "stars": 4.7,
+            "product": "light-blue-eau-de-toilette"
+          }
+        },
+        "demo_3": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Ang bango! My husband kept asking what I was wearing.",
+            "name": "Carla M.",
+            "city": "Mandaluyong",
+            "perfume": "Bright Crystal",
+            "featured": false,
+            "stars": 4.6,
+            "product": "bright-crystal-eau-de-toilette"
+          }
+        },
+        "demo_4": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Packed so carefully, and the vial looked exactly like the photos.",
+            "name": "Miguel T.",
+            "city": "Taguig",
+            "perfume": "Terre d'Hermès",
+            "featured": false,
+            "stars": 4.5,
+            "product": "hermes-terre-d-hermes-eau-de-toilette"
+          }
+        },
+        "demo_5": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Sakto lang yung size for travel, hindi na ako nagdadala ng buong bote.",
+            "name": "Jessa L.",
+            "city": "Pasig",
+            "perfume": "Eros",
+            "featured": false,
+            "stars": 4.9,
+            "product": "eros-eau-de-toilette"
+          }
+        },
+        "demo_6": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "I gave the Discovery six as a gift and she loved every single one.",
+            "name": "Ramon D.",
+            "city": "Malolos, Bulacan",
+            "perfume": "Discovery six",
+            "featured": false,
+            "stars": 4.6,
+            "sample_decants": true
+          }
+        },
+        "demo_7": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Legit and authentic, no doubts. Mabilis pa ang delivery.",
+            "name": "Kat A.",
+            "city": "Quezon City",
+            "perfume": "Dior Homme Intense",
+            "featured": false,
+            "stars": 4.6,
+            "product": "dior-homme-intense"
+          }
+        },
+        "demo_8": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "The scent notes on the site helped me pick something I actually like.",
+            "name": "Andrea V.",
+            "city": "Angeles City, Pampanga",
+            "perfume": "The One",
+            "featured": false,
+            "stars": 4.5,
+            "product": "dolce-gabbana-the-one"
+          }
+        },
+        "demo_9": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "First time ko mag-order ng decant online and super smooth ng experience.",
+            "name": "Joshua P.",
+            "city": "Manila",
+            "perfume": "Stronger With You Intensely",
+            "featured": false,
+            "stars": 4.9,
+            "product": "emporio-armani-stronger-with-you-intensely"
+          }
+        },
+        "demo_10": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Smells exactly like the bottle I tried at the mall, for a fraction of the price.",
+            "name": "Nina C.",
+            "city": "Makati",
+            "perfume": "Sauvage Eau de Parfum",
+            "featured": false,
+            "stars": 4.7,
+            "product": "dior-sauvage-eau-de-parfum"
+          }
+        },
+        "demo_11": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Nakakatuwa yung handwritten note sa package. Small touch, big impression.",
+            "name": "Leo G.",
+            "city": "San Fernando, Pampanga",
+            "perfume": "Oud Wood",
+            "featured": false,
+            "stars": 4.9,
+            "image": "shopify://shop_images/samyo-brand-tom-ford-3.webp"
+          }
+        },
+        "demo_12": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "I wore it to my sister's wedding and got so many compliments.",
+            "name": "Patricia Y.",
+            "city": "Balanga, Bataan",
+            "perfume": "Bright Crystal",
+            "featured": false,
+            "stars": 4.8,
+            "product": "bright-crystal-eau-de-toilette"
+          }
+        },
+        "demo_13": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Swabe ang amoy, hindi masakit sa ulo. Pang-opisina talaga.",
+            "name": "Mark B.",
+            "city": "Meycauayan, Bulacan",
+            "perfume": "Light Blue",
+            "featured": false,
+            "stars": 4.8,
+            "product": "light-blue-eau-de-toilette"
+          }
+        },
+        "demo_14": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Clear prices, honest descriptions, and they actually answered my questions.",
+            "name": "Elaine F.",
+            "city": "Marilao, Bulacan",
+            "perfume": "Terre d'Hermès",
+            "featured": false,
+            "stars": 4.7,
+            "product": "hermes-terre-d-hermes-eau-de-toilette"
+          }
+        },
+        "demo_15": {
+          "type": "demo_review",
+          "settings": {
+            "quote": "Since then, ito na ang go-to scent ko for date nights.",
+            "name": "Carlo N.",
+            "city": "San Jose del Monte, Bulacan",
+            "perfume": "Eros",
+            "featured": true,
+            "stars": 4.5,
+            "product": "eros-eau-de-toilette"
+          }
         }
       },
       "block_order": [
         "source_homme",
         "source_terre",
+        "demo_1",
+        "demo_2",
         "source_roma",
         "source_eros",
+        "demo_3",
+        "demo_4",
         "source_y",
         "source_wss",
+        "demo_5",
+        "demo_6",
         "source_one",
         "source_swy",
+        "demo_7",
+        "demo_8",
         "source_lightblue",
         "source_bright",
+        "demo_9",
+        "demo_10",
         "source_homme_mixed",
-        "source_wss_mixed"
+        "source_wss_mixed",
+        "demo_11",
+        "demo_12",
+        "demo_13",
+        "demo_14",
+        "demo_15"
       ],
       "settings": {
         "show_dates": false,
@@ -1163,7 +1358,7 @@
         "summary_text": "reviews from Sangyó customers",
         "review_language": "original",
         "external_disclosure": "Selected independent perfume reviews, not SANGYÓ purchase reviews. Original sources are linked below.",
-        "private_preview": false,
+        "private_preview": true,
         "show_summary": false,
         "draggable": true
       }
