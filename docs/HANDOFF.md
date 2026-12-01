@@ -1,5 +1,25 @@
 # Handoff: Sangyo perfume theme
 
+## Password-protected combined product preview (2026-12-01)
+
+- Owner clarified store is password protected and requested seeing the combined
+  layout on actual product pages. `templates/product.json` now includes the 13
+  genuine source cards + 15 `demo_review` examples in the same two rows.
+- New `private_preview` setting is on for that section. While
+  `shop.password_enabled` or `request.design_mode` is true, show one small
+  design-preview notice, with no repeated labels on cards. If the password is
+  removed, fictional blocks automatically skip rendering; genuine cards remain.
+  Source data / review-app ratings are unchanged. The separate labelled demo
+  page still keeps its per-card labels.
+- Renderer mocks password protection for local product previews and also writes
+  `dev/product-public-review-check.html` with the password off to verify the
+  automatic exclusion. Assertions pass: 28 private cards, 13 public genuine cards,
+  both rows mixed, notice present, no repeated demo labels. Phone 390px: no page
+  overflow or oversized bottle art. Schema and dragging checks pass.
+- Changes are LOCAL and ready for owner's next GitHub Desktop push. No new push
+  or Shopify upload performed. Preview: `/dev/product.html#PerfumeVoices-voices`.
+
+
 ## Combined English + Taglish demo, ready for owner push (2026-12-01)
 
 - Owner clarified both languages must share the SAME two draggable rows. New

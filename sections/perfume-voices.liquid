@@ -9,7 +9,8 @@
   needed for the endless loop, is hidden from assistive tech and from the keyboard.
 
   Genuine reviews use Review / Sourced perfume review blocks. Fictional examples
-  use Demo testimonial blocks, which always show a visible Demo label.
+  use Demo testimonial blocks. Password-protected layout previews may use one
+  section notice; public demo pages retain individual labels.
   With none, shoppers see nothing (an editor hint only). The rating summary reads the
   reviews.rating / rating_count metafields a reviews app fills; hidden without them.
   Styles: assets/perfume-voices.css.
@@ -17,6 +18,13 @@
 {%- liquid
   assign vid = 'PerfumeVoices-' | append: section.id
   assign reviews = section.blocks
+  assign demo_reviews = reviews | where: 'type', 'demo_review'
+  assign private_layout_preview = false
+  if section.settings.private_preview
+    if shop.password_enabled or request.design_mode
+      assign private_layout_preview = true
+    endif
+  endif
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
 -%}
@@ -31,6 +39,9 @@
       {%- if section.settings.watermark != blank -%}<p class="pvo__ghost" aria-hidden="true">{{ section.settings.watermark | escape }}</p>{%- endif -%}
       {%- if section.settings.kicker != blank -%}<p class="pvo__kicker"><span aria-hidden="true">★</span> {{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h2 class="pvo__h" id="{{ vid }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
+      {%- if private_layout_preview and demo_reviews.size > 0 -%}
+        <p class="pvo__preview-notice" role="note">Design preview · Includes fictional Taglish / English testimonials, names and ratings.</p>
+      {%- endif -%}
       {%- if section.settings.show_summary and rating != blank -%}
         {%- liquid
           assign r_value = rating.rating | times: 1.0
@@ -50,6 +61,7 @@
         {%- for row in (1..2) -%}
           {%- capture cards -%}
             {%- for block in reviews -%}
+              {%- if block.type == 'demo_review' and section.settings.private_preview and private_layout_preview == false -%}{%- continue -%}{%- endif -%}
               {%- assign which = forloop.index | modulo: 2 -%}
               {%- if row == 1 and which == 0 -%}{%- continue -%}{%- endif -%}
               {%- if row == 2 and which == 1 -%}{%- continue -%}{%- endif -%}
@@ -96,7 +108,7 @@
               <figure class="pvo__card{% if block.settings.featured %} is-featured{% endif %}{% if external %} pvo__card--external{% endif %}" style="--tag: {{ block.settings.tag_colour | default: '#E5C583' }};" {{ block.shopify_attributes }}
                 {% if demo_review %}data-demo-review{% endif %}
                 {% if external %}data-external-review data-product-handle="{{ external_handle | escape }}" data-rating="{{ block.settings.rating }}" data-count="{{ block.settings.count }}" data-count-label="{{ block.settings.count_label | escape }}" data-source="{{ block.settings.source | escape }}" data-source-url="{{ block.settings.source_url }}"{% endif %}>
-                {% if demo_review %}<span class="pvo__demo-label">Demo · fictional testimonial</span>{% endif %}
+                {% if demo_review and private_layout_preview == false %}<span class="pvo__demo-label">Demo · fictional testimonial</span>{% endif %}
                 <div class="pvo__bottle-head">
                   {%- if bottle != blank -%}
                     <span class="pvo__bottle">{{ bottle | image_url: width: 180 | image_tag: width: 60, height: 76, loading: 'lazy', alt: '' }}</span>
@@ -153,7 +165,14 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Use Review blocks for genuine feedback. Fictional design examples must use Demo testimonial blocks, which always display a Demo label."
+      "content": "Use Review blocks for genuine feedback. Fictional examples use Demo testimonial blocks. Private layout preview uses one section notice while the store is password protected."
+    },
+    {
+      "type": "checkbox",
+      "id": "private_preview",
+      "label": "Private layout preview",
+      "info": "Password-protected store or theme editor only: show fictional cards with one section notice. These examples automatically hide when the store password is removed.",
+      "default": false
     },
     {
       "type": "text",

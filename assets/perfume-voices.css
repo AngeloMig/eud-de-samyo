@@ -231,3 +231,5 @@
 /* Demo markers stay attached to fictional cards when rows are mixed or dragged. */
 .pvo__demo-label { align-self: flex-start; border: 1px solid #c9b58d; border-radius: 20px; color: #735b2e; font-size: 10px; font-weight: 600; line-height: 1.4; padding: 4px 8px; }
 .pvo__card.is-featured .pvo__demo-label { border-color: #8c7957; color: #e5c583; }
+
+.pvo .pvo__preview-notice { color: inherit; font-size: 11px; line-height: 1.5; margin-top: 16px; max-width: 65ch; opacity: .75; }
