@@ -579,51 +579,16 @@ if (homme) {
   };
   const pHeader = await renderGroupScoped('header-group.json', pScope);
   const pParts = [];
-  // PREVIEW ONLY: placeholder reviews so the Testimonials design can be seen. Never real.
-  const EXAMPLE = (i, stars) => ({ type: 'review', settings: { stars, quote: 'Example review: a real customer\'s words go here, exactly as they wrote them.', name: `Example name ${i}`, city: 'City', product_name: 'Dior Homme Intense', verified: i % 2 === 1 } });
-  const exampleReviews = { blocks: { r1: EXAMPLE(1, 5), r2: EXAMPLE(2, 5), r3: EXAMPLE(3, 4), r4: EXAMPLE(4, 5) }, block_order: ['r1', 'r2', 'r3', 'r4'] };
-  // PREVIEW ONLY: placeholder letters so the Scent letters design can be seen. Never real.
-  const LETTER = (i, stars, colour, perfume) => ({ type: 'letter', settings: { stars, colour, perfume_name: perfume, quote: `Example letter ${i}: a real customer's own words go here, exactly as they wrote them, about how the scent wears and how it makes them feel.`, name: `Example name ${i}`, city: 'City', verified: i % 2 === 1 } });
-  const exampleLetters = { blocks: { l1: LETTER(1, 5, '#B59570', 'Dior Homme Intense'), l2: LETTER(2, 5, '#AE9BD8', 'Sauvage'), l3: LETTER(3, 4, '#EBA2B9', 'Bright Crystal'), l4: LETTER(4, 5, '#94C2DE', 'Light Blue') }, block_order: ['l1', 'l2', 'l3', 'l4'] };
-  // PREVIEW ONLY: 15 made-up example reviews (Taglish and English, dated 2000-2025) and a
-  // 4.8 rating, so the Customer voices design and the stars can be seen. Never real; the
-  // live template has no reviews until the owner adds genuine ones.
-  const VOICES = [
-    ["Grabe, the 1 ml vial was perfect para ma-test ko muna bago bumili ng full bottle. Sauvage na talaga ang signature ko.", "Paolo R.", "Quezon City", "Sauvage Eau de Parfum", "March 2024", "1 ml", "#94C2DE", true],
-    ["Finally found my everyday scent. The trio let me try three without committing to one big bottle.", "Bea S.", "Makati", "Light Blue", "June 2023", "Trio", "#E5C583", false],
-    ["Ang bango! My husband kept asking what I was wearing.", "Carla M.", "Cebu City", "Bright Crystal", "February 2019", "Floral", "#EBA2B9", false],
-    ["Packed so carefully, and the vial looked exactly like the photos.", "Miguel T.", "Davao City", "Terre d'Hermès", "October 2021", "Woody", "#B59570", false],
-    ["Sakto lang yung size for travel, hindi na ako nagdadala ng buong bote.", "Jessa L.", "Pasig", "Eros", "August 2018", "2 ml", "#8FCDB6", false],
-    ["I gave the Discovery six as a gift and she loved every single one.", "Ramon D.", "Iloilo City", "Discovery six", "December 2016", "Gift", "#AE9BD8", false],
-    ["Legit and authentic, no doubts. Mabilis pa ang delivery.", "Kat A.", "Taguig", "Dior Homme Intense", "January 2025", "Authentic", "#D9BFDB", false],
-    ["The scent notes on the site helped me pick something I actually like.", "Andrea V.", "Baguio", "The One", "May 2012", "Warm", "#E39D3E", false],
-    ["First time ko mag-order ng decant online and super smooth ng experience.", "Joshua P.", "Bacolod", "Stronger With You Intensely", "September 2022", "Sweet", "#F0CC92", false],
-    ["Smells exactly like the bottle I tried at the mall, for a fraction of the price.", "Nina C.", "Mandaluyong", "Sauvage Eau de Parfum", "April 2014", "Fresh", "#94C2DE", false],
-    ["Nakakatuwa yung handwritten note sa package. Small touch, big impression.", "Leo G.", "Cagayan de Oro", "Oud Wood", "November 2010", "Oud", "#8E674C", false],
-    ["I wore it to my sister's wedding and got so many compliments.", "Patricia Y.", "Alabang", "Bright Crystal", "July 2007", "Evening", "#EBA2B9", false],
-    ["Swabe ang amoy, hindi masakit sa ulo. Pang-opisina talaga.", "Mark B.", "Ortigas", "Light Blue", "March 2004", "Office", "#8FCDB6", false],
-    ["Clear prices, honest descriptions, and they actually answered my questions.", "Elaine F.", "Laguna", "Terre d'Hermès", "October 2002", "Service", "#C9C0B6", false],
-    ["Since then, ito na ang go-to scent ko for date nights.", "Carlo N.", "Pampanga", "Eros", "February 2000", "Date night", "#DE8358", true]
-  ];
-  const exampleVoices = {
-    blocks: Object.fromEntries(VOICES.map(([quote, name, city, perfume, date, tag, tag_colour, featured], i) => [`v${i + 1}`, { type: 'review', settings: { quote, name, city, perfume, date, tag, tag_colour, featured, stars: i === 7 || i === 12 ? 4 : 5 } }])),
-    block_order: VOICES.map((_, i) => `v${i + 1}`),
-  };
-  const hommeReviews = homme.metafields.reviews;
-  homme.metafields.reviews = { rating: { value: { rating: 4.8, scale_max: 5 } }, rating_count: { value: 15 } };
+  // Reviews now use the same sourced, attributed blocks as the actual template.
   for (const key of productTpl.order) {
     const sec = productTpl.sections[key];
-    const tpl = sec.type === 'perfume-testimonials' ? { ...sec, ...exampleReviews } : sec.type === 'perfume-scent-letters' ? { ...sec, ...exampleLetters } : sec.type === 'perfume-voices' ? { ...sec, ...exampleVoices } : sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] };
+    const tpl = sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] };
     let html = await renderSection(sec.type, key, {}, tpl, {}, pScope);
-    if (sec.type === 'perfume-voices') html = html.replace('<span class="pd-anchor"', '<p style="position:absolute;right:16px;top:16px;margin:0;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px;z-index:5">Example placeholders, not real reviews or rating</p><span class="pd-anchor"');
-    if (sec.type === 'perfume-scent-letters') html = html.replace('<span class="pd-anchor"', '<p style="position:absolute;right:16px;top:16px;margin:0;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px;z-index:5">Example placeholders, not real reviews</p><span class="pd-anchor"');
-    if (sec.type === 'perfume-testimonials') html = html.replace('<span class="prv__anchor"', '<p style="position:absolute;right:16px;top:16px;margin:0;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example placeholders, not real reviews</p><span class="prv__anchor"');
     // Like Shopify: every template section sits in <div class="shopify-section <class>">
     // (the scent profile popup and Where to buy placement rely on it).
     const cls = (readFileSync(join(root, `sections/${sec.type}.liquid`), 'utf8').match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
     pParts.push(`<div id="shopify-section-template--product__${key}" class="shopify-section${cls ? ` ${cls}` : ''}">${html}</div>`);
   }
-  homme.metafields.reviews = hommeReviews; // back to no reviews for the other previews
   writeFileSync(join(root, 'dev/product.html'), page('Sangyo product preview', `${pHeader}\n<main id="MainContent">${pParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/product.html (Dior Homme Intense)');
 }

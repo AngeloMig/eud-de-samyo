@@ -16,6 +16,16 @@
 {%- liquid
   assign vid = 'PerfumeVoices-' | append: section.id
   assign reviews = section.blocks | where: 'type', 'review'
+  assign external_reviews = section.blocks | where: 'type', 'external_review'
+  assign reviews = reviews | concat: external_reviews
+  assign external_summary = nil
+  for block in external_reviews
+    assign external_handle = block.settings.product.handle | default: block.settings.product_handle
+    if product.handle != blank and product.handle == external_handle
+      assign external_summary = block
+      break
+    endif
+  endfor
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
 -%}
@@ -29,6 +39,9 @@
       {%- if section.settings.watermark != blank -%}<p class="pvo__ghost" aria-hidden="true">{{ section.settings.watermark | escape }}</p>{%- endif -%}
       {%- if section.settings.kicker != blank -%}<p class="pvo__kicker"><span aria-hidden="true">★</span> {{ section.settings.kicker | escape }}</p>{%- endif -%}
       <h2 class="pvo__h" id="{{ vid }}-h">{{ section.settings.heading | escape }}{% if section.settings.heading_italic != blank %} <em>{{ section.settings.heading_italic | escape }}</em>{% endif %}</h2>
+      {%- if external_reviews.size > 0 -%}
+        <p class="pvo__disclosure">{{ section.settings.external_disclosure | escape }}</p>
+      {%- endif -%}
       {%- if section.settings.show_summary and rating != blank -%}
         {%- liquid
           assign r_value = rating.rating | times: 1.0
@@ -39,6 +52,12 @@
           <span class="pvo__stars" style="--pct: {{ r_pct }}%;" aria-hidden="true">★★★★★</span>
           <b>{{ r_value | round: 1 }}</b> <span aria-hidden="true">·</span>
           <b>{{ rating_count | default: 0 }}</b> {{ section.settings.summary_text | escape }}
+        </p>
+      {%- elsif section.settings.show_summary and external_summary != nil -%}
+        <p class="pvo__summary pvo__summary--external">
+          <span class="pvo__stars" style="--pct: {{ external_summary.settings.rating | times: 20 }}%;" aria-hidden="true">★★★★★</span>
+          <b>{{ external_summary.settings.rating }}/5</b>
+          <span>{{ external_summary.settings.count }} {{ external_summary.settings.count_label | escape }} for {{ product.title | escape }} on <a href="{{ external_summary.settings.source_url }}" target="_blank" rel="noopener noreferrer">{{ external_summary.settings.source | escape }}</a></span>
         </p>
       {%- endif -%}
     </div>
@@ -53,6 +72,12 @@
               {%- if row == 2 and which == 1 -%}{%- continue -%}{%- endif -%}
               {%- liquid
                 assign who = block.settings.name | default: 'Sangyó customer'
+                assign external = false
+                if block.type == 'external_review'
+                  assign external = true
+                  assign external_handle = block.settings.product.handle | default: block.settings.product_handle
+                  assign who = block.settings.name | default: block.settings.source
+                endif
                 assign parts = who | split: ' '
                 assign initials = parts.first | slice: 0, 1
                 if parts.size > 1
@@ -61,21 +86,33 @@
                 endif
                 assign stars = block.settings.stars | default: 0
               -%}
-              <figure class="pvo__card{% if block.settings.featured %} is-featured{% endif %}" style="--tag: {{ block.settings.tag_colour }};" {{ block.shopify_attributes }}>
+              <figure class="pvo__card{% if block.settings.featured %} is-featured{% endif %}{% if external %} pvo__card--external{% endif %}" style="--tag: {{ block.settings.tag_colour | default: '#E5C583' }};" {{ block.shopify_attributes }}
+                {% if external %}data-external-review data-product-handle="{{ external_handle | escape }}" data-rating="{{ block.settings.rating }}" data-count="{{ block.settings.count }}" data-count-label="{{ block.settings.count_label | escape }}" data-source="{{ block.settings.source | escape }}" data-source-url="{{ block.settings.source_url }}"{% endif %}>
                 <span class="pvo__mark" aria-hidden="true">”</span>
                 {%- if block.settings.featured -%}<p class="pvo__featured"><span aria-hidden="true">★</span> {{ section.settings.featured_label | escape }}</p>{%- endif -%}
                 <div class="pvo__top">
                   <span class="pvo__avatar" aria-hidden="true">{{ initials | upcase }}</span>
                   {%- if block.settings.tag != blank -%}<span class="pvo__tag">{{ block.settings.tag | escape }}</span>{%- endif -%}
                 </div>
+                {%- if external -%}
+                  <p class="pvo__community-score"><b>{{ block.settings.rating }}/5</b> · {{ block.settings.count }} {{ block.settings.count_label | escape }} on {{ block.settings.source | escape }}</p>
+                {%- endif -%}
                 {%- if stars > 0 -%}
                   <p class="pvo__card-stars" aria-label="{{ stars }} out of 5 stars">{%- for i in (1..5) -%}<span{% if i > stars %} class="is-off"{% endif %} aria-hidden="true">★</span>{%- endfor -%}</p>
                 {%- endif -%}
-                <blockquote class="pvo__quote"><p>“{{ block.settings.quote | escape }}”</p></blockquote>
+                {%- if block.settings.quote != blank -%}
+                  <blockquote class="pvo__quote"><p>“{{ block.settings.quote | escape }}”</p></blockquote>
+                {%- elsif external -%}
+                  <p class="pvo__quote">Explore the original fragrance reviews on {{ block.settings.source | escape }}.</p>
+                {%- endif -%}
                 <figcaption class="pvo__who">
                   <span>{{ who | escape }}{% if block.settings.city != blank %} · {{ block.settings.city | escape }}{% endif %}</span>
-                  {%- if block.settings.perfume != blank or block.settings.date != blank -%}
-                    <small>{% if block.settings.perfume != blank %}on {{ block.settings.perfume | escape }}{% endif %}{% if block.settings.perfume != blank and block.settings.date != blank %} · {% endif %}{{ block.settings.date | escape }}</small>
+                  {%- if block.settings.perfume != blank or section.settings.show_dates and block.settings.date != blank -%}
+                    <small>{% if block.settings.perfume != blank %}on {{ block.settings.perfume | escape }}{% endif %}{% if section.settings.show_dates and block.settings.date != blank %}{% if block.settings.perfume != blank %} · {% endif %}{{ block.settings.date | escape }}{% endif %}</small>
+                  {%- endif -%}
+                  {%- if external -%}
+                    <a class="pvo__source" href="{{ block.settings.source_url }}" target="_blank" rel="noopener noreferrer">{% if block.settings.quote != blank %}Read full review{% else %}Read reviews{% endif %} on {{ block.settings.source | escape }} ↗</a>
+                    {%- if block.settings.incentivized -%}<small class="pvo__incentive">Source average includes gifted or incentivized reviews.</small>{%- endif -%}
                   {%- endif -%}
                 </figcaption>
               </figure>
@@ -109,6 +146,8 @@
     { "type": "text", "id": "heading_italic", "label": "Heading, italic part", "default": "worn every day" },
     { "type": "text", "id": "watermark", "label": "Big blurred word behind", "default": "Loved" },
     { "type": "checkbox", "id": "show_summary", "label": "Show the product's rating", "info": "Product pages: from the reviews app (reviews.rating metafield). Hidden without it.", "default": true },
+    { "type": "checkbox", "id": "show_dates", "label": "Show review dates", "default": false },
+    { "type": "textarea", "id": "external_disclosure", "label": "External reviews explanation", "default": "Selected excerpts and ratings from independent fragrance sites. These describe the full-size perfumes, not purchases or service from SANGYÓ. Ratings are a researched snapshot and may change." },
     { "type": "text", "id": "summary_text", "label": "After the review count", "default": "reviews from Sangyó customers" },
     { "type": "text", "id": "featured_label", "label": "Featured label", "default": "Featured" },
     { "type": "range", "id": "speed", "label": "Drift speed (one loop)", "min": 30, "max": 150, "step": 5, "unit": "s", "default": 80 },
@@ -119,6 +158,7 @@
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
   ],
   "blocks": [
+{"type": "external_review", "name": "Sourced perfume review", "settings": [{"type": "product", "id": "product", "label": "Perfume"}, {"type": "text", "id": "product_handle", "label": "Product handle fallback", "info": "Used for matching until a product is chosen."}, {"type": "text", "id": "perfume", "label": "Perfume name"}, {"type": "text", "id": "source", "label": "Review source"}, {"type": "url", "id": "source_url", "label": "Original reviews link"}, {"type": "range", "id": "rating", "label": "Source overall score", "min": 0, "max": 5, "step": 0.1, "default": 0}, {"type": "number", "id": "count", "label": "Source rating or review count"}, {"type": "select", "id": "count_label", "label": "What the source counts", "options": [{"value": "reviews", "label": "Reviews"}, {"value": "ratings", "label": "Ratings"}], "default": "reviews"}, {"type": "textarea", "id": "quote", "label": "Short exact excerpt", "info": "Use the reviewer’s words. Keep total quoted words per source page under 25."}, {"type": "text", "id": "name", "label": "Reviewer display name"}, {"type": "range", "id": "stars", "label": "Individual review stars", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 when the individual score is not available."}, {"type": "checkbox", "id": "incentivized", "label": "Source includes incentivized reviews", "default": false}, {"type": "checkbox", "id": "featured", "label": "Featured dark card", "default": false}, {"type": "color", "id": "tag_colour", "label": "Tag colour", "default": "#E5C583"}, {"type": "text", "id": "tag", "label": "Tag", "default": "External review"}]},
     {
       "type": "review",
       "name": "Review",

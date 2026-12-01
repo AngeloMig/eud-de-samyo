@@ -153,6 +153,7 @@
 -%}
 
 {{ 'perfume-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-external-reviews.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'perfume-product.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
@@ -266,7 +267,7 @@
                 <span class="pp__rating-text"><b>{{ rating_value | round: 1 }}</b> · {{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</span>
               </a>
             {%- elsif block.settings.empty_text != blank -%}
-              <a class="{{ r_cls }} is-empty" href="#{{ block.settings.anchor | default: 'reviews' }}" {{ block.shopify_attributes }}>
+              <a class="{{ r_cls }} is-empty" data-perfume-external-rating data-product-handle="{{ product.handle | escape }}" href="#{{ block.settings.anchor | default: 'reviews' }}" {{ block.shopify_attributes }}>
                 <span class="pp__stars" style="--pct: 0%;" aria-hidden="true"><span>★★★★★</span></span>
                 <span class="pp__rating-text">{{ block.settings.empty_text | escape }}</span>
               </a>

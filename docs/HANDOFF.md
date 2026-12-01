@@ -1,5 +1,51 @@
 # Handoff: Sangyo perfume theme
 
+## Sourced perfume ratings, no card dates, 10 review designs (2026-12-01)
+
+- Owner requested online research for ALL 11 perfumes in the current rotation,
+  genuine ratings in the actual theme, removal of review dates, and 10 improvement
+  previews. They said they will push. Theme files are updated locally; no Shopify
+  upload, product metafield write or publish performed for this change.
+- Source snapshot: `docs/research/fragrance-ratings-2026-12-01.json`. Actual scores:
+  Sauvage EDP 4.6/2476 (Dior); Homme Intense 4.5/171 (FragranceX); Terre EDT
+  4.9/25 ratings (Notino); Uomo Born in Roma EDT 4.8/15 (FragranceX); Eros EDT
+  4.4/31 ratings (Notino); Y EDP 4.7/5995 (YSL Beauty); Wood Sage & Sea Salt
+  4.5/10 (FragranceX); The One men EDP 4.4/34 ratings (Notino); SWY Intensely
+  4.9/28, Light Blue women EDT 4.6/2055 and Bright Crystal EDT 4.6/1253
+  (FragranceX). Counts describe the selected source only, never SANGYO orders.
+  Notino counts ratings separately from written reviews. Some source aggregates
+  include gifted/incentivized reviews, disclosed on the corresponding cards.
+  FragranceX listings may pool packaging/formulations; no batch-specific claim.
+  Sauvage's aggregate comes from the accessible source search snapshot; its review
+  body timed out, so no excerpt or reviewer name was invented for that card.
+- `perfume-voices` now supports editable `external_review` blocks, with original
+  reviewer, short exact excerpt, overall source score/count, separate individual
+  review score where exposed, source link and incentivized-average disclosure.
+  All 11 blocks added to `templates/product.json`. All remain editable; genuine
+  customer blocks are preserved by `scripts/build-sourced-review-blocks.mjs`.
+  Dates hidden by default (`show_dates: false`), while research provenance stays
+  in the local JSON. Existing live Customer voices composition is retained.
+- Main product stars: `assets/perfume-external-reviews.js` fills ONLY the empty
+  own-review badge from the matching sourced block. Explicit source name/link,
+  HTTPS-only and exact handle matching; no unknown product inherits a rating.
+  Real review-app metafields keep priority. No fake ratings written to metafields
+  or SEO data. Removed the made-up 4.9/15 and fabricated testimonials from the
+  default product preview; it now renders the same source blocks as production.
+- New `dev/reviews-designs-10.html` + CSS/JS, built by
+  `node dev/tools/build-reviews-designs.mjs`: 1 Signature drift; 2 Fragrance first;
+  3 The compact edit (recommended); 4 One voice in focus; 5 The source index;
+  6 Pick a perfume; 7 Editorial split; 8 The evening shelf; 9 The rating passport;
+  10 The small-screen fold. Desktop/Phone and View all controls. Design studies
+  use labelled paraphrases, not invented quotations. The actual template uses
+  the researched short exact excerpts. No alternative layout selected yet.
+- Validation: `node dev/tools/check-sourced-reviews.mjs` checks rotation coverage,
+  template data, dates default, badge attribution and unknown/unsafe-source
+  guards. Schemas pass (76 sections); theme check retains the same 15 unrelated
+  findings. Browser: all 10 fit at 320px without card/page overflow; selector,
+  featured-perfume buttons and accordion work. Actual product badge verified
+  4.5/171 on FragranceX, 11 unique cards, no card dates; 390px fits. Screenshots
+  `dev/screenshots/decants-2026-12-01/reviews-compact-{desktop,phone}.jpg`.
+
 ## Built: scent profile link, Scent match cards, section nav removed (2026-12-01)
 
 - Placement study #1 chosen: the Smells like block's “See all N notes” is replaced

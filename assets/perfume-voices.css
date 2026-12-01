@@ -151,3 +151,14 @@
   .pvo__set[aria-hidden='true'] { display: none; }
   .pvo__set { padding-inline: var(--pf-gutter, 16px); }
 }
+
+/* Outside review excerpts retain their author and direct source link. */
+.pvo__disclosure { color: #665e55; font-size: 13px; line-height: 1.6; max-width: 72ch; margin-top: 20px !important; }
+.pvo__community-score { font-size: 11px; line-height: 1.5; }
+.pvo__community-score b { font-weight: 600; }
+.pvo__source { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 11px; text-underline-offset: 4px; }
+.pvo__source:focus-visible, .pvo__summary a:focus-visible { outline: 2px solid #826e48; outline-offset: 3px; }
+.pvo__who .pvo__incentive { opacity: 1; line-height: 1.5; }
+.pvo__summary--external { max-width: 80ch; line-height: 1.6; }
+.pvo__summary a { color: inherit; text-underline-offset: 4px; }
+.pvo__card--external .pvo__quote { min-height: 76px; }
