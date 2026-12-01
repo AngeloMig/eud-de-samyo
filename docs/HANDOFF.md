@@ -1,5 +1,27 @@
 # Handoff: Sangyo perfume theme
 
+## Customer voices section + preview examples (2026-12-01)
+
+- Owner asked for the testimonial design from their agency site (KNB-GRANT-WEBSITE,
+  “What clients say”; rebuilt from the owner's screenshot, the source wasn't found
+  quickly in that repo). New `sections/perfume-voices.liquid` +
+  `assets/perfume-voices.css`: gold ★ kicker, big heading over a huge blurred
+  italic word (same treatment as the homepage showcase name; setting `watermark`,
+  default “Loved”), product rating summary from reviews metafields, then two rows
+  of white cards (initials avatar, tinted tag pill, gold stars, quote, name · city,
+  “on <perfume> · <date>”) drifting in opposite directions (CSS transform only;
+  pause on hover/focus; reduced motion = still, sideways scroll; loop copy is
+  aria-hidden + inert). Block option “Featured” = dark card. Template key `voices`
+  replaces `letters` after `reviews` (Scent letters section still exists).
+- **Live template has NO reviews** (0 blocks): shoppers see nothing until genuine
+  reviews are added. The owner asked for 15 random Taglish/English testimonials
+  dated 2000–2025 and a 4.8/4.9 rating “for now”: these are PREVIEW ONLY in
+  `dev/render-preview.mjs` (`VOICES`, red “Example placeholders, not real reviews
+  or rating” label; Dior Homme Intense gets reviews.rating 4.8 / 15 only while
+  `dev/product.html` renders). Do not copy them into the live template: invented
+  reviews/ratings would mislead shoppers (and AGENTS.md forbids invented ratings).
+- Schemas OK (76 sections); theme check 15 pre-existing.
+
 ## Product page: profile popup, Where to buy in the info, stars, Scent letters (2026-12-01)
 
 - **Scent profile popup** (new `sections/perfume-profile-popup.liquid`,

@@ -351,8 +351,8 @@
         "close_label": "Close scent profile"
       }
     },
-    "letters": {
-      "type": "perfume-scent-letters",
+    "voices": {
+      "type": "perfume-voices",
       "blocks": {},
       "block_order": [],
       "settings": {}
@@ -371,7 +371,7 @@
     "similar",
     "compare",
     "reviews",
-    "letters",
+    "voices",
     "where",
     "details",
     "lineup"
