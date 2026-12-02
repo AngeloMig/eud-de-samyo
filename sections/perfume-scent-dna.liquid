@@ -7,8 +7,9 @@
   bar. Choosing a row opens what it adds and the notes behind it (real photos) and
   brightens its cloud. The score basis is always shown, never as a %.
 
-  No scores yet: heading left, a card right with the family and the notes grouped by
-  stage (Opening / Heart / Dry-down), and "not scored yet".
+  No scores yet: by default the notes rise around the bottle on its own tint
+  (layout "Notes around the bottle"); or the older card with the family and the
+  notes grouped by stage. Both say "not scored yet".
   Everything is HTML (crawlable); JS only switches the highlighted characteristic.
 
   Script: assets/perfume-discovery.js (<perfume-dna>). Styles: assets/perfume-discovery.css.
@@ -188,26 +189,99 @@
       by stage (Opening / Heart / Dry-down, as in the journey section). Only what the
       profile lists; no scores are implied.
     {%- endcomment -%}
-    <div class="pdna__split">
-      {{ head }}
-      <div class="pdna__empty" data-pf-reveal="rise">
-        <dl class="pdna__facts">
+    {%- if section.settings.empty_style == 'bottle' -%}
+      {%- comment -%}
+        "Notes rising from the bottle" (owner 2026-12-02, dev/scent-dna-ideas-10.html #1):
+        the bottle on the perfume's own tint (fragrance.tile_color, as on the product
+        page) with its name as crisp ghost letters behind it, and the notes as small
+        photo chips grouped by stage around it: Opening top left, Heart right,
+        Dry-down bottom left. Only the listed notes; no scores implied.
+      {%- endcomment -%}
+      {%- liquid
+        assign tint = product.metafields.fragrance.tile_color.value | default: section.settings.stage_color
+        assign accent = product.metafields.fragrance.accent_color.value
+        assign bottle = product.featured_media.preview_image
+        assign name_len = name.size | at_least: 4
+      -%}
+      <div class="pdna__rise">
+        <div class="pdna__rise-head">
+          {{ head }}
           {%- if family != blank -%}
-            <div class="pdna__fact"><dt>{{ section.settings.family_label | escape }}</dt><dd><ul class="pd-tags" role="list"><li class="is-strong">{{ family | escape }}</li></ul></dd></div>
+            <p class="pdna__rise-family"><span>{{ section.settings.family_label | escape }}</span> {{ family | escape }}</p>
           {%- endif -%}
-          {%- if tag_notes != blank and tag_notes.size > 0 -%}
-            <div class="pdna__fact"><dt>{{ section.settings.top_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in tag_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
+        </div>
+        <div class="pdna__stage" data-pf-reveal="rise" style="--pdna-tint: {{ tint }};{% if accent != blank %} --pdna-accent: {{ accent }};{% endif %} --len: {{ name_len }};">
+          <p class="pdna__ghost" aria-hidden="true">{{ name | escape }}</p>
+          {%- if bottle != blank -%}
+            {{ bottle | image_url: width: 800 | image_tag: class: 'pdna__bottle', widths: '400, 600, 800', sizes: '(min-width: 990px) 30vw, 70vw', alt: name, loading: 'lazy' }}
           {%- endif -%}
-          {%- if mid_notes != blank and mid_notes.size > 0 -%}
-            <div class="pdna__fact"><dt>{{ section.settings.middle_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in mid_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
-          {%- endif -%}
-          {%- if low_notes != blank and low_notes.size > 0 -%}
-            <div class="pdna__fact"><dt>{{ section.settings.base_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in low_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
-          {%- endif -%}
-        </dl>
-        <p class="pdna__pending"><span aria-hidden="true"></span>{{ section.settings.empty_text | escape }}</p>
+          {%- for stage in (1..3) -%}
+            {%- liquid
+              case stage
+                when 1
+                  assign group = tag_notes
+                  assign s_label = section.settings.top_label
+                  assign s_hint = section.settings.top_hint
+                  assign s_key = 'top'
+                when 2
+                  assign group = mid_notes
+                  assign s_label = section.settings.middle_label
+                  assign s_hint = section.settings.middle_hint
+                  assign s_key = 'mid'
+                else
+                  assign group = low_notes
+                  assign s_label = section.settings.base_label
+                  assign s_hint = section.settings.base_hint
+                  assign s_key = 'base'
+              endcase
+            -%}
+            {%- if group != blank and group.size > 0 -%}
+              <div class="pdna__tier pdna__tier--{{ s_key }}">
+                <p class="pdna__tier-label"><b>{{ s_label | escape }}</b> {{ s_hint | escape }}</p>
+                <ul class="pdna__chips" role="list">
+                  {%- for nn in group -%}
+                    {%- assign n_name = nn.name.value | default: nn -%}
+                    {%- assign n_art = nn.art.value | default: n_name -%}
+                    <li class="pdna__chip">
+                      <span class="pdna__chip-art" aria-hidden="true">
+                        {%- if nn.image.value != blank -%}
+                          {{ nn.image.value | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
+                        {%- else -%}
+                          {%- render 'perfume-note-art', note: n_art -%}
+                        {%- endif -%}
+                      </span>
+                      {{ n_name | escape }}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <p class="pdna__pending pdna__rise-pending"><span aria-hidden="true"></span>{{ section.settings.empty_text | escape }}</p>
       </div>
-    </div>
+    {%- else -%}
+      <div class="pdna__split">
+        {{ head }}
+        <div class="pdna__empty" data-pf-reveal="rise">
+          <dl class="pdna__facts">
+            {%- if family != blank -%}
+              <div class="pdna__fact"><dt>{{ section.settings.family_label | escape }}</dt><dd><ul class="pd-tags" role="list"><li class="is-strong">{{ family | escape }}</li></ul></dd></div>
+            {%- endif -%}
+            {%- if tag_notes != blank and tag_notes.size > 0 -%}
+              <div class="pdna__fact"><dt>{{ section.settings.top_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in tag_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
+            {%- endif -%}
+            {%- if mid_notes != blank and mid_notes.size > 0 -%}
+              <div class="pdna__fact"><dt>{{ section.settings.middle_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in mid_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
+            {%- endif -%}
+            {%- if low_notes != blank and low_notes.size > 0 -%}
+              <div class="pdna__fact"><dt>{{ section.settings.base_label | escape }}</dt><dd><ul class="pd-tags" role="list">{%- for nn in low_notes -%}{%- assign n_name = nn.name.value | default: nn -%}<li>{{ n_name | escape }}</li>{%- endfor -%}</ul></dd></div>
+            {%- endif -%}
+          </dl>
+          <p class="pdna__pending"><span aria-hidden="true"></span>{{ section.settings.empty_text | escape }}</p>
+        </div>
+      </div>
+    {%- endif -%}
   {%- endif -%}
 </section>
 
@@ -223,12 +297,17 @@
     { "type": "text", "id": "intro", "label": "Intro", "default": "Each colour is one side of its character; the stronger it is, the bigger it glows. Choose one to learn what it adds." },
     { "type": "text", "id": "default_basis", "label": "Basis when the profile doesn't say", "default": "Sangyó editorial assessment" },
     { "type": "header", "content": "Not scored yet" },
+    { "type": "select", "id": "empty_style", "label": "Layout when not scored yet", "options": [ { "value": "bottle", "label": "Notes around the bottle" }, { "value": "card", "label": "Card with family and notes" } ], "default": "bottle" },
     { "type": "text", "id": "empty_intro", "label": "Intro when not scored yet", "default": "Its family and notes, by stage. The character profile comes once we have assessed it." },
     { "type": "text", "id": "empty_text", "label": "Note when not scored yet", "default": "Not scored yet: these are its family and notes." },
     { "type": "text", "id": "family_label", "label": "Family label", "default": "Family" },
     { "type": "text", "id": "top_label", "label": "Top notes label", "default": "Opening" },
     { "type": "text", "id": "middle_label", "label": "Middle notes label", "default": "Heart" },
     { "type": "text", "id": "base_label", "label": "Base notes label", "default": "Dry-down" },
+    { "type": "text", "id": "top_hint", "label": "Opening hint", "default": "First impression" },
+    { "type": "text", "id": "middle_hint", "label": "Heart hint", "default": "As it settles" },
+    { "type": "text", "id": "base_hint", "label": "Dry-down hint", "default": "What stays" },
+    { "type": "color", "id": "stage_color", "label": "Bottle backdrop (when the perfume has no tint)", "default": "#EFE6DA" },
     { "type": "color", "id": "background_color", "label": "Background", "default": "#F3F0EB" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#26221F" }
   ],

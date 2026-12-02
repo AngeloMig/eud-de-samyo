@@ -1,5 +1,113 @@
 # Handoff: Sangyo perfume theme
 
+## Performance section ("How it wears"): 10 redesign studies (2026-12-02)
+
+- Owner asked for 10 ideas for the popup's Performance section. Study
+  `dev/performance-ideas-10.html` (`node dev/tools/build-performance-ideas.mjs`,
+  `dev/performance-ideas.css/.js`), each frame inside the popup with the icon tabs:
+  1 three small dials (recommended, same family as the Notes dial) · 2 one day on skin
+  · 3 three tidy rows · 4 one picture of you · 5 vial that empties · 6 watch face ·
+  7 room map · 8 flip cards · 9 in one sentence · 10 explore the scales.
+- Every frame opens in the real "Not yet evaluated" state (preview product has no
+  data). The study-only switch "Show it assessed (sample values)" shows invented
+  sample values (6–8 h, moderate, moderate) with a "Sample values" badge on each
+  frame; they must never reach the store. Scales and wording are the existing
+  section's (`docs/METAFIELDS.md`).
+- Owner asked to "evaluate 1 perfume": researched Dior Homme Intense (2011) →
+  `docs/research/performance-dior-homme-intense-2026-12-02.json`. Parfumo community:
+  longevity 8.2/10 (8,450 ratings), sillage 7.9/10 (8,376); no projection, no hours.
+  Fragrantica's page no longer shows aggregate longevity/sillage votes. These /10
+  scores don't fit `longevity_min_h/max_h` or the level fields; converting them would
+  be invented. Open decision: add community-score fields (score, count, source) or
+  the owner wear-tests (basis "Editorial wear test").
+- **Owner picked the flip cards (#8)** and asked for 10 improvements: study
+  `dev/performance-cards-10.html` (`node dev/tools/build-performance-cards.mjs`,
+  `dev/performance-cards.css/.js`). Views: Community scores (real Parfumo figures,
+  badged), Not yet, Sample (invented, badged). 1 real 3D flip · 2 little picture ·
+  3 scale strip on the front · 4 hover peek · 5 open in place · 6 source on every card ·
+  7 big ghost number · 8 swipe deck on phones · 9 one compact band · 10 everything
+  together (recommended: 1+2+3+6+8). Waiting for the owner's mix.
+
+## Notes section is now the scent dial (2026-12-02)
+
+- Owner picked dial improvements 1 (drag), 2 (tap the arc), 5 (sweep), 6 (colour
+  follows) and 7 (ghost word) from `dev/notes-dial-10.html` and asked for it live in
+  place of the current Notes. Built in `sections/perfume-journey.liquid` (Dawn-free
+  Sangyo file) as a new **Layout** setting: "Scent dial" (default) or "Scroll timeline"
+  (the old version, unchanged). New files `assets/perfume-notes-dial.css/.js`
+  (`<perfume-notes-dial>`). `templates/product.json` needs no change (defaults).
+- Editor settings (header "Scent dial"): start/end labels, tint on/off, sweep on/off,
+  ghost on/off, dial background, colour + accent per stage. Stage names, sub-labels,
+  lines, empty text, footnote and "Show all" limit are shared with the scroll layout.
+- Accessibility: arc parts are real buttons (`aria-pressed`, `aria-controls`), the knob
+  is `role="slider"` (arrow keys/Home/End), visible focus, 44px+ targets. Sweep runs
+  once when the dial is 80% in view; never under reduced motion; stops on hover,
+  focus or tap. Without JS all three stages stay listed (`.is-ready` gates hiding).
+- Checked in `dev/product.html` (Dior Homme Intense, inside the scent profile popup)
+  on desktop and phone; `bash dev/check.sh` unchanged (15 findings, Schemas OK).
+- Then built (same day): **icon tabs** in the popup header
+  (`sections/perfume-profile-popup.liquid` setting **Tabs**: "Round icons with labels"
+  default, or the old "Text capsule"; icons keyed by anchor in
+  `assets/perfume-profile.js`, styles `.ppm__tabs--icons` in `assets/perfume-profile.css`)
+  and **Scent DNA “Notes around the bottle”** for perfumes not scored yet
+  (`sections/perfume-scent-dna.liquid` setting **Layout when not scored yet**: bottle
+  default, or the old card; product's featured image on `fragrance.tile_color`, ghost
+  name tinted by `fragrance.accent_color` like the product page; new stage hint
+  settings and a backdrop colour; styles `.pdna__rise/.pdna__stage` in
+  `assets/perfume-discovery.css`). Scored perfumes keep the scent aura.
+  Checked in `dev/product.html` desktop + phone; lint unchanged.
+
+## Scent profile popup: DNA choice + navigation and Notes studies (2026-12-02)
+
+- **Owner chose Scent DNA study #1 “Notes rising from the bottle”**
+  (`dev/scent-dna-ideas-10.html`). Not built yet: to be built together with the
+  chosen popup navigation and Notes design.
+- Navigation study `dev/scent-nav-ideas-10.html` (`node dev/tools/build-scent-nav-ideas.mjs`,
+  `dev/scent-nav-ideas.css/.js`): 1 refined capsule + sliding pill · 2 side rail ·
+  3 floating dock · 4 stepper with progress (recommended) · 5 icon tabs · 6 big
+  serif tabs · 7 chapter switcher · 8 dots on the edge · 9 story bars · 10 vial tabs.
+  Each frame shows the chosen DNA design; tabs are clickable (highlight only).
+- Notes study `dev/notes-ideas-10.html` (`node dev/tools/build-notes-ideas.mjs`,
+  `dev/notes-ideas.css/.js`): 1 stage switcher (recommended) · 2 swipe cards ·
+  3 accordion · 4 film strip · 5 scent dial · 6 polaroid collage · 7 colour river ·
+  8 bottle that drains · 9 three columns · 10 editorial lines. Uses the theme's
+  existing generic stage descriptions; no timings claimed.
+- **Owner chose navigation #5 “Icon tabs”.** Owner asked for a more compact,
+  on-brand Notes design with little circle images: compact study
+  `dev/notes-compact-10.html` (`node dev/tools/build-notes-compact.mjs`,
+  `dev/notes-compact.css`, reuses `dev/notes-ideas.js` for #4). Each frame is the
+  popup with the icon-tab nav. 1 three tidy rows (recommended) · 2 timeline with
+  stops · 3 overlapping circles · 4 mini switch + chips · 5 notes on a colour bar ·
+  6 three small tinted cards · 7 one sentence, tiny photos · 8 slim vertical
+  timeline · 9 constellations · 10 little tile grid. Desktop 270–375px tall
+  (heading included); phone 300–610px. Waiting for the owner's pick, then build
+  DNA #1 + nav #5 + that Notes design into `sections/perfume-profile-popup.liquid`.
+- **Owner then picked the Notes “scent dial” (first study #5)** and asked for more
+  interaction and design polish: study `dev/notes-dial-10.html`
+  (`node dev/tools/build-notes-dial.mjs`, `dev/notes-dial.css/.js`; SVG dial, viewBox
+  400×236, centre 200/206). 1 drag the needle (knob is a `role="slider"`, arrow keys,
+  snaps to the stage) · 2 tap the arc (segments are buttons, curved stage names) ·
+  3 note photos on the dial · 4 watch-face ticks, numbers and gold hand · 5 one-time
+  sweep when it comes into view (stops on hover/tap/focus, none under reduced motion) ·
+  6 section colour follows the stage · 7 big ghost stage word · 8 arrows, counter and
+  phone swipe · 9 compact side by side · 10 everything together (recommended: 1+2+4+6+8).
+  All light up the current arc segment and pop the note photos in. Waiting for the
+  owner's mix before building.
+
+## Scent DNA (popup section 1): 10 redesign studies (2026-12-02)
+
+- Owner: improve the scent profile, first section first, 10 creative ideas aligned
+  with the homepage and product page. Local study `dev/scent-dna-ideas-10.html`
+  (`node dev/tools/build-scent-dna-ideas.mjs`, `dev/scent-dna-ideas.css`; study JS
+  `dev/product-page-ideas.js`). Each frame is the popup (header + tabs) with the
+  unscored Scent DNA section for Stronger With You Intensely, using its listed notes
+  (Opening pink pepper, chestnut · Heart lavender, sage · Dry-down vanilla,
+  amberwood), the theme's existing note photos, and the homepage showcase colours
+  for this perfume (#F1D2C6 / #E7B9A8 / #3B1A14). “Not scored yet” kept; no scores.
+- Ideas: 1 notes rising from the bottle (recommended) · 2 pyramid · 3 three vials ·
+  4 from spray to skin · 5 note portraits · 6 editorial spread · 7 scent wheel ·
+  8 frosted layers · 9 apothecary shelf · 10 one-line story. No theme files changed.
+
 ## Added Taglish examples to Claude's homepage section (2026-12-01)
 
 - Owner asked to add Taglish to the new homepage voices section. Preserved its

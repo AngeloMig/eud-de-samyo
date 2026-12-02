@@ -100,6 +100,38 @@ html.ppm-open { overflow: hidden; }
 .ppm__close:hover { background: rgba(38, 34, 31, 0.07); }
 .ppm :is(.ppm__tab, .ppm__close):focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
 
+/* Icon tabs (default, owner 2026-12-02): round icons with short labels; the current
+   one fills in ink. */
+.ppm__tabs--icons { background: none; border: 0; gap: 6px; padding: 0; }
+.ppm__tabs--icons .ppm__tab {
+  align-items: center;
+  color: rgba(38, 34, 31, 0.62);
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  letter-spacing: 0;
+  min-width: 68px;
+  padding: 2px 4px;
+  text-transform: none;
+}
+.ppm__tabs--icons .ppm__tab::after { display: none; }
+.ppm__ico {
+  align-items: center;
+  border: 1px solid rgba(38, 34, 31, 0.18);
+  border-radius: 50%;
+  display: grid;
+  height: 40px;
+  justify-items: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.3s var(--ppm-ease);
+  width: 40px;
+}
+.ppm__tabs--icons small { font-size: 10px; white-space: nowrap; }
+.ppm__tabs--icons .ppm__tab:hover { color: var(--ppm-ink); }
+.ppm__tabs--icons .ppm__tab:hover .ppm__ico { border-color: rgba(38, 34, 31, 0.45); transform: translateY(-1px); }
+.ppm__tabs--icons .ppm__tab.is-current { color: var(--ppm-ink); }
+.ppm__tabs--icons .ppm__tab.is-current small { font-weight: 600; }
+.ppm__tabs--icons .ppm__tab.is-current .ppm__ico { background: var(--ppm-ink); border-color: var(--ppm-ink); color: var(--pf-paper, #f7f5f0); }
+
 .ppm__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ppm__body:focus { outline: 0; }
 /* The moved sections: tighter than on the page, full width of the popup. */
@@ -119,9 +151,11 @@ html.ppm-open { overflow: hidden; }
   .ppm__tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
   .ppm__tab { font-size: 10px; padding: 17px 11px; }
   .ppm__tab::after { inset: 8px 0; }
+  .ppm__tabs--icons { gap: 2px; justify-content: flex-start; }
+  .ppm__tabs--icons .ppm__tab { min-height: 56px; min-width: 64px; padding: 4px 2px; }
   .ppm__body .pdna, .ppm__body .pjr, .ppm__body .plab, .ppm__body .pwr, .ppm__body .pfit { padding-block: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ppm[open], .ppm[open]::backdrop { animation: none; }
-  .ppm__tab, .ppm__tab::after { transition: none; }
+  .ppm__tab, .ppm__tab::after, .ppm__ico { transition: none; }
 }

@@ -1,0 +1,129 @@
+/* Scent dial improvements study (notes-dial-10.html). Loads after scent-nav-ideas.css
+   (popup with icon-tab navigation). Dial is an SVG (viewBox 400 x 236, centre 200/206). */
+.vh { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.nd-body { background: #f3f0e2; padding: 38px 44px 30px; transition: background-color .6s var(--ease); }
+.nd-head { margin-bottom: 18px; position: relative; z-index: 1; }
+.nd-h { font: 400 clamp(28px, 3vw, 42px)/1.02 var(--serif); letter-spacing: -.015em; margin-top: 8px; max-width: 18ch; }
+.nd-h em, .nd-body em { font-style: italic; }
+.nd-foot { color: var(--muted); font-size: 10px; margin-top: 18px; }
+.nd-body button { font: inherit; color: inherit; cursor: pointer; }
+.nd-body button:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+.nd-wrap { align-items: center; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; }
+.nd-side { min-width: 0; position: relative; z-index: 1; }
+
+/* Dial */
+.nd-dialbox { margin: auto; max-width: 420px; position: relative; width: 100%; }
+.nd-svg { display: block; height: auto; overflow: visible; position: relative; stroke: none; width: 100%; z-index: 1; }
+.nd-seg { fill: var(--c); transform-box: view-box; transform-origin: 200px 206px; transition: fill .45s var(--ease), transform .45s var(--ease); }
+.nd[data-on="0"] .nd-seg--0, .nd[data-on="1"] .nd-seg--1, .nd[data-on="2"] .nd-seg--2 { fill: color-mix(in srgb, var(--c) 55%, var(--d)); transform: scale(1.03); }
+.nd-ends { fill: var(--muted); font: 600 9.5px var(--sans); letter-spacing: .14em; }
+.nd-needle { transform: rotate(calc(var(--a, -150) * 1deg)); transform-box: view-box; transform-origin: 200px 206px; transition: transform .7s var(--ease); }
+.is-touring .nd-needle { transition-duration: .9s; }
+.is-dragging .nd-needle { transition: none; }
+.nd-hand, .nd-hub { fill: var(--ink); }
+
+/* Knob (drag) */
+.nd[data-drag] .nd-svg { cursor: pointer; touch-action: pan-y; }
+.nd-knob { cursor: grab; outline: none; touch-action: none; }
+.is-dragging .nd-knob { cursor: grabbing; }
+.nd-knob-hit { fill: transparent; }
+.nd-knob-ring { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.nd-knob:focus-visible .nd-knob-ring { stroke: #826e48; stroke-width: 4; }
+.nd-knob-halo { animation: nd-halo 1.8s var(--ease) 3; fill: none; opacity: 0; stroke: var(--ink); transform-box: fill-box; transform-origin: center; }
+.nd:hover .nd-knob-halo, .nd:focus-within .nd-knob-halo, .is-touched .nd-knob-halo { animation: none; }
+@keyframes nd-halo { 0% { opacity: .4; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Tap the arc */
+.nd-segbtn { background: none; border: 0; border-radius: 30px; height: 56px; left: var(--x); padding: 0; position: absolute; top: var(--y); transform: translate(-50%, -50%) rotate(var(--r)); width: 104px; z-index: 2; }
+.nd:has(.nd-segbtn[data-stage="0"]:is(:hover, :focus-visible)) .nd-seg--0,
+.nd:has(.nd-segbtn[data-stage="1"]:is(:hover, :focus-visible)) .nd-seg--1,
+.nd:has(.nd-segbtn[data-stage="2"]:is(:hover, :focus-visible)) .nd-seg--2 { transform: scale(1.055); }
+.nd-arcl { fill: color-mix(in srgb, var(--d) 65%, var(--ink)); font: 600 10px var(--sans); letter-spacing: .2em; pointer-events: none; transition: fill .3s; }
+.nd[data-on="0"] .nd-arcl--0, .nd[data-on="1"] .nd-arcl--1, .nd[data-on="2"] .nd-arcl--2 { fill: var(--ink); }
+
+/* Notes on the dial */
+.nd-on { aspect-ratio: 1; background: none; border: 0; border-radius: 50%; height: auto; min-width: 30px; left: var(--x); opacity: .55; padding: 0; position: absolute; top: var(--y); transform: translate(-50%, -50%) scale(.86); transition: transform .45s var(--ease), opacity .45s; width: 10%; z-index: 2; }
+.nd-on img { background: #fff; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 10px 18px -10px rgba(38,34,31,.6); display: block; height: 100%; object-fit: cover; width: 100%; }
+.nd-on.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+.nd-on:hover { opacity: 1; }
+.nd-on em { background: var(--ink); border-radius: 20px; bottom: calc(100% + 8px); color: #f7f5f0; font: italic 400 14px/1 var(--serif); left: 50%; opacity: 0; padding: 5px 10px; pointer-events: none; position: absolute; transform: translate(-50%, 4px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+.nd-on:hover em, .nd-on:focus-visible em { opacity: 1; transform: translate(-50%, 0); }
+.nd-names { font: italic 400 22px/1.2 var(--serif); margin-top: 12px; }
+
+/* Watch face */
+.nd-tick { stroke: rgba(38,34,31,.28); stroke-width: 1; }
+.nd-tick--l { stroke: rgba(38,34,31,.55); stroke-width: 1.4; }
+.nd-num { fill: var(--muted); font: italic 400 14px var(--serif); text-anchor: middle; transition: fill .3s; }
+.nd[data-on="0"] .nd-num--0, .nd[data-on="1"] .nd-num--1, .nd[data-on="2"] .nd-num--2 { fill: var(--ink); }
+.nd-hand--gold { fill: #a8874f; }
+.nd-cap { fill: var(--ink); }
+.nd-pearl { fill: #f7f5f0; }
+
+/* Colour follows the stage */
+.nd-body:has(.nd--tint[data-on="0"]) { background: color-mix(in srgb, #F3D9CF 55%, #f3f0e2); }
+.nd-body:has(.nd--tint[data-on="1"]) { background: color-mix(in srgb, #E4DDF0 60%, #f3f0e2); }
+.nd-body:has(.nd--tint[data-on="2"]) { background: color-mix(in srgb, #F2E3C9 70%, #f3f0e2); }
+.nd--tint .nd-seg { fill: rgba(255,255,255,.6); }
+.nd--tint[data-on="0"] .nd-seg--0, .nd--tint[data-on="1"] .nd-seg--1, .nd--tint[data-on="2"] .nd-seg--2 { fill: color-mix(in srgb, var(--c) 40%, var(--d)); }
+
+/* Ghost stage word */
+.nd-ghosts { height: 60%; inset: -26% 0 auto; pointer-events: none; position: absolute; }
+.nd-ghost { -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%); mask-image: linear-gradient(to bottom, #000 25%, transparent 92%); color: color-mix(in srgb, var(--d) 70%, var(--ink) 12%); font: italic 300 clamp(60px, 7vw, 100px)/1.1 var(--serif); left: 50%; letter-spacing: -.035em; opacity: 0; position: absolute; top: 0; transform: translate(-50%, 14px); transition: opacity .5s var(--ease), transform .7s var(--ease); white-space: nowrap; }
+.nd-ghost.is-on { opacity: .5; transform: translate(-50%, 0); }
+.nd--ghost .nd-seg { opacity: .92; }
+
+/* Switch, arrows, panels */
+.nd-switch { background: rgba(255,255,255,.6); border: 1px solid rgba(38,34,31,.1); border-radius: 30px; display: inline-flex; gap: 2px; padding: 3px; }
+.nd-switch button { align-items: center; background: none; border: 0; border-radius: 30px; display: inline-flex; font-size: 10px; font-weight: 600; gap: 6px; letter-spacing: .14em; min-height: 36px; padding: 0 12px; text-transform: uppercase; transition: background-color .25s, color .25s; white-space: nowrap; }
+.nd-switch button i { background: var(--d); border-radius: 50%; display: inline-block; height: 7px; width: 7px; }
+.nd-switch button.is-on { background: var(--ink); color: #f7f5f0; }
+.nd-step { align-items: center; display: flex; gap: 10px; }
+.nd-step button { align-items: center; background: rgba(255,255,255,.7); border: 1px solid rgba(38,34,31,.14); border-radius: 50%; display: inline-flex; height: 40px; justify-content: center; padding: 0; transition: background-color .2s, color .2s; width: 40px; }
+.nd-step button:hover { background: var(--ink); color: #f7f5f0; }
+.nd-step svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.nd-count { font: 400 18px/1 var(--serif); font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+.nd-panel { display: none; margin-top: 18px; }
+.nd-panel.is-on { animation: nd-in .4s var(--ease); display: block; }
+@keyframes nd-in { from { opacity: 0; transform: translateY(6px); } }
+.nd-tier { color: color-mix(in srgb, var(--d) 70%, var(--ink)); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.nd-stage { font: 400 clamp(46px, 5vw, 70px)/1 var(--serif); letter-spacing: -.02em; margin-top: 6px; }
+.nd-desc { font-size: 13px; line-height: 1.55; margin-top: 8px; max-width: 34ch; }
+.nd-notes { display: flex; gap: 18px; margin-top: 14px; }
+.nd-notes span { display: grid; gap: 6px; justify-items: center; }
+.nd-panel.is-on .nd-notes span { animation: nd-pop .5s var(--ease) both; }
+.nd-panel.is-on .nd-notes span + span { animation-delay: .08s; }
+@keyframes nd-pop { from { opacity: 0; transform: scale(.82); } }
+.nd-notes em { font: italic 400 17px/1 var(--serif); }
+.nd-photo { background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 12px 22px -14px rgba(38,34,31,.6); display: block; object-fit: cover; }
+.nd-side[data-swipe] { touch-action: pan-y; }
+
+/* Compact */
+.nd--compact .nd-wrap { gap: 28px; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.nd--compact .nd-h { font-size: clamp(24px, 2.4vw, 32px); }
+.nd--compact .nd-head { margin-bottom: 14px; }
+.nd--compact .nd-dialbox { max-width: 300px; }
+.nd--compact .nd-panel { align-items: center; column-gap: 22px; grid-template-columns: auto minmax(0, 1fr); margin-top: 14px; }
+.nd--compact .nd-panel.is-on { display: grid; }
+.nd--compact .nd-tier { grid-column: 1 / -1; }
+.nd--compact .nd-stage { font-size: 40px; grid-row: 2; }
+.nd--compact .nd-desc { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
+.nd--compact .nd-notes { grid-row: 2; margin-top: 4px; }
+.nd--compact .nd-notes em { font-size: 15px; }
+
+@container frame (max-width: 600px) {
+  .nd-body { padding: 26px 18px 22px; }
+  .nd-wrap, .nd--compact .nd-wrap { gap: 18px; grid-template-columns: 1fr; }
+  .nd-dialbox { max-width: 340px; }
+  .nd--compact .nd-dialbox { max-width: 240px; }
+  .nd-switch { display: flex; }
+  .nd-switch button { flex: 1; justify-content: center; min-height: 44px; padding: 0 6px; }
+  .nd-step button { height: 44px; width: 44px; }
+  .nd-segbtn { height: 48px; width: 84px; }
+  .nd-stage { font-size: 46px; }
+  .nd--compact .nd-stage { font-size: 34px; }
+  .nd-ghost { font-size: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-body, .nd-seg, .nd-needle, .nd-on, .nd-ghost, .nd-arcl, .nd-num, .nd-switch button { transition: none; }
+  .nd-panel.is-on, .nd-panel.is-on .nd-notes span, .nd-knob-halo { animation: none; }
+}

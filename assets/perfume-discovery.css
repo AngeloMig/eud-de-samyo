@@ -838,12 +838,115 @@
   width: 6px;
 }
 
+/* Not scored yet, "Notes around the bottle" (owner 2026-12-02): the bottle on the
+   perfume's tint with its name as crisp ghost letters (like the product page and the
+   homepage showcase), the notes as photo chips by stage around it. */
+.pdna__rise {
+  align-items: center;
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin: 0 auto;
+  max-width: var(--pd-max);
+}
+.pdna__rise .pd-head { margin: 0; }
+.pdna__rise-family { font-family: var(--pd-serif); font-size: 22px; font-style: italic; margin: 18px 0 0; }
+.pdna__rise-family span { font-family: var(--pd-sans); font-size: 11px; font-style: normal; letter-spacing: 0.16em; margin-right: 6px; opacity: 0.6; text-transform: uppercase; }
+.pdna__rise-pending { grid-column: 1 / -1; margin-top: -16px; }
+.pdna__stage {
+  --pdna-accent-auto: color-mix(in srgb, var(--pdna-tint) 84%, var(--pdna-ink) 16%);
+  background: var(--pdna-tint);
+  border-radius: 16px;
+  display: grid;
+  gap: 18px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 480px;
+  overflow: hidden;
+  padding: 26px 26px 24px;
+  position: relative;
+}
+.pdna__ghost {
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.35) 68%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.35) 68%, transparent 96%);
+  color: color-mix(in srgb, var(--pdna-accent, var(--pdna-accent-auto)) 70%, var(--pdna-ink) 12%);
+  font-family: var(--pd-serif);
+  font-size: min(150px, calc(1100px / var(--len, 12)));
+  font-style: italic;
+  font-weight: 300;
+  left: 50%;
+  letter-spacing: -0.035em;
+  line-height: 0.8;
+  margin: 0;
+  opacity: 0.75;
+  pointer-events: none;
+  position: absolute;
+  top: 16%;
+  transform: translateX(-50%);
+  user-select: none;
+  white-space: nowrap;
+}
+.pdna__bottle {
+  filter: drop-shadow(0 24px 24px rgba(38, 34, 31, 0.18));
+  height: 72%;
+  left: 50%;
+  object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  top: 15%;
+  transform: translateX(-50%);
+  width: auto;
+}
+.pdna__tier { display: grid; gap: 8px; max-width: 62%; position: relative; z-index: 1; }
+.pdna__tier--top { align-self: start; justify-self: start; }
+.pdna__tier--mid { align-self: center; justify-items: end; justify-self: end; text-align: right; }
+.pdna__tier--base { align-self: end; justify-self: start; }
+.pdna__tier-label {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, #fff 55%, transparent);
+  border-radius: 30px;
+  font-size: 10px;
+  justify-self: start;
+  letter-spacing: 0.14em;
+  margin: 0;
+  padding: 5px 11px;
+  text-transform: uppercase;
+}
+.pdna__tier-label { color: color-mix(in srgb, var(--pdna-ink) 70%, transparent); }
+.pdna__tier--mid .pdna__tier-label { justify-self: end; }
+.pdna__tier-label b { color: var(--pdna-ink); font-weight: 600; margin-right: 4px; }
+.pdna__chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.pdna__tier--mid .pdna__chips { justify-content: flex-end; }
+.pdna__chip {
+  align-items: center;
+  background: color-mix(in srgb, #fff 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pdna-ink) 8%, transparent);
+  border-radius: 30px;
+  display: inline-flex;
+  font-family: var(--pd-serif);
+  font-size: 17px;
+  font-style: italic;
+  gap: 8px;
+  line-height: 1;
+  padding: 4px 14px 4px 4px;
+  white-space: nowrap;
+}
+.pdna__chip-art { border-radius: 50%; display: block; flex-shrink: 0; height: 30px; overflow: hidden; width: 30px; }
+.pdna__chip-art > *, .pdna__chip-art img { display: block; height: 100%; object-fit: cover; width: 100%; }
+
 @media (max-width: 989px) {
   .pdna__split { gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  .pdna__rise { gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  .pdna__rise-pending { margin-top: -8px; }
 }
 
 @media (max-width: 749px) {
   .pdna__empty { padding: 20px 18px 18px; }
+  .pdna__stage { min-height: 520px; padding: 18px 16px; }
+  .pdna__ghost { font-size: min(96px, calc(700px / var(--len, 12))); top: 22%; }
+  .pdna__bottle { height: 56%; top: 24%; }
+  .pdna__tier { max-width: 78%; }
+  .pdna__chip { font-size: 16px; }
   .pdna__fact { gap: 8px; grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
   .pdna__fact .pd-tags li { font-size: 17px; }
 }

@@ -1,0 +1,182 @@
+/*
+  Notes "scent dial" (sections/perfume-journey.liquid, layout Scent dial).
+  SVG dial: viewBox 400 x 236, centre 200/206 (the transform-origin below).
+  Motion: transform and opacity only (plus the background tint); everything
+  stops under prefers-reduced-motion. Without JS (.is-ready missing) all three
+  stages stay listed.
+*/
+.pnd {
+  --pjr-bg: var(--pnd-bg);
+  --pnd-paper: var(--pf-paper, #f7f5f0);
+  transition: background-color 0.6s var(--pd-ease);
+}
+.pnd .pd-head { margin-bottom: 28px; position: relative; z-index: 1; }
+.pnd-s0 { --c: var(--pnd-c1); --d: var(--pnd-d1); }
+.pnd-s1 { --c: var(--pnd-c2); --d: var(--pnd-d2); }
+.pnd-s2 { --c: var(--pnd-c3); --d: var(--pnd-d3); }
+.pnd--tint[data-on='0'] { --pjr-bg: color-mix(in srgb, var(--pnd-c1) 55%, var(--pnd-bg)); }
+.pnd--tint[data-on='1'] { --pjr-bg: color-mix(in srgb, var(--pnd-c2) 60%, var(--pnd-bg)); }
+.pnd--tint[data-on='2'] { --pjr-bg: color-mix(in srgb, var(--pnd-c3) 70%, var(--pnd-bg)); }
+
+.pnd__wrap {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.pnd__side { min-width: 0; position: relative; z-index: 1; }
+
+/* Dial */
+.pnd__dial { margin: 0 auto; max-width: 460px; position: relative; -webkit-user-select: none; user-select: none; width: 100%; }
+.pnd__svg { cursor: pointer; display: block; height: auto; overflow: visible; position: relative; touch-action: pan-y; width: 100%; z-index: 1; }
+.pnd__seg {
+  fill: color-mix(in srgb, var(--c) 80%, #fff);
+  transform-box: view-box;
+  transform-origin: 200px 206px;
+  transition: fill 0.45s var(--pd-ease), transform 0.45s var(--pd-ease);
+}
+.pnd--tint .pnd__seg { fill: color-mix(in srgb, #fff 60%, transparent); }
+.pnd[data-on='0'] .pnd__seg.pnd-s0,
+.pnd[data-on='1'] .pnd__seg.pnd-s1,
+.pnd[data-on='2'] .pnd__seg.pnd-s2 { fill: color-mix(in srgb, var(--c) 45%, var(--d)); transform: scale(1.03); }
+.pnd:has(.pnd__segbtn[data-stage='0']:is(:hover, :focus-visible)) .pnd__seg.pnd-s0,
+.pnd:has(.pnd__segbtn[data-stage='1']:is(:hover, :focus-visible)) .pnd__seg.pnd-s1,
+.pnd:has(.pnd__segbtn[data-stage='2']:is(:hover, :focus-visible)) .pnd__seg.pnd-s2 { transform: scale(1.055); }
+.pnd__arcl {
+  fill: color-mix(in srgb, var(--d) 60%, var(--pjr-ink));
+  font: 600 10px var(--pd-sans);
+  letter-spacing: 0.2em;
+  pointer-events: none;
+  transition: fill 0.3s ease;
+}
+.pnd[data-on='0'] .pnd__arcl.pnd-s0,
+.pnd[data-on='1'] .pnd__arcl.pnd-s1,
+.pnd[data-on='2'] .pnd__arcl.pnd-s2 { fill: var(--pnd-paper); }
+.pnd__ends { fill: color-mix(in srgb, var(--pjr-ink) 65%, transparent); font: 600 9.5px var(--pd-sans); letter-spacing: 0.14em; }
+
+.pnd__needle {
+  transform: rotate(calc(var(--a, -150) * 1deg));
+  transform-box: view-box;
+  transform-origin: 200px 206px;
+  transition: transform 0.7s var(--pd-ease);
+}
+.pnd.is-touring .pnd__needle { transition-duration: 0.9s; }
+.pnd.is-dragging .pnd__needle { transition: none; }
+.pnd__hand, .pnd__hub { fill: var(--pjr-ink); }
+.pnd__knob { cursor: grab; outline: none; touch-action: none; }
+.pnd.is-dragging .pnd__knob { cursor: grabbing; }
+.pnd__knob-hit { fill: transparent; }
+.pnd__knob-ring { fill: #fff; stroke: var(--pjr-ink); stroke-width: 2.5; }
+.pnd__knob:focus-visible .pnd__knob-ring { stroke: #826e48; stroke-width: 4; }
+.pnd__knob-halo {
+  animation: pnd-halo 1.8s var(--pd-ease) 3;
+  fill: none;
+  opacity: 0;
+  stroke: var(--pjr-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pnd:hover .pnd__knob-halo,
+.pnd:focus-within .pnd__knob-halo,
+.pnd.is-touched .pnd__knob-halo { animation: none; }
+@keyframes pnd-halo {
+  0% { opacity: 0.4; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* The arc parts as buttons (over the SVG) */
+.pnd__segbtn {
+  background: none;
+  border: 0;
+  border-radius: 30px;
+  cursor: pointer;
+  height: 56px;
+  left: var(--x);
+  padding: 0;
+  position: absolute;
+  top: var(--y);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  width: 104px;
+  z-index: 2;
+}
+.pnd__segbtn:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+.pnd__vh { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+
+/* Big stage name behind the dial */
+.pnd__ghosts { height: 60%; inset: -26% 0 auto; pointer-events: none; position: absolute; }
+.pnd__ghost {
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+  color: color-mix(in srgb, var(--d) 70%, var(--pjr-ink) 12%);
+  font: italic 300 clamp(60px, 7vw, 104px)/1.1 var(--pd-serif);
+  left: 50%;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.5s var(--pd-ease), transform 0.7s var(--pd-ease);
+  white-space: nowrap;
+}
+.pnd__ghost.is-on { opacity: 0.5; transform: translate(-50%, 0); }
+
+/* Stage panels */
+.pnd__panel + .pnd__panel { margin-top: 36px; }
+.pnd.is-ready .pnd__panel { margin-top: 0; }
+.pnd.is-ready .pnd__panel:not(.is-on) { display: none; }
+.pnd.is-ready .pnd__panel.is-on { animation: pnd-in 0.4s var(--pd-ease); }
+@keyframes pnd-in { from { opacity: 0; transform: translateY(6px); } }
+.pnd__tier { color: color-mix(in srgb, var(--d) 70%, var(--pjr-ink)); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; margin: 0; text-transform: uppercase; }
+.pnd__stage { font: 400 clamp(46px, 30px + 2.6vw, 76px)/1 var(--pd-serif); letter-spacing: -0.02em; margin: 8px 0 0; }
+.pnd__text { font-size: 14px; line-height: 1.55; margin: 10px 0 0; max-width: 36ch; }
+.pnd__notes { display: flex; flex-wrap: wrap; gap: 18px 20px; list-style: none; margin: 18px 0 0; padding: 0; }
+.pnd__note { display: grid; gap: 8px; justify-items: center; text-align: center; width: 76px; }
+.pnd.is-ready .pnd__panel.is-on .pnd__note { animation: pnd-pop 0.5s var(--pd-ease) both; animation-delay: calc(var(--i, 0) * 0.06s); }
+@keyframes pnd-pop { from { opacity: 0; transform: scale(0.82); } }
+.pnd__note.is-extra { display: none; }
+.pnd__notes.is-all .pnd__note.is-extra { display: grid; }
+.pnd__photo {
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff, 0 12px 22px -14px rgba(38, 34, 31, 0.6);
+  display: block;
+  overflow: hidden;
+  transition: transform 0.4s var(--pd-ease);
+  width: 64px;
+}
+.pnd__note:hover .pnd__photo { transform: translateY(-3px) scale(1.05); }
+.pnd__photo > *, .pnd__photo img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.pnd__note-name { font: italic 400 18px/1.05 var(--pd-serif); }
+.pnd__more {
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--pjr-ink) 30%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 0 18px;
+  text-transform: uppercase;
+}
+.pnd__more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pnd__empty { font: italic 400 22px/1.2 var(--pd-serif); margin: 14px 0 0; opacity: 0.7; }
+.pnd__foot { margin: 32px auto 0; }
+
+@media (max-width: 749px) {
+  .pnd__wrap { gap: 22px; grid-template-columns: minmax(0, 1fr); }
+  .pnd__dial { max-width: 360px; }
+  .pnd__segbtn { height: 48px; width: 84px; }
+  .pnd__stage { font-size: 46px; }
+  .pnd__note { width: 68px; }
+  .pnd__photo { width: 56px; }
+  .pnd__ghost { font-size: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pnd, .pnd__seg, .pnd__needle, .pnd__ghost, .pnd__arcl, .pnd__photo { transition: none; }
+  .pnd.is-ready .pnd__panel.is-on, .pnd.is-ready .pnd__panel.is-on .pnd__note, .pnd__knob-halo { animation: none; }
+}

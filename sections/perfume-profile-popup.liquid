@@ -18,7 +18,7 @@
 {{ 'perfume-profile.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'perfume-profile.js' | asset_url }}" defer="defer"></script>
 
-<perfume-profile class="ppm-host" data-design-mode="{{ request.design_mode }}">
+<perfume-profile class="ppm-host" data-design-mode="{{ request.design_mode }}" data-tabs="{{ section.settings.tab_style | default: 'icons' }}">
   <script type="application/json" data-ppm-items>[
     {%- assign comma = '' -%}
     {%- for line in lines -%}
@@ -54,6 +54,7 @@
   "settings": [
     { "type": "paragraph", "content": "Moves the listed sections into one popup on the live page. In the theme editor they stay on the page so you can edit them." },
     { "type": "textarea", "id": "items", "label": "Sections in the popup", "info": "One per line: Tab label | section anchor. Anchors: scent-dna, notes, performance, best-for, for-you.", "default": "Scent DNA | scent-dna\nNotes | notes\nPerformance | performance\nBest for | best-for\nFor you | for-you" },
+    { "type": "select", "id": "tab_style", "label": "Tabs", "options": [ { "value": "icons", "label": "Round icons with labels" }, { "value": "capsule", "label": "Text capsule" } ], "default": "icons" },
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Scent profile" },
     { "type": "text", "id": "fallback_title", "label": "Title off product pages", "default": "Scent profile" },
     { "type": "text", "id": "close_label", "label": "Close (screen readers)", "default": "Close scent profile" }

@@ -1,0 +1,112 @@
+/* Compact Notes study (notes-compact-10.html). Loads after scent-nav-ideas.css
+   (popup with icon-tab navigation). Small circle photos, serif names, small capitals. */
+.nc-body { background: #f3f0e2; padding: 36px 44px 30px; }
+.nc-head { margin-bottom: 20px; }
+.nc-h { font: 400 clamp(26px, 2.6vw, 36px)/1.05 var(--serif); letter-spacing: -.015em; margin-top: 8px; max-width: 24ch; }
+.nc-h em { font-style: italic; }
+.nc-foot { color: var(--muted); font-size: 10px; margin-top: 16px; }
+.nc-dot { background: #fff; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 6px 12px -8px rgba(38,34,31,.5); display: block; flex-shrink: 0; object-fit: cover; }
+.nc-chip { align-items: center; background: rgba(255,255,255,.75); border: 1px solid rgba(38,34,31,.08); border-radius: 30px; display: inline-flex; font: italic 400 17px/1 var(--serif); gap: 8px; padding: 3px 14px 3px 3px; white-space: nowrap; }
+.nc-chip .nc-dot { box-shadow: none; }
+.nc-body em { font-style: italic; }
+.nc-body button { font: inherit; color: inherit; cursor: pointer; }
+.nc-body button:focus-visible { outline: 2px solid #826e48; outline-offset: 2px; }
+
+/* 01 three tidy rows */
+.c1-rows { border-top: 1px solid rgba(38,34,31,.12); }
+.c1-row { align-items: center; border-bottom: 1px solid rgba(38,34,31,.12); display: grid; gap: 16px; grid-template-columns: 180px minmax(0, 1fr); padding: 10px 0; }
+.c1-l { align-items: center; display: flex; flex-wrap: wrap; font-size: 11px; font-weight: 600; gap: 4px 8px; letter-spacing: .14em; text-transform: uppercase; }
+.c1-l i, .c10-legend i, .nc-switch i { background: var(--d); border-radius: 50%; display: inline-block; height: 8px; width: 8px; }
+.c1-l small { color: var(--muted); flex-basis: 100%; font-size: 10px; font-weight: 400; letter-spacing: 0; margin-left: 16px; text-transform: none; }
+.c1-notes { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 02 timeline with stops */
+.c2 { position: relative; }
+.c2-line { background: linear-gradient(90deg, #f0c9bd, #c9b9e2, #e8cc9c); border-radius: 2px; height: 2px; margin-top: 6px; }
+.c2-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.c2-stops li { display: grid; gap: 6px; justify-items: start; }
+.c2-stop { background: #fff; border: 2px solid var(--d); border-radius: 50%; height: 12px; margin-top: -7px; width: 12px; }
+.c2-l { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.c2-notes { display: flex; gap: 14px; }
+.c2-notes span { display: grid; gap: 4px; justify-items: center; }
+.c2-notes em { font: italic 400 15px/1 var(--serif); }
+
+/* 03 overlapping circles */
+.c3-cols { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c3-col { align-items: center; background: color-mix(in srgb, var(--c) 55%, #fff); border-radius: 40px; display: flex; gap: 12px; padding: 8px 16px 8px 8px; }
+.c3-stack { display: flex; flex-shrink: 0; }
+.c3-stack .nc-dot + .nc-dot { margin-left: -14px; }
+.c3-l { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.c3-n { font: italic 400 17px/1.15 var(--serif); margin-top: 2px; }
+
+/* 04 mini switch */
+.nc-switch { background: rgba(255,255,255,.6); border: 1px solid rgba(38,34,31,.1); border-radius: 30px; display: inline-flex; gap: 2px; padding: 3px; }
+.nc-switch button { align-items: center; background: none; border: 0; border-radius: 30px; display: inline-flex; font-size: 10px; font-weight: 600; gap: 6px; letter-spacing: .14em; min-height: 34px; padding: 0 14px; text-transform: uppercase; }
+.nc-switch button.is-on { background: var(--ink); color: #f7f5f0; }
+.c4-panel { align-items: center; display: none; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.c4-panel.is-on { display: flex; animation: nc-in .35s var(--ease); }
+.c4-when { color: var(--muted); font-size: 11px; }
+@keyframes nc-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* 05 colour bar */
+.c5-bar { height: 118px; position: relative; }
+.c5-grad { background: linear-gradient(90deg, color-mix(in srgb, var(--a) 55%, #fff), color-mix(in srgb, var(--b) 55%, #fff), color-mix(in srgb, var(--c) 60%, #fff)); border-radius: 6px; height: 6px; left: 0; position: absolute; right: 0; top: 19px; }
+.c5-note { display: grid; gap: 6px; justify-items: center; left: var(--x); position: absolute; top: 0; transform: translateX(-50%); }
+.c5-note em { font: italic 400 15px/1 var(--serif); white-space: nowrap; }
+.c5-stages { color: var(--muted); display: grid; font-size: 10px; font-weight: 600; grid-template-columns: repeat(3, 1fr); letter-spacing: .14em; text-transform: uppercase; }
+
+/* 06 small tinted cards */
+.c6-cards { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c6-card { background: var(--c); border-radius: 14px; display: grid; gap: 8px; padding: 12px 14px 14px; }
+.c6-l { color: color-mix(in srgb, var(--d) 70%, var(--ink)); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.c6-n { align-items: center; display: flex; font: italic 400 17px/1 var(--serif); gap: 8px; }
+
+/* 07 one sentence */
+.c7-text { font: 400 clamp(22px, 2.4vw, 30px)/1.6 var(--serif); max-width: 46ch; }
+.c7-text span { align-items: center; display: inline-flex; gap: 6px; vertical-align: middle; white-space: nowrap; }
+
+/* 08 slim vertical timeline */
+.c8-list { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
+.c8-list::before { background: rgba(38,34,31,.15); bottom: 16px; content: ''; left: 4px; position: absolute; top: 16px; width: 1px; }
+.c8-list li { align-items: center; display: grid; gap: 14px; grid-template-columns: 150px minmax(0, 1fr); padding: 8px 0; position: relative; }
+.c8-dot { background: var(--d); border-radius: 50%; height: 9px; left: -18px; position: absolute; top: 50%; transform: translateY(-50%); width: 9px; box-shadow: 0 0 0 3px #f3f0e2; }
+.c8-l { font: 400 22px/1 var(--serif); }
+.c8-l small { color: var(--muted); display: block; font: 400 10px var(--sans); letter-spacing: .12em; margin-top: 3px; text-transform: uppercase; }
+
+/* 09 constellations */
+.c9-row { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c9-cluster { height: 130px; margin: auto; max-width: 200px; position: relative; width: 100%; }
+.c9-lines { height: 110px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: 160px; fill: none; stroke: color-mix(in srgb, var(--d) 60%, transparent); stroke-dasharray: 2 3; stroke-width: 1.2; }
+.c9-n { display: grid; gap: 3px; justify-items: center; position: absolute; }
+.c9-n--0 { left: 4%; top: 6px; }
+.c9-n--1 { right: 4%; top: 10px; }
+.c9-n em { font: italic 400 14px/1 var(--serif); white-space: nowrap; }
+.c9-l { bottom: 6px; font-size: 10px; font-weight: 600; left: 50%; letter-spacing: .14em; position: absolute; text-transform: uppercase; transform: translateX(-50%); }
+.c9-l::before { background: var(--d); border-radius: 50%; content: ''; display: block; height: 10px; margin: 0 auto 6px; width: 10px; }
+
+/* 10 tile grid */
+.c10-legend { display: flex; flex-wrap: wrap; font-size: 10px; font-weight: 600; gap: 4px 16px; letter-spacing: .14em; margin-bottom: 10px; text-transform: uppercase; }
+.c10-legend span { align-items: center; display: inline-flex; gap: 6px; }
+.c10-grid { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c10-tile { align-items: center; background: #fff; border-left: 4px solid var(--d); border-radius: 10px; display: flex; gap: 10px; padding: 8px 10px; }
+.c10-tile span { display: grid; gap: 2px; }
+.c10-tile em { font: italic 400 17px/1 var(--serif); }
+.c10-tile small { color: var(--muted); font-size: 10px; }
+
+@container frame (max-width: 600px) {
+  .nc-body { padding: 26px 18px 22px; }
+  .c1-row, .c8-list li { grid-template-columns: 1fr; gap: 8px; }
+  .c1-l small { margin-left: 16px; }
+  .c2-line { display: none; }
+  .c2-stops { gap: 14px; grid-template-columns: 1fr; }
+  .c2-stop { margin-top: 0; }
+  .c3-cols, .c6-cards, .c9-row { grid-template-columns: 1fr; }
+  .nc-switch { display: flex; }
+  .nc-switch button { flex: 1; justify-content: center; min-height: 44px; padding: 0 6px; }
+  .c5-bar { height: auto; display: grid; gap: 10px; grid-auto-flow: column; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; padding-top: 34px; }
+  .c5-grad { top: 0; }
+  .c5-note { left: auto; position: relative; transform: none; }
+  .c5-stages { margin-top: 12px; text-align: center; }
+  .c10-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .c4-panel.is-on { animation: none; } }

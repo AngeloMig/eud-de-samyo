@@ -12,6 +12,14 @@
   The stage names are also links that jump to their stage. No durations are claimed.
 
   Script: assets/perfume-discovery.js (<perfume-journey>). Styles: assets/perfume-discovery.css.
+
+  Layout "Scent dial" (default since 2026-12-02, owner's pick from dev/notes-dial-10.html:
+  1 drag, 2 tap the arc, 5 sweep, 6 colour follows, 7 ghost word): a half-moon dial from
+  first spray to what stays, one stage at a time. The arc parts are buttons, the needle's
+  knob is a slider (drag or arrow keys), the section tints to the stage and the stage
+  name drifts in behind the dial. Without JavaScript all three stages stay listed.
+  Script: assets/perfume-notes-dial.js (<perfume-notes-dial>). Styles: assets/perfume-notes-dial.css.
+  Dial geometry: SVG viewBox 400 x 236, centre 200/206, arc radii 124 to 186.
 {%- endcomment -%}
 {%- liquid
   assign profile = metaobject
@@ -22,6 +30,135 @@
   assign name = profile.name.value | default: product.title
   assign show_max = section.settings.show_max
 -%}
+
+{%- if section.settings.layout == 'dial' -%}
+{%- liquid
+  assign l1 = section.settings.top_label
+  assign l2 = section.settings.heart_label
+  assign l3 = section.settings.base_label
+-%}
+{{ 'perfume-discovery.css' | asset_url | stylesheet_tag }}
+{{ 'perfume-notes-dial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-notes-dial.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'perfume-reveal.js' | asset_url }}" defer="defer"></script>
+
+<perfume-notes-dial
+  id="{{ jid }}"
+  class="pjr pnd{% if section.settings.dial_tint %} pnd--tint{% endif %}"
+  data-on="0"
+  {% if section.settings.dial_sweep %}data-sweep{% endif %}
+  style="--pnd-bg: {{ section.settings.dial_bg }}; --pnd-c1: {{ section.settings.dial_color_1 }}; --pnd-c2: {{ section.settings.dial_color_2 }}; --pnd-c3: {{ section.settings.dial_color_3 }}; --pnd-d1: {{ section.settings.dial_accent_1 }}; --pnd-d2: {{ section.settings.dial_accent_2 }}; --pnd-d3: {{ section.settings.dial_accent_3 }}; --pjr-ink: {{ section.settings.text_color }};"
+>
+  <span class="pd-anchor" id="notes"></span>
+  <div class="pd-head" data-pf-reveal="rise">
+    <p class="pd-kicker">{{ section.settings.kicker | escape }}</p>
+    <h2 class="pd-h">{{ section.settings.heading | replace: '[name]', name | escape }}</h2>
+  </div>
+
+  <div class="pnd__wrap">
+    <div class="pnd__dial">
+      {%- if section.settings.dial_ghost -%}
+        <div class="pnd__ghosts" aria-hidden="true">
+          <span class="pnd__ghost pnd-s0 is-on" data-ghost="0">{{ l1 | escape }}</span>
+          <span class="pnd__ghost pnd-s1" data-ghost="1">{{ l2 | escape }}</span>
+          <span class="pnd__ghost pnd-s2" data-ghost="2">{{ l3 | escape }}</span>
+        </div>
+      {%- endif -%}
+      <svg class="pnd__svg" viewBox="0 0 400 236" width="400" height="236" focusable="false">
+        <defs>
+          <path id="{{ jid }}-l0" d="M29.42 194.07A171 171 0 0 1 104.38 64.23"/>
+          <path id="{{ jid }}-l1" d="M125.04 52.31A171 171 0 0 1 274.96 52.31"/>
+          <path id="{{ jid }}-l2" d="M295.62 64.23A171 171 0 0 1 370.58 194.07"/>
+        </defs>
+        <g aria-hidden="true">
+          <path class="pnd__seg pnd-s0" data-seg="0" d="M14 206A186 186 0 0 1 104.48 46.4L136.32 99.6A124 124 0 0 0 76 206Z"/>
+          <path class="pnd__seg pnd-s1" data-seg="1" d="M109.54 43.48A186 186 0 0 1 290.46 43.48L260.31 97.65A124 124 0 0 0 139.69 97.65Z"/>
+          <path class="pnd__seg pnd-s2" data-seg="2" d="M295.52 46.4A186 186 0 0 1 386 206L324 206A124 124 0 0 0 263.68 99.6Z"/>
+          <text class="pnd__arcl pnd-s0" dy="3.5"><textPath href="#{{ jid }}-l0" startOffset="50%" text-anchor="middle">{{ l1 | upcase | escape }}</textPath></text>
+          <text class="pnd__arcl pnd-s1" dy="3.5"><textPath href="#{{ jid }}-l1" startOffset="50%" text-anchor="middle">{{ l2 | upcase | escape }}</textPath></text>
+          <text class="pnd__arcl pnd-s2" dy="3.5"><textPath href="#{{ jid }}-l2" startOffset="50%" text-anchor="middle">{{ l3 | upcase | escape }}</textPath></text>
+          <text class="pnd__ends" x="14" y="234">{{ section.settings.dial_start | upcase | escape }}</text>
+          <text class="pnd__ends" x="386" y="234" text-anchor="end">{{ section.settings.dial_end | upcase | escape }}</text>
+        </g>
+        <g class="pnd__needle">
+          <g aria-hidden="true">
+            <rect class="pnd__hand" x="200" y="204.4" width="140" height="3.2" rx="1.6"/>
+            <circle class="pnd__hub" cx="200" cy="206" r="9"/>
+          </g>
+          <g class="pnd__knob" tabindex="0" role="slider" aria-label="{{ section.settings.kicker | escape }}" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="{{ l1 | escape }}">
+            <circle class="pnd__knob-hit" cx="340" cy="206" r="26"/>
+            <circle class="pnd__knob-halo" cx="340" cy="206" r="16"/>
+            <circle class="pnd__knob-ring" cx="340" cy="206" r="11"/>
+          </g>
+        </g>
+      </svg>
+      <div role="group" aria-label="{{ section.settings.kicker | escape }}">
+        <button type="button" class="pnd__segbtn is-on" data-stage="0" aria-pressed="true" aria-controls="{{ jid }}-stage-1" style="--x: 16.44%; --y: 54.45%; --r: -60deg;"><span class="pnd__vh">{{ l1 | escape }}</span></button>
+        <button type="button" class="pnd__segbtn" data-stage="1" aria-pressed="false" aria-controls="{{ jid }}-stage-2" style="--x: 50%; --y: 21.61%; --r: 0deg;"><span class="pnd__vh">{{ l2 | escape }}</span></button>
+        <button type="button" class="pnd__segbtn" data-stage="2" aria-pressed="false" aria-controls="{{ jid }}-stage-3" style="--x: 83.56%; --y: 54.45%; --r: 60deg;"><span class="pnd__vh">{{ l3 | escape }}</span></button>
+      </div>
+    </div>
+
+    <div class="pnd__side">
+      {%- for stage in (1..3) -%}
+        {%- liquid
+          case stage
+            when 1
+              assign group = profile.top_notes.value | default: product.metafields.fragrance.top_notes.value
+              assign s_text = profile.opening_text.value | default: section.settings.top_text
+              assign s_name = l1
+              assign s_sub = section.settings.top_sub
+            when 2
+              assign group = profile.middle_notes.value | default: product.metafields.fragrance.middle_notes.value
+              assign s_text = profile.heart_text.value | default: section.settings.heart_text
+              assign s_name = l2
+              assign s_sub = section.settings.heart_sub
+            else
+              assign group = profile.base_notes.value | default: product.metafields.fragrance.base_notes.value
+              assign s_text = profile.drydown_text.value | default: section.settings.base_text
+              assign s_name = l3
+              assign s_sub = section.settings.base_sub
+          endcase
+          assign count = group.size | default: 0
+          assign si = stage | minus: 1
+        -%}
+        <section class="pnd__panel pnd-s{{ si }}{% if stage == 1 %} is-on{% endif %}" id="{{ jid }}-stage-{{ stage }}" data-panel="{{ si }}" aria-labelledby="{{ jid }}-t{{ stage }}">
+          <p class="pnd__tier">0{{ stage }} · {{ s_sub | escape }}</p>
+          <h3 class="pnd__stage" id="{{ jid }}-t{{ stage }}">{{ s_name | escape }}</h3>
+          {%- if s_text != blank -%}<p class="pnd__text">{{ s_text | escape }}</p>{%- endif -%}
+          {%- if count > 0 -%}
+            <ul class="pnd__notes" role="list">
+              {%- for nn in group -%}
+                {%- assign n_name = nn.name.value | default: nn -%}
+                {%- assign n_art = nn.art.value | default: n_name -%}
+                <li class="pnd__note{% if forloop.index > show_max %} is-extra{% endif %}" style="--i: {{ forloop.index0 | at_most: 9 }};">
+                  <span class="pnd__photo" aria-hidden="true">
+                    {%- if nn.image.value != blank -%}
+                      {{ nn.image.value | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+                    {%- else -%}
+                      {%- render 'perfume-note-art', note: n_art -%}
+                    {%- endif -%}
+                  </span>
+                  <span class="pnd__note-name">{{ n_name | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if count > show_max -%}
+              <button type="button" class="pnd__more" data-pnd-more aria-expanded="false" data-label="Show all {{ count }} notes">Show all {{ count }} notes</button>
+            {%- endif -%}
+          {%- else -%}
+            <p class="pnd__empty">{{ section.settings.empty_text | escape }}</p>
+          {%- endif -%}
+        </section>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.note != blank -%}
+    <p class="pd-basis pnd__foot">{{ section.settings.note | escape }}</p>
+  {%- endif -%}
+</perfume-notes-dial>
+{%- else -%}
 
 {{ 'perfume-discovery.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'perfume-discovery.js' | asset_url }}" defer="defer"></script>
@@ -130,6 +267,7 @@
     </div>
   </div>
 </perfume-journey>
+{%- endif -%}
 
 {% schema %}
 {
@@ -138,6 +276,14 @@
   "class": "section-perfume-journey",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "dial", "label": "Scent dial (one stage at a time)" },
+        { "value": "scroll", "label": "Scroll timeline (all stages)" }
+      ],
+      "default": "dial"
+    },
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "The notes" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "[name] becomes the fragrance name.", "default": "How [name] unfolds on skin" },
     { "type": "range", "id": "show_max", "label": "Notes shown before Show all", "min": 4, "max": 20, "step": 1, "default": 10 },
@@ -152,10 +298,24 @@
     { "type": "text", "id": "base_text", "label": "Stage 3 line (when the profile has none)", "default": "The deeper notes that tend to stay on skin and clothes." },
     { "type": "text", "id": "empty_text", "label": "No notes text", "default": "Notes not added yet." },
     { "type": "text", "id": "note", "label": "Note under the section", "default": "How long each stage lasts depends on the perfume, your skin and the weather." },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#26221F" },
+    { "type": "header", "content": "Scent dial" },
+    { "type": "text", "id": "dial_start", "label": "Dial start label", "default": "First spray" },
+    { "type": "text", "id": "dial_end", "label": "Dial end label", "default": "What stays" },
+    { "type": "checkbox", "id": "dial_tint", "label": "Background follows the stage colour", "default": true },
+    { "type": "checkbox", "id": "dial_sweep", "label": "Needle sweeps once when it comes into view", "info": "Never moves for visitors who reduce motion; stops on hover or tap.", "default": true },
+    { "type": "checkbox", "id": "dial_ghost", "label": "Big stage name behind the dial", "default": true },
+    { "type": "color", "id": "dial_bg", "label": "Dial background", "default": "#F3F0E2" },
+    { "type": "color", "id": "dial_color_1", "label": "Opening colour", "default": "#F3D9CF" },
+    { "type": "color", "id": "dial_accent_1", "label": "Opening accent", "default": "#D9826F" },
+    { "type": "color", "id": "dial_color_2", "label": "Heart colour", "default": "#E4DDF0" },
+    { "type": "color", "id": "dial_accent_2", "label": "Heart accent", "default": "#9C86C9" },
+    { "type": "color", "id": "dial_color_3", "label": "Dry-down colour", "default": "#F2E3C9" },
+    { "type": "color", "id": "dial_accent_3", "label": "Dry-down accent", "default": "#C98F4E" },
+    { "type": "header", "content": "Scroll timeline" },
     { "type": "color", "id": "color_1", "label": "Opening background", "default": "#F6F1DD" },
     { "type": "color", "id": "color_2", "label": "Heart background", "default": "#F1E6EC" },
-    { "type": "color", "id": "color_3", "label": "Dry-down background", "default": "#EDE5DA" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#26221F" }
+    { "type": "color", "id": "color_3", "label": "Dry-down background", "default": "#EDE5DA" }
   ],
   "presets": [{ "name": "Fragrance journey" }]
 }

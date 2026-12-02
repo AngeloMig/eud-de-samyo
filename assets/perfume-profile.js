@@ -2,12 +2,23 @@
   <perfume-profile> (sections/perfume-profile-popup.liquid)
   Moves the listed product-page sections (Scent DNA, Notes, Performance, Best for,
   For you) into one <dialog>, then opens it from any link to those anchors. Tabs in
-  the popup's header jump between them and follow the scroll. Without JS, or in the
+  the popup's header (round icons + labels, or the text capsule) jump between them
+  and follow the scroll. Without JS, or in the
   theme editor, the sections stay on the page (nothing is hidden).
 */
 (() => {
   if (customElements.get('perfume-profile')) return;
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Icon tabs (owner 2026-12-02, dev/scent-nav-ideas-10.html #5), keyed by anchor;
+  // any other anchor gets a plain dot.
+  const ICONS = {
+    'scent-dna': '<path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M9 6.5h6M9 17.5h6"/>',
+    notes: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/>',
+    performance: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+    'best-for': '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>',
+    'for-you': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    dot: '<circle cx="12" cy="12" r="3"/>',
+  };
 
   // The section's outer box: Shopify's wrapper, or the top-level block in <main>.
   const outerOf = (el) => {
@@ -47,8 +58,12 @@
       });
       if (!this.targets.size) return;
       document.documentElement.classList.add('has-profile-popup');
-      this.tabsEl.innerHTML = [...this.targets].map(([anchor, { label }]) =>
-        `<a class="ppm__tab" href="#${anchor}" data-ppm-tab="${anchor}">${label.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}</a>`).join('');
+      const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const icons = this.dataset.tabs === 'icons';
+      this.tabsEl.classList.toggle('ppm__tabs--icons', icons);
+      this.tabsEl.innerHTML = [...this.targets].map(([anchor, { label }]) => icons
+        ? `<a class="ppm__tab" href="#${anchor}" data-ppm-tab="${anchor}"><span class="ppm__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[anchor] || ICONS.dot}</svg></span><small>${esc(label)}</small></a>`
+        : `<a class="ppm__tab" href="#${anchor}" data-ppm-tab="${anchor}">${esc(label)}</a>`).join('');
 
       // Any link to a moved section opens the popup there (capture: before the
       // section nav's own smooth-scroll handler).

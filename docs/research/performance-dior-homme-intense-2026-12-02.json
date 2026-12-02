@@ -1,0 +1,31 @@
+{
+  "perfume": "Dior Homme Intense (2011, Eau de Parfum)",
+  "checked": "2026-12-02",
+  "purpose": "First performance evaluation, requested by the owner. Community-reported figures only, copied as shown; nothing converted to hours or levels.",
+  "sources": [
+    {
+      "source": "Parfumo",
+      "url": "https://www.parfumo.com/Perfumes/Dior/Dior_Homme_Intense_2011",
+      "longevity": { "score": 8.2, "out_of": 10, "ratings": 8450 },
+      "sillage": { "score": 7.9, "out_of": 10, "ratings": 8376 },
+      "projection": null,
+      "label": "Longevity is above average.",
+      "scent_rating": { "score": 8.5, "out_of": 10, "ratings": 9192 },
+      "note": "Parfumo has no projection metric and gives no hours."
+    },
+    {
+      "source": "Fragrantica",
+      "url": "https://www.fragrantica.com/perfume/Christian-Dior/Dior-Homme-Intense-2011-13016.html",
+      "longevity": null,
+      "sillage": null,
+      "projection": null,
+      "rating": { "score": 4.49, "out_of": 5, "votes": 25152 },
+      "note": "Aggregate longevity/sillage vote totals were not shown on the page on 2026-12-02 (only individual reviews mention them, and they disagree: from '3-4 hours max' to 'eternal'). Not used."
+    }
+  ],
+  "not_available": [
+    "Longevity in hours (needed by longevity_min_h / longevity_max_h)",
+    "Projection level (Intimate / Moderate / Strong)",
+    "Sillage level (Soft / Moderate / Heavy): only a 7.9/10 score exists"
+  ]
+}
