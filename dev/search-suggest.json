@@ -1,0 +1,57 @@
+{
+ "local": true,
+ "resources": {
+  "results": {
+   "products": [
+    {
+     "title": "Sauvage Eau de Parfum",
+     "vendor": "Dior",
+     "url": "product.html",
+     "type": "Perfume",
+     "tags": [],
+     "body": "Bergamot Sichuan pepper Lavender Vanilla",
+     "price": "6200.00",
+     "price_min": "6200.00",
+     "price_max": "13900.00",
+     "image": "../dev/shop-images/samyo-dior-sauvage-edp.webp"
+    },
+    {
+     "title": "Dior Homme Intense",
+     "vendor": "Dior",
+     "url": "product.html",
+     "type": "Perfume",
+     "tags": [],
+     "body": "Lavender Iris Vetiver Cedar",
+     "price": "6100.00",
+     "price_min": "6100.00",
+     "price_max": "8500.00",
+     "image": "../dev/shop-images/samyo-dior-homme-intense.webp"
+    },
+    {
+     "title": "The One",
+     "vendor": "Dolce & Gabbana",
+     "url": "product.html",
+     "type": "Perfume",
+     "tags": [],
+     "body": "Grapefruit Cardamom Tobacco Amber",
+     "price": "4300.00",
+     "price_min": "4300.00",
+     "price_max": "5900.00",
+     "image": "../dev/shop-images/samyo-dg-the-one.webp"
+    },
+    {
+     "title": "Stronger With You Intensely",
+     "vendor": "Emporio Armani",
+     "url": "product.html",
+     "type": "Perfume",
+     "tags": [],
+     "body": "Pink pepper Cinnamon Vanilla Tonka",
+     "price": "5200.00",
+     "price_min": "5200.00",
+     "price_max": "7200.00",
+     "image": "../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp"
+    }
+   ]
+  }
+ }
+}

@@ -1362,3 +1362,379 @@ html:has(.ph__ann:not([hidden])) {
     transition-delay: 0s !important;
   }
 }
+
+/* ---------- Phones and tablets: "Clean corners" (owner 2026-12-03, nav study #2) ----------
+   No boxes: the logo sits straight on the page at the left; Bag and menu are two solid
+   round buttons on the right (owner: not see-through). Once scrolled, the same corner
+   veil as desktop sits behind the logo (.ph::before, "Behind the logo once scrolled",
+   e.g. Blur). "White boxes" keeps the previous layout. */
+.ph__bag-ic {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .ph--m-corners .ph__inner {
+    align-items: center;
+  }
+
+  .ph--m-corners .ph__logo,
+  .ph--m-corners.is-on-dark:not(.is-open) .ph__logo {
+    background: none;
+    padding: 0 4px;
+  }
+
+  .ph--m-corners .ph__nav {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .ph--m-corners .ph__bag,
+  .ph--m-corners .ph__burger {
+    background: var(--ph-paper);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px -10px rgba(38, 34, 31, 0.55);
+    height: var(--ph-box);
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    width: var(--ph-box);
+  }
+
+  /* The word "Bag" stays for screen readers; the icon shows instead. */
+  .ph--m-corners .ph__bag .ph__roll {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .ph--m-corners .ph__bag-ic {
+    display: block;
+    height: 20px;
+    width: 20px;
+  }
+
+  .ph--m-corners .ph__bag-ic svg {
+    display: block;
+  }
+
+  .ph--m-corners .ph__count {
+    font-size: 10px;
+    line-height: 17px;
+    min-width: 17px;
+    padding: 0 4px;
+    position: absolute;
+    right: -3px;
+    top: -3px;
+  }
+
+  .ph--m-corners .ph__bag:focus-visible,
+  .ph--m-corners .ph__burger:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .ph--m-corners.is-on-dark:not(.is-open) .ph__bag,
+  .ph--m-corners.is-on-dark:not(.is-open) .ph__burger {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Phones and tablets: "Search first" menu (owner 2026-12-04, menu study #10) ----------
+   The menu opens on a big search box that searches as you type (perfume-header-find.js),
+   suggestion chips, "Popular right now", the links as pills and Log in. Replaces the
+   rows and picture cards under 990px; desktop never shows it. */
+.ph__find {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .ph--menu-search .ph__list,
+  .ph--menu-search .ph__cards,
+  .ph--menu-search .ph__search {
+    display: none;
+  }
+
+  .ph--menu-search .ph__find {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    order: 0;
+    padding: 14px 16px 22px;
+  }
+
+  .ph--menu-search .ph__find > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s linear, transform 0.5s var(--ph-ease);
+  }
+
+  .ph--menu-search.is-open .ph__find > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ph--menu-search.is-open .ph__find > :nth-child(2) { transition-delay: 0.05s; }
+  .ph--menu-search.is-open .ph__find > :nth-child(n + 3) { transition-delay: 0.1s; }
+  .ph--menu-search.is-open .ph__find > :nth-child(n + 6) { transition-delay: 0.15s; }
+
+  .ph__find-form {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--ph-line);
+    border-radius: 16px;
+    display: flex;
+    gap: 10px;
+    padding: 4px 6px 4px 16px;
+  }
+
+  .ph__find-form:focus-within {
+    box-shadow: 0 0 0 2px #826e48;
+  }
+
+  .ph__find-icon {
+    fill: none;
+    flex: none;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    width: 18px;
+  }
+
+  .ph__find-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    flex: 1;
+    font-family: var(--ph-serif);
+    font-size: 22px;
+    min-height: 56px;
+    min-width: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .ph__find-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .ph__find-input::placeholder {
+    color: rgba(38, 34, 31, 0.5);
+  }
+
+  .ph__find-clear {
+    align-items: center;
+    background: #f2eee7;
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex: none;
+    font-size: 20px;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+  }
+
+  .ph__find-clear[hidden] {
+    display: none;
+  }
+
+  .ph__find.is-loading .ph__find-icon {
+    animation: ph-find-pulse 0.9s ease-in-out infinite;
+  }
+
+  @keyframes ph-find-pulse {
+    50% { opacity: 0.3; }
+  }
+
+  .ph__find-chips,
+  .ph__find-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+
+  .ph__find-chips a,
+  .ph__find-pills a {
+    align-items: center;
+    background: #fff;
+    border: 1px solid rgba(38, 34, 31, 0.14);
+    border-radius: 999px;
+    color: inherit;
+    display: inline-flex;
+    font-size: 13px;
+    min-height: 40px;
+    padding: 0 14px;
+    text-decoration: none;
+  }
+
+  .ph__find-pills {
+    margin-top: 22px;
+  }
+
+  .ph__find-pills a {
+    background: transparent;
+    border-color: rgba(38, 34, 31, 0.2);
+  }
+
+  .ph__find-pills a[aria-current='page'] {
+    background: var(--ph-ink);
+    border-color: var(--ph-ink);
+    color: var(--ph-paper);
+  }
+
+  .ph__find-status {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .ph__find-k {
+    color: #826e48;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    margin: 22px 0 6px;
+    text-transform: uppercase;
+  }
+
+  .ph__find-results {
+    margin-top: 16px;
+  }
+
+  .ph__find-list {
+    display: grid;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ph__find-item a {
+    align-items: center;
+    border-radius: 12px;
+    color: inherit;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    min-height: 58px;
+    padding: 6px;
+    text-decoration: none;
+  }
+
+  .ph__find-item a:hover,
+  .ph__find-item a:focus-visible {
+    background: rgba(38, 34, 31, 0.05);
+  }
+
+  .ph__find-img {
+    background: #fff;
+    border-radius: 10px;
+    display: block;
+    height: 44px;
+    overflow: hidden;
+    width: 44px;
+  }
+
+  .ph__find-img img {
+    display: block;
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .ph__find-txt {
+    min-width: 0;
+  }
+
+  .ph__find-txt b {
+    display: block;
+    font-family: var(--ph-serif);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ph__find-txt small {
+    color: rgba(38, 34, 31, 0.6);
+    font-size: 11px;
+  }
+
+  .ph__find-price {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ph__find-empty {
+    font-family: var(--ph-serif);
+    font-size: 19px;
+    font-style: italic;
+    margin: 4px 0 0;
+    opacity: 0.75;
+  }
+
+  .ph__find-all {
+    align-items: center;
+    color: inherit;
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 6px;
+    margin-top: 10px;
+    min-height: 44px;
+    text-underline-offset: 3px;
+  }
+
+  .ph__find-login {
+    align-items: center;
+    color: inherit;
+    display: inline-flex;
+    font-size: 13px;
+    gap: 8px;
+    margin-top: auto;
+    min-height: 48px;
+    padding-top: 18px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ph__find :is(a, button):focus-visible {
+    outline: 2px solid #826e48;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph__find.is-loading .ph__find-icon {
+    animation: none;
+  }
+}
+
+/* ---------- Every page floats like the home page (owner 2026-12-04) ----------
+   "Float over all other pages too": the header is fixed and transparent everywhere, so
+   the first section of other pages starts below it, with that room painted in the
+   section's own colour (--ph-first-bg, set by perfume-header.js). */
+html:has(.ph--overlay-page) #MainContent > :first-child {
+  background: var(--ph-first-bg, transparent);
+  padding-top: var(--ph-h, 120px);
+}

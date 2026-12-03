@@ -80,15 +80,15 @@
   })();
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
-<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796071444034">
-<script src="../assets/perfume-header.js?v=1796105267382" defer="defer"></script><style>#PerfumeHeader-header {
+<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796316547912">
+<script src="../assets/perfume-header.js?v=1796316547913" defer="defer"></script><style>#PerfumeHeader-header {
     --ph-logo-w: 96px;
     --ph-logo-size: 34px;
     --ph-paper: #FFFFFF;
     --ph-ink: #292521;
   }</style><perfume-header
   id="PerfumeHeader-header"
-  class="ph ph--sticky ph--hover-glide ph--logo-blur"
+  class="ph ph--overlay ph--overlay-page ph--hover-glide ph--logo-blur ph--m-corners ph--menu-search"
   data-cart-url="/cart"
 
   data-blend
@@ -102,7 +102,146 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         </span></a>
 
     <nav class="ph__nav" aria-label="Main">
-      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
+      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><div
+            class="ph__find"
+            data-ph-find
+            data-url="search-suggest"
+            data-search-url="/search"
+            data-all="See all results for “[q]”"
+            data-empty="No match yet. Try a brand or a note."
+            data-count="[n] perfumes found"
+          >
+            <form action="/search" method="get" role="search" class="ph__find-form">
+              <label class="pf-visually-hidden" for="PerfumeSearch-header-find">What are you looking for?</label>
+              <svg class="ph__find-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+              <input
+                class="ph__find-input"
+                id="PerfumeSearch-header-find"
+                type="search"
+                name="q"
+                placeholder="What are you looking for?"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="PerfumeSearch-header-results"
+                aria-describedby="PerfumeSearch-header-status"
+                data-ph-find-input
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="button" class="ph__find-clear" data-ph-find-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
+            </form><ul class="ph__find-chips" role="list"><li><a href="/search?q=Vanilla&amp;options%5Bprefix%5D=last" data-ph-find-chip>Vanilla</a></li><li><a href="/search?q=Dior&amp;options%5Bprefix%5D=last" data-ph-find-chip>Dior</a></li><li><a href="/search?q=Citrus&amp;options%5Bprefix%5D=last" data-ph-find-chip>Citrus</a></li><li><a href="/search?q=Oud&amp;options%5Bprefix%5D=last" data-ph-find-chip>Oud</a></li><li><a href="/search?q=Lavender&amp;options%5Bprefix%5D=last" data-ph-find-chip>Lavender</a></li></ul><p class="ph__find-status" id="PerfumeSearch-header-status" data-ph-find-status aria-live="polite"></p>
+            <div class="ph__find-results" id="PerfumeSearch-header-results" data-ph-find-results hidden></div><div class="ph__find-popular" data-ph-find-popular>
+                <p class="ph__find-k">Popular right now</p>
+                <ul class="ph__find-list" role="list"><li class="ph__find-item" data-text="sauvage eau de parfum dior  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-sauvage-edp.webp?v=1795321782&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Sauvage Eau de Parfum</b><small>Dior</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="dior homme intense dior  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-homme-intense.webp?v=1795323544&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Dior Homme Intense</b><small>Dior</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="terre d&#39;hermès eau de toilette hermès  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-hermes-1.webp?v=1795322099&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Terre d&#39;Hermès Eau de Toilette</b><small>Hermès</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="uomo born in roma eau de toilette valentino  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-valentino-2.webp?v=1795322272&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Uomo Born in Roma Eau de Toilette</b><small>Valentino</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+</ul>
+              </div><template data-ph-find-index><li class="ph__find-item" data-text="sauvage eau de parfum dior  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-sauvage-edp.webp?v=1795321782&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Sauvage Eau de Parfum</b><small>Dior</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="dior homme intense dior  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-homme-intense.webp?v=1795323544&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Dior Homme Intense</b><small>Dior</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="terre d&#39;hermès eau de toilette hermès  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-hermes-1.webp?v=1795322099&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Terre d&#39;Hermès Eau de Toilette</b><small>Hermès</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="uomo born in roma eau de toilette valentino  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-valentino-2.webp?v=1795322272&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Uomo Born in Roma Eau de Toilette</b><small>Valentino</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="eros eau de toilette versace  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-versace-1.webp?v=1795322337&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Eros Eau de Toilette</b><small>Versace</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="y eau de parfum yves saint laurent  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/yym33ed.jpg?v=1795439174&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Y Eau de Parfum</b><small>Yves Saint Laurent</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="wood sage &amp; sea salt cologne jo malone london  unisex">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/jmwssw.jpg?v=1795439119&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Wood Sage &amp; Sea Salt Cologne</b><small>Jo Malone London</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="the one for men eau de parfum dolce &amp; gabbana  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dg-the-one.webp?v=1795323539&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>The One for Men Eau de Parfum</b><small>Dolce &amp; Gabbana</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="stronger with you intensely emporio armani  men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-armani-stronger-with-you-intensely.webp?v=1795321899&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Stronger With You Intensely</b><small>Emporio Armani</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="light blue eau de toilette dolce &amp; gabbana  women">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/wlightblue.jpg?v=1795624075&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Light Blue Eau de Toilette</b><small>Dolce &amp; Gabbana</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="bright crystal eau de toilette versace  women">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/bcrystalw.jpg?v=1795624165&width=400" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Bright Crystal Eau de Toilette</b><small>Versace</small></span>
+    <span class="ph__find-price">₱NaN</span>
+  </a>
+</li>
+</template><ul class="ph__find-pills" role="list"><li><a href="collection.html">Shop all</a></li><li><a href="collection.html">Brands</a></li><li><a href="scent-guide.html">Scent notes</a></li><li><a href="journal.html">Journal</a></li><li><a href="scent-guide.html">About</a></li></ul><a class="ph__find-login" href="/account">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></div>
+          <script src="../assets/perfume-header-find.js?v=1796316034519" defer="defer"></script><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
                 <a href="collection.html" class="ph__card-link">
                   <span class="ph__card-title">New arrivals</span>
                   <span class="ph__card-media"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span>
@@ -200,6 +339,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         data-cart-drawer-open aria-haspopup="dialog" aria-controls="PerfumeCartDrawer"
       >
         <span class="ph__roll"><span class="ph__roll-in" data-text="Bag">Bag</span></span>
+        <span class="ph__bag-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
         <span class="ph__count" data-ph-count></span>
         <span class="pf-visually-hidden">items</span>
       </a>
@@ -353,13 +493,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </section>
   </div></dialog>
 </div>
-<main id="MainContent"><link rel="stylesheet" href="../assets/perfume-vial-picker.css?v=1795688932985">
+<main id="MainContent"><div id="shopify-section-template--page__picker" class="shopify-section section-perfume-vial-picker"><link rel="stylesheet" href="../assets/perfume-vial-picker.css?v=1796313415032">
   <link rel="stylesheet" href="../assets/perfume-builder-guide.css?v=1796307814010">
   <script src="../assets/perfume-builder-guide.js?v=1796308036630" defer="defer"></script>
 <script src="../assets/perfume-cart-set-offer.js?v=1796067681833" defer="defer"></script>
 <link rel="stylesheet" href="../assets/perfume-vial-steps.css?v=1796311677478">
 <script src="../assets/perfume-vial-steps.js?v=1796311915092" defer="defer"></script>
-<script src="../assets/perfume-vial-picker.js?v=1796311915093" defer="defer"></script><style>#VialPicker-picker {
+<script src="../assets/perfume-vial-picker.js?v=1796313414646" defer="defer"></script><style>#VialPicker-picker {
     --pvp-bg: #F7F5F0;
     --pvp-ink: #292521;
     --pvp-card: #FFFFFF;
@@ -722,7 +862,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     <dialog class="pvs__details" id="VialPicker-picker-details" data-steps-details aria-label="Perfume details"></dialog></section>
 
 
-</main>
+</div></main>
 <div id="shopify-section-footer" class="shopify-section shopify-section-group-footer-group section-perfume-footer"><link rel="stylesheet" href="../assets/perfume-footer.css?v=1795356291188">
 <script src="../assets/perfume-footer.js?v=1795356291188" defer="defer"></script><style>#PerfumeFooter-footer {
     --pfo-bg: #D8D1C5;

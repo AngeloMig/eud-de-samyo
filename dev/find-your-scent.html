@@ -80,15 +80,15 @@
   })();
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
-<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796071444034">
-<script src="../assets/perfume-header.js?v=1796105267382" defer="defer"></script><style>#PerfumeHeader-header {
+<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796316547912">
+<script src="../assets/perfume-header.js?v=1796316547913" defer="defer"></script><style>#PerfumeHeader-header {
     --ph-logo-w: 96px;
     --ph-logo-size: 34px;
     --ph-paper: #FFFFFF;
     --ph-ink: #292521;
   }</style><perfume-header
   id="PerfumeHeader-header"
-  class="ph ph--sticky ph--hover-glide ph--logo-blur"
+  class="ph ph--overlay ph--overlay-page ph--hover-glide ph--logo-blur ph--m-corners ph--menu-search"
   data-cart-url="/cart"
 
   data-blend
@@ -102,7 +102,97 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         </span></a>
 
     <nav class="ph__nav" aria-label="Main">
-      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
+      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><div
+            class="ph__find"
+            data-ph-find
+            data-url="search-suggest"
+            data-search-url="/search"
+            data-all="See all results for “[q]”"
+            data-empty="No match yet. Try a brand or a note."
+            data-count="[n] perfumes found"
+          >
+            <form action="/search" method="get" role="search" class="ph__find-form">
+              <label class="pf-visually-hidden" for="PerfumeSearch-header-find">What are you looking for?</label>
+              <svg class="ph__find-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+              <input
+                class="ph__find-input"
+                id="PerfumeSearch-header-find"
+                type="search"
+                name="q"
+                placeholder="What are you looking for?"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="PerfumeSearch-header-results"
+                aria-describedby="PerfumeSearch-header-status"
+                data-ph-find-input
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="button" class="ph__find-clear" data-ph-find-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
+            </form><ul class="ph__find-chips" role="list"><li><a href="/search?q=Vanilla&amp;options%5Bprefix%5D=last" data-ph-find-chip>Vanilla</a></li><li><a href="/search?q=Dior&amp;options%5Bprefix%5D=last" data-ph-find-chip>Dior</a></li><li><a href="/search?q=Citrus&amp;options%5Bprefix%5D=last" data-ph-find-chip>Citrus</a></li><li><a href="/search?q=Oud&amp;options%5Bprefix%5D=last" data-ph-find-chip>Oud</a></li><li><a href="/search?q=Lavender&amp;options%5Bprefix%5D=last" data-ph-find-chip>Lavender</a></li></ul><p class="ph__find-status" id="PerfumeSearch-header-status" data-ph-find-status aria-live="polite"></p>
+            <div class="ph__find-results" id="PerfumeSearch-header-results" data-ph-find-results hidden></div><div class="ph__find-popular" data-ph-find-popular>
+                <p class="ph__find-k">Popular right now</p>
+                <ul class="ph__find-list" role="list"><li class="ph__find-item" data-text="sauvage eau de parfum dior  fresh spicy aromatic day night moderate strong hot cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Sauvage Eau de Parfum</b><small>Dior</small></span>
+    <span class="ph__find-price">from ₱6,200</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="dior homme intense dior  floral powdery woody night moderate cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Dior Homme Intense</b><small>Dior</small></span>
+    <span class="ph__find-price">from ₱6,100</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="the one dolce &amp; gabbana  spicy warm woody night moderate cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>The One</b><small>Dolce &amp; Gabbana</small></span>
+    <span class="ph__find-price">from ₱4,300</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="stronger with you intensely emporio armani  sweet gourmand spicy warm night strong cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Stronger With You Intensely</b><small>Emporio Armani</small></span>
+    <span class="ph__find-price">from ₱5,200</span>
+  </a>
+</li>
+</ul>
+              </div><template data-ph-find-index><li class="ph__find-item" data-text="sauvage eau de parfum dior  fresh spicy aromatic day night moderate strong hot cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Sauvage Eau de Parfum</b><small>Dior</small></span>
+    <span class="ph__find-price">from ₱6,200</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="dior homme intense dior  floral powdery woody night moderate cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Dior Homme Intense</b><small>Dior</small></span>
+    <span class="ph__find-price">from ₱6,100</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="the one dolce &amp; gabbana  spicy warm woody night moderate cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>The One</b><small>Dolce &amp; Gabbana</small></span>
+    <span class="ph__find-price">from ₱4,300</span>
+  </a>
+</li>
+<li class="ph__find-item" data-text="stronger with you intensely emporio armani  sweet gourmand spicy warm night strong cool men">
+  <a href="product.html">
+    <span class="ph__find-img"><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="" loading="lazy"></span>
+    <span class="ph__find-txt"><b>Stronger With You Intensely</b><small>Emporio Armani</small></span>
+    <span class="ph__find-price">from ₱5,200</span>
+  </a>
+</li>
+</template><ul class="ph__find-pills" role="list"><li><a href="collection.html">Shop all</a></li><li><a href="collection.html">Brands</a></li><li><a href="scent-guide.html">Scent notes</a></li><li><a href="journal.html">Journal</a></li><li><a href="scent-guide.html">About</a></li></ul><a class="ph__find-login" href="/account">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></div>
+          <script src="../assets/perfume-header-find.js?v=1796316034519" defer="defer"></script><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
                 <a href="collection.html" class="ph__card-link">
                   <span class="ph__card-title">New arrivals</span>
                   <span class="ph__card-media"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span>
@@ -200,6 +290,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         data-cart-drawer-open aria-haspopup="dialog" aria-controls="PerfumeCartDrawer"
       >
         <span class="ph__roll"><span class="ph__roll-in" data-text="Bag">Bag</span></span>
+        <span class="ph__bag-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
         <span class="ph__count" data-ph-count>2</span>
         <span class="pf-visually-hidden">items</span>
       </a>
@@ -353,7 +444,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </section>
   </div></dialog>
 </div>
-<main id="MainContent"><link rel="stylesheet" href="../assets/perfume-card.css?v=1795319811248">
+<main id="MainContent"><div id="shopify-section-template--page__quiz" class="shopify-section section-perfume-quiz"><link rel="stylesheet" href="../assets/perfume-card.css?v=1795319811248">
 <link rel="stylesheet" href="../assets/perfume-quiz.css?v=1795319811256">
 <script src="../assets/perfume-card.js?v=1795319811248" defer="defer"></script>
 <script src="../assets/perfume-quiz.js?v=1795319811256" defer="defer"></script><style>#PerfumeQuiz-quiz {
@@ -518,7 +609,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         </li></ul></perfume-quiz>
 
 
-</main>
+</div></main>
 <div id="shopify-section-footer" class="shopify-section shopify-section-group-footer-group section-perfume-footer"><link rel="stylesheet" href="../assets/perfume-footer.css?v=1795356291188">
 <script src="../assets/perfume-footer.js?v=1795356291188" defer="defer"></script><style>#PerfumeFooter-footer {
     --pfo-bg: #D8D1C5;

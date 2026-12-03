@@ -185,6 +185,9 @@ const globals = {
     cart_change_url: '/cart/change',
     cart_update_url: '/cart/update',
     search_url: '/search',
+    // PREVIEW ONLY: the header's Search first menu reads dev/search-suggest.json (written
+    // below, "local": true) instead of Shopify's /search/suggest.json.
+    predictive_search_url: 'search-suggest',
     account_url: '/account',
     all_products_collection_url: '/collections/all',
   },
@@ -437,6 +440,13 @@ const wrapGroup = (file, key, type, html) => {
   const cls = (src.match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
   return `<div id="shopify-section-${key}" class="shopify-section shopify-section-group-${file.replace('.json', '')}${cls ? ` ${cls}` : ''}">${html}</div>`;
 };
+// Like Shopify, inner-page template sections sit in <div class="shopify-section <schema class>">
+// (the floating header makes room above the first one; 2026-12-04).
+const wrapSec = (type, key, html) => {
+  const src = readFileSync(join(root, `sections/${type}.liquid`), 'utf8');
+  const cls = (src.match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
+  return `<div id="shopify-section-template--page__${key}" class="shopify-section${cls ? ` ${cls}` : ''}">${html}</div>`;
+};
 async function renderGroup(file, fallbackType, id) {
   const path = join(root, `sections/${file}`);
   if (!existsSync(path)) return renderSection(fallbackType, id);
@@ -455,7 +465,12 @@ for (const key of template.order) {
   const tpl = sec.blocks ? sec : null;
   const html = await renderSection(sec.type, key, sec.type === 'perfume-showcase' ? showcaseOverrides : {}, tpl);
   if (sec.type === 'perfume-showcase') showcase = html;
-  parts.push(html);
+  // Like Shopify: every template section sits in <div class="shopify-section <schema class>">
+  // (the brand ribbons clip at the sides on .section-perfume-brands, and the hero and
+  // showcase make room for them through it). Without it the home preview was 1,500px
+  // wide on phones (2026-12-04).
+  const cls = (readFileSync(join(root, `sections/${sec.type}.liquid`), 'utf8').match(/"class"\s*:\s*"([^"]+)"/) || [])[1];
+  parts.push(`<div id="shopify-section-template--index__${key}" class="shopify-section${cls ? ` ${cls}` : ''}">${html}</div>`);
 }
 
 writeFileSync(join(root, 'dev/home.html'), page('Sangyo home preview', `${header}\n<main id="MainContent">${parts.join('\n')}</main>\n${footer}`, false));
@@ -566,6 +581,9 @@ const HOME_NOTES = {
 demoProducts.forEach((p) => {
   if (HOME_NOTES[p.title]) p.metafields.fragrance.profile = { value: { name: { value: p.title }, middle_notes: { value: HOME_NOTES[p.title].map(([a, b]) => note(a, b)) } } };
 });
+// PREVIEW ONLY: stand-in for Shopify predictive search (header Search first menu).
+const suggestNotes = (p) => { const f = p.metafields?.fragrance || {}; const prof = f.profile?.value || {}; return ['top_notes', 'middle_notes', 'base_notes'].flatMap((k) => (prof[k]?.value || f[k]?.value || []).map((n) => n?.name?.value || n)).join(' '); };
+const writeSuggest = () => writeFileSync(join(root, 'dev/search-suggest.json'), JSON.stringify({ local: true, resources: { results: { products: demoProducts.map((p) => ({ title: p.title, vendor: p.vendor, url: p.url, type: 'Perfume', tags: [], body: suggestNotes(p), price: (p.price_min / 100).toFixed(2), price_min: (p.price_min / 100).toFixed(2), price_max: (Math.max(...p.variants.map((v) => v.price)) / 100).toFixed(2), image: p.featured_media?.preview_image?.src || '' })) } } }, null, 1));
 const homme = demoProducts.find((p) => p.title === 'Dior Homme Intense');
 if (homme) {
   homme.description = '<p>Powdery and woody: iris and lavender over vetiver and cedar.</p>';
@@ -579,6 +597,7 @@ if (homme) {
     top_notes: { value: [note('Lavender', 'lavender')] }, middle_notes: { value: [note('Iris', 'iris')] },
     base_notes: { value: [note('Vetiver', 'vetiver'), note('Cedar', 'cedar')] },
   } };
+  writeSuggest();
   const productTpl = readJSON(join(root, 'templates/product.json'));
   const pScope = {
     product: homme,
@@ -683,7 +702,7 @@ const colTpl = readJSON(join(root, 'templates/collection.json'));
 const cParts = [];
 for (const key of colTpl.order) {
   const sec = colTpl.sections[key];
-  cParts.push(await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, cScope));
+  cParts.push(wrapSec(sec.type, key, await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, cScope)));
 }
 writeFileSync(join(root, 'dev/collection.html'), page('Sangyo collection preview', `${cHeader}\n<main id="MainContent">${cParts.join('\n')}</main>\n${footer}`, false));
 console.log('wrote dev/collection.html');
@@ -701,7 +720,7 @@ async function renderGroupScoped(file, scope) {
   const gHeader = await renderGroupScoped('header-group.json', gScope);
   const gTpl = readJSON(join(root, 'templates/page.scent-guide.json'));
   const gParts = [];
-  for (const key of gTpl.order) gParts.push(await renderSection(gTpl.sections[key].type, key, {}, gTpl.sections[key], {}, gScope));
+  for (const key of gTpl.order) gParts.push(wrapSec(gTpl.sections[key].type, key, await renderSection(gTpl.sections[key].type, key, {}, gTpl.sections[key], {}, gScope)));
   writeFileSync(join(root, 'dev/scent-guide.html'), page('Sangyo scent guide preview', `${gHeader}\n<main id="MainContent">${gParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/scent-guide.html');
 }
@@ -721,7 +740,7 @@ async function renderGroupScoped(file, scope) {
   const qHeader = await renderGroupScoped('header-group.json', qScope);
   const qTpl = readJSON(join(root, 'templates/page.find-your-scent.json'));
   const qParts = [];
-  for (const key of qTpl.order) qParts.push(await renderSection(qTpl.sections[key].type, key, {}, qTpl.sections[key], {}, qScope));
+  for (const key of qTpl.order) qParts.push(wrapSec(qTpl.sections[key].type, key, await renderSection(qTpl.sections[key].type, key, {}, qTpl.sections[key], {}, qScope)));
   writeFileSync(join(root, 'dev/find-your-scent.html'), page('Sangyo quiz preview', `${qHeader}\n<main id="MainContent">${qParts.join('\n')}</main>\n${footer}`.replace('<perfume-quiz', '<p style="position:fixed;right:8px;bottom:8px;z-index:200;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example tags on demo perfumes</p><perfume-quiz'), false));
   console.log('wrote dev/find-your-scent.html');
 }
@@ -783,7 +802,7 @@ async function renderGroupScoped(file, scope) {
   const fParts = [];
   for (const key of fTpl.order) {
     const sec = fTpl.sections[key];
-    fParts.push(await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, fScope));
+    fParts.push(wrapSec(sec.type, key, await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, fScope)));
   }
   const banner = '<p style="position:fixed;right:8px;bottom:8px;z-index:200;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example Fragrance: every value is made up for the preview</p>';
   writeFileSync(join(root, 'dev/fragrance.html'), page('Sangyo fragrance profile preview', `${fHeader}\n<main id="MainContent">${banner}${fParts.join('\n')}</main>\n${footer}`, false));
@@ -817,7 +836,7 @@ async function renderGroupScoped(file, scope) {
   const vParts = [];
   for (const key of vTpl.order) {
     const sec = vTpl.sections[key];
-    vParts.push(await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, vScope));
+    vParts.push(wrapSec(sec.type, key, await renderSection(sec.type, key, {}, sec.blocks ? sec : { ...sec, blocks: {}, block_order: [] }, {}, vScope)));
   }
   const banner = '<p style="position:fixed;right:8px;bottom:8px;z-index:200;font:11px sans-serif;background:#9b2c2c;color:#fff;padding:4px 8px;border-radius:4px">Example comparison: both fragrances and every value are made up</p>';
   writeFileSync(join(root, 'dev/compare.html'), page('Sangyo comparison preview', `${vHeader}\n<main id="MainContent">${banner}${vParts.join('\n')}</main>\n${footer}`, false));
@@ -831,13 +850,13 @@ async function renderGroupScoped(file, scope) {
   const bHeader = await renderGroupScoped('header-group.json', bScope);
   const bTpl = readJSON(join(root, 'templates/blog.json'));
   const bParts = [];
-  for (const key of bTpl.order) bParts.push(await renderSection(bTpl.sections[key].type, key, {}, { blocks: {}, block_order: [], ...bTpl.sections[key] }, {}, bScope));
+  for (const key of bTpl.order) bParts.push(wrapSec(bTpl.sections[key].type, key, await renderSection(bTpl.sections[key].type, key, {}, { blocks: {}, block_order: [], ...bTpl.sections[key] }, {}, bScope)));
   writeFileSync(join(root, 'dev/journal.html'), page('Sangyo journal preview', `${bHeader}\n<main id="MainContent">${banner}${bParts.join('\n')}</main>\n${footer}`, false));
   const aScope = { blog: DEMO_BLOG, article: DEMO_ARTICLES[0], template: { name: 'article' } };
   const aHeader = await renderGroupScoped('header-group.json', aScope);
   const aTpl = readJSON(join(root, 'templates/article.json'));
   const aParts = [];
-  for (const key of aTpl.order) aParts.push(await renderSection(aTpl.sections[key].type, key, {}, { blocks: {}, block_order: [], ...aTpl.sections[key] }, {}, aScope));
+  for (const key of aTpl.order) aParts.push(wrapSec(aTpl.sections[key].type, key, await renderSection(aTpl.sections[key].type, key, {}, { blocks: {}, block_order: [], ...aTpl.sections[key] }, {}, aScope)));
   writeFileSync(join(root, 'dev/article.html'), page('Sangyo article preview', `${aHeader}\n<main id="MainContent">${banner}${aParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/journal.html, dev/article.html');
 }
@@ -877,7 +896,7 @@ async function renderGroupScoped(file, scope) {
     }
   }
   const vParts = [];
-  for (const key of vTpl.order) vParts.push(await renderSection(vTpl.sections[key].type, key, {}, vTpl.sections[key], {}, vScope));
+  for (const key of vTpl.order) vParts.push(wrapSec(vTpl.sections[key].type, key, await renderSection(vTpl.sections[key].type, key, {}, vTpl.sections[key], {}, vScope)));
   writeFileSync(join(root, 'dev/vial-picker.html'), page('Sangyo vial picker preview', `${vHeader}\n<main id="MainContent">${vParts.join('\n')}</main>\n${footer}`, false));
   console.log('wrote dev/vial-picker.html');
   // Integration fixture: production drawer + builder, safe session-only fake cart.

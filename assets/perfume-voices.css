@@ -207,7 +207,11 @@
 @media(max-width:749px) { .pvo__sources ul { grid-template-columns: 1fr; } }
 
 /* Hand-guided drift: grab, drag, swipe and arrow-key navigation. */
-.pvo[data-pvo-draggable="true"] .pvo__row { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+/* Safari (iPhone) doesn't know `pinch-zoom` and drops the whole declaration, which
+   leaves touch-action: auto and cancels every sideways swipe (owner 2026-12-03: "can't
+   drag it on mobile"). Plain pan-y first for Safari; browsers that know pinch-zoom take
+   the second line. */
+.pvo[data-pvo-draggable="true"] .pvo__row { cursor: grab; touch-action: pan-y; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .pvo[data-pvo-draggable="true"] .pvo__row.is-dragging { cursor: grabbing; }
 .pvo__row.is-interacting .pvo__track, .pvo.is-offscreen .pvo__track, .pvo.is-document-hidden .pvo__track { animation-play-state: paused; }
 .pvo__row:focus-visible { outline: 2px solid #826e48; outline-offset: -3px; }

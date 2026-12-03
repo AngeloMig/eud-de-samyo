@@ -80,15 +80,15 @@
   })();
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:200;font:11px/1.4 sans-serif;background:#26221f;color:#fff;padding:4px 8px;border-radius:4px;opacity:.75">Preview: demo products &amp; prices</div>
-<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796071444034">
-<script src="../assets/perfume-header.js?v=1796105267382" defer="defer"></script><style>#PerfumeHeader-header {
+<div id="shopify-section-header" class="shopify-section shopify-section-group-header-group section-perfume-header"><link rel="stylesheet" href="../assets/perfume-header.css?v=1796316547912">
+<script src="../assets/perfume-header.js?v=1796316547913" defer="defer"></script><style>#PerfumeHeader-header {
     --ph-logo-w: 96px;
     --ph-logo-size: 34px;
     --ph-paper: #FFFFFF;
     --ph-ink: #292521;
   }</style><perfume-header
   id="PerfumeHeader-header"
-  class="ph ph--overlay ph--hover-glide ph--logo-blur"
+  class="ph ph--overlay ph--hover-glide ph--logo-blur ph--m-corners ph--menu-search"
   data-cart-url="/cart"
 
   data-blend
@@ -102,7 +102,38 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         </span></a>
 
     <nav class="ph__nav" aria-label="Main">
-      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
+      <div class="ph__panel" id="PerfumeMenu-header" data-ph-panel><div
+            class="ph__find"
+            data-ph-find
+            data-url="search-suggest"
+            data-search-url="/search"
+            data-all="See all results for “[q]”"
+            data-empty="No match yet. Try a brand or a note."
+            data-count="[n] perfumes found"
+          >
+            <form action="/search" method="get" role="search" class="ph__find-form">
+              <label class="pf-visually-hidden" for="PerfumeSearch-header-find">What are you looking for?</label>
+              <svg class="ph__find-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+              <input
+                class="ph__find-input"
+                id="PerfumeSearch-header-find"
+                type="search"
+                name="q"
+                placeholder="What are you looking for?"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="PerfumeSearch-header-results"
+                aria-describedby="PerfumeSearch-header-status"
+                data-ph-find-input
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="button" class="ph__find-clear" data-ph-find-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
+            </form><ul class="ph__find-chips" role="list"><li><a href="/search?q=Vanilla&amp;options%5Bprefix%5D=last" data-ph-find-chip>Vanilla</a></li><li><a href="/search?q=Dior&amp;options%5Bprefix%5D=last" data-ph-find-chip>Dior</a></li><li><a href="/search?q=Citrus&amp;options%5Bprefix%5D=last" data-ph-find-chip>Citrus</a></li><li><a href="/search?q=Oud&amp;options%5Bprefix%5D=last" data-ph-find-chip>Oud</a></li><li><a href="/search?q=Lavender&amp;options%5Bprefix%5D=last" data-ph-find-chip>Lavender</a></li></ul><p class="ph__find-status" id="PerfumeSearch-header-status" data-ph-find-status aria-live="polite"></p>
+            <div class="ph__find-results" id="PerfumeSearch-header-results" data-ph-find-results hidden></div><ul class="ph__find-pills" role="list"><li><a href="collection.html">Shop all</a></li><li><a href="collection.html">Brands</a></li><li><a href="scent-guide.html">Scent notes</a></li><li><a href="journal.html">Journal</a></li><li><a href="scent-guide.html">About</a></li></ul><a class="ph__find-login" href="/account">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></div>
+          <script src="../assets/perfume-header-find.js?v=1796316034519" defer="defer"></script><ul class="ph__cards" role="list"><li class="ph__card ph__item" data-block-id="header-b1">
                 <a href="collection.html" class="ph__card-link">
                   <span class="ph__card-title">New arrivals</span>
                   <span class="ph__card-media"><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="" loading="lazy"></span>
@@ -200,6 +231,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         data-cart-drawer-open aria-haspopup="dialog" aria-controls="PerfumeCartDrawer"
       >
         <span class="ph__roll"><span class="ph__roll-in" data-text="Bag">Bag</span></span>
+        <span class="ph__bag-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
         <span class="ph__count" data-ph-count>2</span>
         <span class="pf-visually-hidden">items</span>
       </a>
@@ -353,7 +385,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </section>
   </div></dialog>
 </div>
-<main id="MainContent"><link rel="stylesheet" href="../assets/perfume-hero.css?v=1795619949468">
+<main id="MainContent"><div id="shopify-section-template--index__hero" class="shopify-section section-perfume-hero"><link rel="stylesheet" href="../assets/perfume-hero.css?v=1795619949468">
 <script src="../assets/perfume-hero.js?v=1795619949468" defer="defer"></script><style>#PerfumeHero-hero {
     --phh-left: #F7F5F0;
     --phh-right: #E8E4DC;
@@ -498,8 +530,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
       }, 4000);
     })();
   </script>
-
-<link rel="stylesheet" href="../assets/perfume-brands.css?v=1796064917307">
+</div>
+<div id="shopify-section-template--index__brands" class="shopify-section section-perfume-brands"><link rel="stylesheet" href="../assets/perfume-brands.css?v=1796315004392">
 <script src="../assets/perfume-brands.js?v=1796064786366" defer="defer"></script><style>#PerfumeBrands-brands {
     --pb-bg: #F7F5F0;
     --pb-ink: #292521;
@@ -544,8 +576,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
       </div>
     </div>
   </section>
-
-<link rel="stylesheet" href="../assets/perfume-showcase.css?v=1795683884413">
+</div>
+<div id="shopify-section-template--index__showcase" class="shopify-section section-perfume-showcase"><link rel="stylesheet" href="../assets/perfume-showcase.css?v=1795683884413">
 <script src="../assets/perfume-showcase.js?v=1795619949470" defer="defer"></script><style>#PerfumeShowcase-showcase {
     --ps-pt: 48px;
     --ps-pb: 48px;
@@ -932,8 +964,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
               </button><a class="pf-link" href="#product#fragrance-profile">Discover the scent</a></div>
             <p class="ps-status" role="status" aria-live="polite" data-ps-status></p></form></div>
       </div></div></perfume-showcase>
-
-<link rel="stylesheet" href="../assets/perfume-decants.css?v=1795456948020">
+</div>
+<div id="shopify-section-template--index__decants" class="shopify-section section-perfume-decants"><link rel="stylesheet" href="../assets/perfume-decants.css?v=1795456948020">
 <script src="../assets/perfume-decants.js?v=1795356291187" defer="defer"></script>
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><style>#PerfumeDecants-decants {
     --pdc-bg: #F7F5F0;
@@ -992,11 +1024,11 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
         </div><div class="pvs__spec" data-pvs-info="1">
             <p class="pvs__size">1 ml <span>40 mm tall · cap included</span></p>
             <dl>
-              <div><dt>How it's sold</dt><dd>Try trio (3 vials) or Discovery six (6 vials, 10% off).</dd></div><div class="pvs__quiet"><dt>Lasts</dt><dd>≈ 10 sprays · about 5 days at 2 a day</dd></div><div class="pvs__quiet"><dt>Of a bottle</dt><dd>1% of a 100 ml bottle</dd></div>
+              <div><dt>How it's sold</dt><dd>Try trio (3 vials, 26% off) or Discovery six (6 vials, 30% off).</dd></div><div class="pvs__quiet"><dt>Lasts</dt><dd>≈ 10 sprays · about 5 days at 2 a day</dd></div><div class="pvs__quiet"><dt>Of a bottle</dt><dd>1% of a 100 ml bottle</dd></div>
             </dl><a class="pvs__link" href="/dev/vial-picker.html?set=3x1">Build a set in this size <span aria-hidden="true">→</span></a></div><div class="pvs__spec" data-pvs-info="2" hidden>
             <p class="pvs__size">2 ml <span>55 mm tall · cap included</span></p>
             <dl>
-              <div><dt>How it's sold</dt><dd>Wear trio (3 vials) or Wardrobe six (6 vials, 10% off).</dd></div><div class="pvs__quiet"><dt>Lasts</dt><dd>≈ 20 sprays · about 10 days at 2 a day</dd></div><div class="pvs__quiet"><dt>Of a bottle</dt><dd>2% of a 100 ml bottle</dd></div>
+              <div><dt>How it's sold</dt><dd>Wear trio (3 vials, 26% off) or Wardrobe six (6 vials, 30% off).</dd></div><div class="pvs__quiet"><dt>Lasts</dt><dd>≈ 20 sprays · about 10 days at 2 a day</dd></div><div class="pvs__quiet"><dt>Of a bottle</dt><dd>2% of a 100 ml bottle</dd></div>
             </dl><a class="pvs__link" href="/dev/vial-picker.html?set=3x2">Build a set in this size <span aria-hidden="true">→</span></a></div><div class="pvs__spec" data-pvs-info="5" hidden>
             <p class="pvs__size">5 ml <span>70 mm tall · cap included</span></p>
             <dl>
@@ -1077,8 +1109,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
 </section>
 
 
-
-<link rel="stylesheet" href="../assets/perfume-shop-brands.css?v=1795456948020">
+</div>
+<div id="shopify-section-template--index__shop_brands" class="shopify-section section-perfume-shop-brands"><link rel="stylesheet" href="../assets/perfume-shop-brands.css?v=1795456948020">
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><script src="../assets/perfume-shop-brands.js?v=1795319811257" defer="defer"></script><style>#PerfumeShopBrands-shop_brands {
     --psb-bg: #F7F5F0;
     --psb-ink: #292521;
@@ -1179,8 +1211,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </div></section>
 
 
-
-<link rel="stylesheet" href="../assets/perfume-families.css?v=1795319811250">
+</div>
+<div id="shopify-section-template--index__families" class="shopify-section section-perfume-families"><link rel="stylesheet" href="../assets/perfume-families.css?v=1795319811250">
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script>
 <script src="../assets/perfume-families.js?v=1795319811251" defer="defer"></script><style>#PerfumeFamilies-families {
     --pfa-bg: #F1EEE9;
@@ -1256,8 +1288,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
 </section>
 
 
-
-<link rel="stylesheet" href="../assets/perfume-why.css?v=1795619949473">
+</div>
+<div id="shopify-section-template--index__why" class="shopify-section section-perfume-why"><link rel="stylesheet" href="../assets/perfume-why.css?v=1795619949473">
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><script src="../assets/perfume-why.js?v=1795619949473" defer="defer"></script><style>#PerfumeWhy-why {
     --pw-bg: #E8E4DC;
     --pw-ink: #292521;
@@ -1347,8 +1379,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </div></section>
 
 
-
-<link rel="stylesheet" href="../assets/perfume-voices.css?v=1796111269816">
+</div>
+<div id="shopify-section-template--index__voices" class="shopify-section section-perfume-voices"><link rel="stylesheet" href="../assets/perfume-voices.css?v=1796312734235">
   <script src="../assets/perfume-testimonial-drag.js?v=1796105855730" defer="defer"></script>
 
   <section id="PerfumeVoices-voices" class="pvo" data-pvo-draggable="true" style="--pvo-bg: #F3F0EB; --pvo-ink: #26221F; --pvo-pt: 96px; --pvo-pb: 96px; --pvo-speed: 80s;" aria-labelledby="PerfumeVoices-voices-h">
@@ -1838,8 +1870,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
               </figure></div>
               </div>
             </div></div></section>
-
-<link rel="stylesheet" href="../assets/perfume-journal.css?v=1795319811254">
+</div>
+<div id="shopify-section-template--index__journal" class="shopify-section section-perfume-journal"><link rel="stylesheet" href="../assets/perfume-journal.css?v=1795319811254">
   <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><style>#PerfumeJournal-journal {
       --pj-bg: #F3F0EB;
       --pj-ink: #26221F;
@@ -1869,8 +1901,8 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
   </div>
 </article>
 </div></div></section>
-
-<link rel="stylesheet" href="../assets/perfume-faq.css?v=1795319811251">
+</div>
+<div id="shopify-section-template--index__faq" class="shopify-section section-perfume-faq"><link rel="stylesheet" href="../assets/perfume-faq.css?v=1795319811251">
 <script src="../assets/perfume-reveal.js?v=1795319811257" defer="defer"></script><style>#PerfumeFaq-faq {
     --pq-bg: #F3F0EB;
     --pq-ink: #26221F;
@@ -1954,7 +1986,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     </script></section>
 
 
-</main>
+</div></main>
 <div id="shopify-section-footer" class="shopify-section shopify-section-group-footer-group section-perfume-footer"><link rel="stylesheet" href="../assets/perfume-footer.css?v=1795356291188">
 <script src="../assets/perfume-footer.js?v=1795356291188" defer="defer"></script><style>#PerfumeFooter-footer {
     --pfo-bg: #D8D1C5;

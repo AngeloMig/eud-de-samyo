@@ -26,7 +26,17 @@
       const signal = this.abort.signal;
 
       // The header's height, for pages it floats over (product pages leave this much room).
-      const publish = () => document.documentElement.style.setProperty('--ph-h', `${Math.round(this.offsetHeight)}px`);
+      // On other pages it floats over too (.ph--overlay-page), the first section makes room
+      // for it; --ph-first-bg paints that room in the section's own colour.
+      const firstBg = () => {
+        if (!this.classList.contains('ph--overlay-page')) return;
+        let el = document.querySelector('#MainContent > :first-child');
+        for (let k = 0; el && k < 4; k++, el = el.firstElementChild) {
+          const bg = getComputedStyle(el).backgroundColor;
+          if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { document.documentElement.style.setProperty('--ph-first-bg', bg); return; }
+        }
+      };
+      const publish = () => { document.documentElement.style.setProperty('--ph-h', `${Math.round(this.offsetHeight)}px`); firstBg(); };
       publish();
       if ('ResizeObserver' in window) {
         this.heightObserver?.disconnect();

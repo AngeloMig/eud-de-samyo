@@ -119,6 +119,62 @@
       close: () => setOpen(false), review: () => setOpen(true), primary: () => submit.click(),
     });
 
+    // Price you can follow (owner 2026-12-03, dev/builder-improve-10.html #4; all sizes):
+    // when a scent goes in or out, "+₱196.10" / "−₱196.10" rises from its vial (phone steps
+    // row, else the tray slot, else the total) and the totals count to the new amount.
+    // A set change just records the new state. Nothing moves under reduced motion.
+    const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let fxLast = null, fxRaf = 0;
+    const shown = (el) => el && el.getClientRects().length && (() => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })();
+    function floatPrice(i, cents, sign) {
+      const candidates = [
+        steps?.active && root.querySelector('[data-steps-vials]')?.children[i],
+        slotsEl.children[i],
+        root.querySelector('[data-bar-total]'),
+        totalEl,
+      ];
+      const anchor = candidates.find(shown);
+      if (!anchor) return;
+      const r = anchor.getBoundingClientRect();
+      const chip = document.createElement('span');
+      chip.className = `pvp__float${sign < 0 ? ' is-minus' : ''}`;
+      chip.setAttribute('aria-hidden', 'true');
+      chip.textContent = `${sign < 0 ? '−' : '+'}${money(cents)}`;
+      chip.style.left = `${r.left + r.width / 2}px`;
+      chip.style.top = `${r.top}px`;
+      document.body.appendChild(chip);
+      setTimeout(() => chip.remove(), 1200);
+    }
+    function countTo(from, to) {
+      cancelAnimationFrame(fxRaf);
+      const els = [totalEl, root.querySelector('[data-bar-total]'), root.querySelector('[data-steps-total]')]
+        .filter((el) => el && el.textContent === money(to));
+      if (!els.length) return;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const f = Math.min(1, (now - t0) / 450);
+        const v = from + (to - from) * (1 - (1 - f) ** 3);
+        els.forEach((el) => { el.textContent = money(f < 1 ? Math.round(v) : to); });
+        if (f < 1) fxRaf = requestAnimationFrame(tick);
+      };
+      fxRaf = requestAnimationFrame(tick);
+    }
+    function priceFx(set, size, total) {
+      const now = { set: set.value + '|' + size, lis: picks.map((p) => p.li), total };
+      const before = fxLast;
+      fxLast = now;
+      if (!before || before.set !== now.set || before.total === total || motionOff.matches) return;
+      // Compare as multisets (a set may allow the same scent twice).
+      const left = [...before.lis];
+      const added = [];
+      now.lis.forEach((li, i) => { const k = left.indexOf(li); if (k >= 0) left.splice(k, 1); else added.push([li, i]); });
+      const removed = left.map((li) => [li, before.lis.indexOf(li)]);
+      const single = added.length + removed.length === 1;
+      added.forEach(([li, i]) => floatPrice(i, single ? total - before.total : afterDiscount(vialOf(li, size).price, set), 1));
+      removed.forEach(([li, i]) => floatPrice(i, single ? before.total - total : afterDiscount(vialOf(li, size).price, set), -1));
+      countTo(before.total, total);
+    }
+
     function draw(focusSlot) {
       const set = current();
       const count = parseInt(set.dataset.count, 10) || 1;
@@ -253,6 +309,7 @@
 
       if (guide) syncGuideButton();
       steps?.update();
+      priceFx(set, size, sub - off);
       if (focusSlot != null && !steps?.active) {
         const target = slotsEl.children[Math.min(focusSlot, slotsEl.children.length - 1)];
         const btn = target && target.querySelector('.pvp__remove');

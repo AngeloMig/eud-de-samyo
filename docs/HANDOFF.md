@@ -1,5 +1,175 @@
 # Handoff: Sangyo perfume theme
 
+## Same floating header on every page (2026-12-04)
+
+- Owner: "use the same logic as the homepage navigation on all pages; Build your set
+  uses a different nav". All pages already render the same header group; the
+  difference was behaviour: home + product float (`ph--overlay`, transparent, corner
+  blur on scroll), every other page used `ph--sticky` with a full-width band in the
+  page colour (`data-blend`).
+- New setting `overlay_pages` "Float over all other pages too" (default on; password
+  page excluded) in `sections/perfume-header.liquid` → those pages get `ph--overlay
+  ph--overlay-page`. `assets/perfume-header.css` (end): the first child of
+  `#MainContent` gets `padding-top: var(--ph-h)` and `background: var(--ph-first-bg)`;
+  `assets/perfume-header.js` sets `--ph-first-bg` from the first section's colour.
+  Off = the previous sticky band.
+- Preview: `dev/render-preview.mjs` now wraps inner-page template sections like Shopify
+  (`wrapSec`), as home/product already were. Checked desktop + phone: Build your set,
+  collection, scent guide, quiz, journal start below the header; header transparent
+  when scrolled. The Build your set desktop tray doesn't stick on scroll, live too
+  (its parent is exactly as tall as the tray): pre-existing, unchanged.
+
+## Phone/tablet menu (dropdown): 10 ideas (2026-12-04)
+
+- Owner asked for 10 creative ideas for the mobile menu. Study
+  `dev/nav-dropdown-ideas-10.html` (`node dev/tools/build-nav-dropdown-ideas.mjs`,
+  `dev/nav-dropdown.css/.js`; reuses `dev/nav-mobile.css/.js` for the device, the new
+  clean-corners header and open/close). Each menu starts open under that header:
+  1 refined list + Brands chip accordion + swipe cards (recommended) · 2 pages that
+  slide in (Brands A–Z, Shop by note) · 3 ✦ start from a note (5 round note photos) ·
+  4 ✦ bottle shelf of brands · 5 ✦ note dial (needle + perfumes per note) · 6 sheet
+  from the bottom with handle + 4 shortcuts · 7 magazine index · 8 photo tiles ·
+  9 ✦ scent-strip tabs (Shop/Brands/Notes/Help) · 10 search first (suggestions,
+  popular perfumes, live filter). Store's current links, brands and cards; note
+  groups from words in listed notes (live builder data).
+- Checked phone + tablet (panel 440px on tablet): no sideways scroll, open/close
+  (aria-expanded, inert), accordion, pages, dial, strips, search filter, no console
+  errors.
+- **Owner picked #10 "Search first" and asked for it live with a working search.**
+  Built: `sections/perfume-header.liquid` setting **Menu on phones and tablets**
+  (`menu_style`: "Search first" default / "List" = previous rows + cards), class
+  `ph--menu-search`, block `.ph__find` inside `.ph__panel` (form to /search, chips from
+  `search_suggestions`, "Popular right now" = first 4 of `find_collection` (blank →
+  all products), link pills from the menu, Log in), new settings `find_placeholder`,
+  `find_collection`, `find_popular_label`, `find_count`, `find_empty`,
+  `find_all_label`. Rows: `snippets/perfume-header-find-item.liquid`. Live search:
+  `assets/perfume-header-find.js` → `/search/suggest.json` (products, 6, fields
+  title,product_type,variants.title,vendor,tag,body; 180ms debounce; abortable; "from"
+  price when sizes vary; aria-live count; "See all results for “q”"; ↓ moves into the
+  list; falls back to filtering the menu's own perfumes if the request fails). Styles
+  at the end of `assets/perfume-header.css` (<990px only). Desktop unchanged.
+- Verified the live endpoint on the store (read-only GET): "dior" → Dior Homme Intense,
+  Sauvage with image/price/url. Caveat: Shopify search doesn't index the notes
+  metafields, so "vanilla" only finds products mentioning it in title/description/tags
+  (live: Y EDP). Adding note names as product tags would make note searches complete.
+- Preview: `dev/render-preview.mjs` sets `routes.predictive_search_url` to
+  `search-suggest` and writes `dev/search-suggest.json` (`"local": true`, demo
+  products + their notes); the script filters it itself. Checked 375/768/1400.
+- Then 10 improvement ideas for the built menu: `dev/search-first-ideas-10.html`
+  (`node dev/tools/build-search-first-ideas.mjs`, `dev/search-first.css/.js`; searches
+  the live builder's 12 perfumes + notes): 1 finds notes too + why it matched + bold
+  match (recommended; fixes the notes caveat above) · 2 recent searches (localStorage)
+  · 3 grouped Brands / Perfumes / Notes · 4 typo-friendly ("dolce gabana", "suavage",
+  "hermes") · 5 ✦ note photo chips · 6 For whom tabs · 7 "+ 1 ml" quick add with
+  rising price · 8 placeholder that types examples (still on focus / reduced motion) ·
+  9 voice search (only where supported) · 10 bottle grid view. Waiting for picks.
+
+## Mobile/tablet nav: 10 ideas (2026-12-03)
+
+- Owner asked for 10 creative revamps of the phone/tablet header, some perfume-related.
+  Study `dev/nav-mobile-ideas-10.html` (`node dev/tools/build-nav-mobile-ideas.mjs`,
+  `dev/nav-mobile.css/.js`): each idea in a phone (390) or tablet (768) frame with a
+  scrollable fake Dior Homme Intense product page. 1 floating glass capsule
+  (recommended) · 2 clean corners · 3 thumb bar at the bottom · 4 ✦ atomizer menu (mist
+  puff, links drop in) · 5 ✦ vial bag (one amber vial per item, "+n" past five) ·
+  6 ✦ scent-strip search (note + brand chips) · 7 announcement as a cycling line in the
+  header (pauses on hover/focus, still under reduced motion) · 8 editorial full-screen
+  menu · 9 big wordmark then slim bar that hides on scroll down · 10 ✦ header in the
+  perfume's tint with an accent line. Current menu labels, brands and announcement
+  messages; bag count 2 is a demo.
+- Checked phone + tablet: no overflow, menus open/close (aria-expanded, inert, Escape,
+  focus moves in), scroll states, cycle, vial demo, strip panel, no console errors.
+  Theme files untouched; nothing committed.
+- **Owner loves #2 (clean corners)** and asked for the desktop logo's blur behind the
+  logo. #2 now uses the same backdrop as the desktop header's `logo_backdrop: blur`
+  (`.ph--logo-blur::before` in `assets/perfume-header.css`): once scrolled, blur(14px)
+  saturate(1.2) under a 35% paper veil, masked to the curved top-left corner
+  (radial ellipse at 0 0), 300px wide on phones / 480px on tablets, fading in over
+  0.5s. Replaces #2's former full paper bar.
+- **Built into the theme (owner: "build it, but no transparent on the cart and nav
+  circles").** `sections/perfume-header.liquid`: new setting **Phones and tablets**
+  (`mobile_style`: "Clean corners" default / "White boxes" = previous layout), class
+  `ph--m-corners`, and a bag icon `.ph__bag-ic` inside the Bag link (hidden unless
+  corners on <990px). `assets/perfume-header.css` (end): under 990px the logo has no
+  box; Bag and menu are 46px solid paper-coloured round buttons with a soft shadow,
+  the word "Bag" kept visually hidden for screen readers, count badge on the corner.
+  The logo-corner veil is the existing `.ph::before` (`logo_backdrop: blur` in
+  header-group.json), which already runs at all sizes after 40px of scroll. Desktop
+  unchanged (checked 1400px). Checked `dev/product.html` at 375px (logo on the tint,
+  buttons at the right, blur after scroll, menu opens, × shows) and 768px. Lint
+  unchanged.
+- Homepage 1,500px wide on phones (owner: "fix it"): the live store was fine (375px;
+  Shopify's `.section-perfume-brands` wrapper has `overflow-x: clip`). The local
+  `dev/home.html` didn't wrap template sections, so the ribbon tracks (up to 2,379px)
+  widened the page. Fixed `dev/render-preview.mjs` to wrap index sections like Shopify
+  (`shopify-section <schema class>`, as product.html already did), and added
+  `overflow: hidden` to `.pb__viewport` in `assets/perfume-brands.css` so the marquee
+  is clipped to its own band even where `overflow: clip` isn't supported (Safari < 16).
+  Checked 375 (375 wide, header buttons back at the right), 768 and 1400 (ribbons
+  unchanged, marquee running). Lint unchanged.
+
+## Decant builder alignment check across pages (2026-12-03)
+
+- Owner: "check all the pages if our builder is aligned on everything related to the
+  decant builder". Checked: builder sets (page.decant-builder.json: Try trio 3×1 26%,
+  Discovery six 6×1 30%, Wear trio 3×2 26%, Wardrobe six 6×2 30%, Signature duo 2×5,
+  Travel ten 1×10), homepage Decants cards (same names, sizes, badges and price ranges
+  as the live builder, e.g. ₱518 – ₱1,420.80; these are typed text, update them if
+  prices change), product page Try trio (26%), product info set line (26/30), decant
+  pop-up (26%), header promo (26/30), bag offer (26/30). Builder links all use the
+  builder's set codes (3x1, 6x1, 3x2, 6x2, 2x5, 1x10) and `scent=` handles.
+- Fixed: product page size picker text (theme settings `pf_vial_sold_1/2` defaults and
+  the snippet fallback) said six-vial sets were "10% off" → now "Try trio (3 vials,
+  26% off) or Discovery six (6 vials, 30% off)" / Wear-Wardrobe likewise. No saved
+  value in settings_data, so the new defaults show.
+- Aligned product page Try trio with Build your set: card image box white (was
+  #f7f5f1; live builder card is #FFFFFF), and the same rising price / counting total
+  (`assets/perfume-try-trio.js` priceFx, `.ptt__float` in its CSS; rises from the
+  guide's vial row on phones, the slots on desktop). Checked 375px (+₱140.60 from
+  vial 2, ₱381.10 → ₱521.70) and 1400px (+₱196.10, → ₱577.20). Lint unchanged.
+- Left as designed: decant pop-up and bag add-to-bag popup use the sand backdrop for
+  vial photos (cut-outs). Preview-only gaps: demo products without handles give empty
+  `?scent=` links in dev/home.html (real products always have handles).
+
+## Build your set: price rises from the vial, everywhere (2026-12-03)
+
+- Owner liked only #4 of `dev/builder-improve-10.html` and asked for it on all sizes.
+  `assets/perfume-vial-picker.js` `priceFx()` (called at the end of `draw()`): compares
+  picks with the previous draw (as multisets); for each scent in/out a fixed
+  `.pvp__float` chip "+₱196.10"/"−₱…" rises from its vial (phone steps row
+  `[data-steps-vials]`, else the tray slot, else the bar/total) and the totals
+  (`[data-total]`, `[data-bar-total]`, `[data-steps-total]`) count to the new amount in
+  450ms. One change uses the exact total delta; several use per-vial discounted prices.
+  A set/size change only records state. Off under reduced motion. Styles at the end of
+  `assets/perfume-vial-picker.css`. Totals aren't live regions (no announcement spam).
+- Checked: 1400px (−₱140.60, ₱518 → ₱377.40; +₱381.10 → ₱758.50) and 375px steps
+  (+₱196.10 from vial 1, dock ₱0 → ₱196.10). Lint unchanged. Not pushed.
+
+## Testimonials: swipe on iPhone fixed (2026-12-03)
+
+- Owner: can't drag the testimonials left/right on mobile (homepage and product page).
+  Cause: `.pvo__row` had only `touch-action: pan-y pinch-zoom`; Safari doesn't know
+  `pinch-zoom`, drops the declaration, falls back to `auto` and cancels the sideways
+  swipe (pointercancel). Fix in `assets/perfume-voices.css`: `touch-action: pan-y`
+  first, then `pan-y pinch-zoom`; plus `-webkit-user-select` and
+  `-webkit-touch-callout: none`. `assets/perfume-testimonial-drag.js` unchanged: a
+  simulated touch swipe moves both rows on `dev/home.html` and `dev/product.html` and
+  the drift resumes. Not tested on a physical iPhone (owner to confirm after push).
+
+## Build your set: 10 phone improvements preview (2026-12-03)
+
+- Owner asked for a preview of my 10 suggestions: `dev/builder-improve-10.html`
+  (`node dev/tools/build-builder-improve.mjs`, `dev/builder-improve.css/.js`). One
+  working phone mock of "Pick your scents" (Try trio 3 × 1 ml, 26%), mounted 10 times:
+  1 quick picks back · 2 names under bottles · 3 tap a vial to change/remove ·
+  4 "+₱" rises from the vial, total counts up · 5 note filters (Citrus/Floral/Woody/
+  Sweet/Fresh herbs, from listed note words only) · 6 packed-box review · 7 "Your set
+  is ready" + bag · 8 How we decant (placeholder photo/words for the owner) · 9 bar
+  stays clear + slims on scroll (small phone) · 10 search + brand chips.
+- Data: the live builder's 12 perfumes (name, brand, for, 1 ml price, image, listed
+  notes) read 2026-12-03 → `dev/pricing/builder-live-2026-12-03.json`. Lowest price =
+  ₱518 (matches live "from"). Nothing builds into the theme yet; awaiting picks.
+
 ## Phone/tablet perfume details: live card details restored (2026-12-03)
 
 - Owner compared the live builder (old tap card `.pvp__pop`, 260px) with the local

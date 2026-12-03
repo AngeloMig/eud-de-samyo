@@ -28,6 +28,10 @@
 
 .pb__viewport {
   border-block: 1px solid color-mix(in srgb, var(--pb-ink) 14%, transparent);
+  /* Clips the long marquee track to its own band, so the page never gets wider than
+     the screen even where the section wrapper's overflow-x: clip isn't supported
+     (Safari before 16). */
+  overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   padding-block: 22px;
 }

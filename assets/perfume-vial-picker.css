@@ -1719,3 +1719,28 @@
 .pvp__size-guide {
   margin-top: 18px;
 }
+
+/* Price you can follow (owner 2026-12-03): "+₱196.10" rises from the vial that changed
+   (assets/perfume-vial-picker.js, priceFx). transform/opacity only; the script skips it
+   under reduced motion. */
+.pvp__float {
+  animation: pvp-float 1.1s cubic-bezier(0.22, 0.7, 0.2, 1) forwards;
+  background: #356045;
+  border-radius: 20px;
+  color: #fff;
+  font: 600 12px/1.4 var(--pf-font-sans, 'Instrument Sans', sans-serif);
+  left: 0;
+  padding: 3px 9px;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  white-space: nowrap;
+  z-index: 70;
+}
+.pvp__float.is-minus { background: #7a6f5f; }
+@keyframes pvp-float {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -54px); }
+}
+@media (prefers-reduced-motion: reduce) { .pvp__float { display: none; } }

@@ -123,6 +123,46 @@
       return url.pathname + url.search;
     }
 
+    // Price you can follow, as in the Build your set page (perfume-vial-picker.js priceFx,
+    // owner 2026-12-03): "+₱196.10" / "−₱…" rises from the changed slot and the totals
+    // (summary + phone dock) count to the new amount. Off under reduced motion.
+    let fxLast = null, fxRaf = 0;
+    const seen = (el) => el && el.getClientRects().length && (() => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })();
+    function floatPrice(i, cents, sign) {
+      const anchor = [root.querySelector('[data-guide-mini]')?.children[i], slotsEl.children[i], root.querySelector('[data-guide-dock-total]'), $('[data-total]')].find(seen);
+      if (!anchor) return;
+      const r = anchor.getBoundingClientRect();
+      const chip = document.createElement('span');
+      chip.className = `ptt__float${sign < 0 ? ' is-minus' : ''}`;
+      chip.setAttribute('aria-hidden', 'true');
+      chip.textContent = `${sign < 0 ? '−' : '+'}${money(cents)}`;
+      chip.style.left = `${r.left + r.width / 2}px`;
+      chip.style.top = `${r.top}px`;
+      document.body.appendChild(chip);
+      setTimeout(() => chip.remove(), 1200);
+    }
+    function priceFx(total) {
+      const now = { picks: [...picks], total };
+      const before = fxLast;
+      fxLast = now;
+      if (!before || before.total === total || reduce) return;
+      const added = now.picks.map((h, i) => [h, i]).filter(([h]) => !before.picks.includes(h));
+      const removed = before.picks.map((h, i) => [h, i]).filter(([h]) => !now.picks.includes(h));
+      const single = added.length + removed.length === 1;
+      const each = (h) => inSet(vial(scents.get(h))?.price || 0);
+      added.forEach(([h, i]) => floatPrice(i, single ? total - before.total : each(h), 1));
+      removed.forEach(([h, i]) => floatPrice(i, single ? before.total - total : each(h), -1));
+      cancelAnimationFrame(fxRaf);
+      const els = [$('[data-total]'), root.querySelector('[data-guide-dock-total]')].filter((el) => el && el.textContent === money(total));
+      const from = before.total, t0 = performance.now();
+      const tick = (nowT) => {
+        const f = Math.min(1, (nowT - t0) / 450);
+        els.forEach((el) => { el.textContent = money(f < 1 ? Math.round(from + (total - from) * (1 - (1 - f) ** 3)) : total); });
+        if (f < 1) fxRaf = requestAnimationFrame(tick);
+      };
+      if (els.length) fxRaf = requestAnimationFrame(tick);
+    }
+
     function update(changed) {
       drawSlots(changed);
       const builderLink = $('[data-builder-link]');
@@ -148,6 +188,7 @@
       clear.hidden = n <= 1 && picks[0] === own;
       guide?.update({ count, full: n >= count, total: money(total), vial: vialImg, actionLabel: state === 'added' ? t('Added') : '',
         picks: chosen.map(s => ({ name: s.name, image: s.img })) });
+      priceFx(total);
 
       if (state === 'added') {
         cta.dataset.state = 'added';

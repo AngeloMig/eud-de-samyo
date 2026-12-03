@@ -1,0 +1,21 @@
+{%- comment -%}
+  One perfume row in the header's "Search first" menu (sections/perfume-header.liquid):
+  bottle photo, name, brand and price. data-text feeds the offline fallback filter.
+  Usage: {% render 'perfume-header-find-item', p: product %}
+{%- endcomment -%}
+{%- liquid
+  assign p_text = p.title | append: ' ' | append: p.vendor | append: ' ' | append: p.type
+  assign p_tags = p.tags | join: ' '
+  assign p_text = p_text | append: ' ' | append: p_tags | downcase
+-%}
+<li class="ph__find-item" data-text="{{ p_text | escape }}">
+  <a href="{{ p.url }}">
+    <span class="ph__find-img">
+      {%- if p.featured_media != blank -%}
+        {{ p.featured_media.preview_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', width: 44, height: 44 }}
+      {%- endif -%}
+    </span>
+    <span class="ph__find-txt"><b>{{ p.title | escape }}</b><small>{{ p.vendor | escape }}</small></span>
+    <span class="ph__find-price">{% if p.price_varies %}from {% endif %}{{ p.price_min | default: p.price | money_without_trailing_zeros }}</span>
+  </a>
+</li>
