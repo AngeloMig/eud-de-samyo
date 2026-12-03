@@ -213,7 +213,7 @@
       when 'magnolia'
         assign photo_url = 'https://images.unsplash.com/photo-1775745489208-5bfb59b25c9c?w=240&h=240&fit=crop&q=70&auto=format'
       when 'yuzu'
-        assign photo_url = 'https://images.unsplash.com/photo-1777075810453-84794d08f93e?w=240&h=240&fit=crop&q=70&auto=format'
+        assign photo_url = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Yuzufruits.jpg/250px-Yuzufruits.jpg'
       when 'violet'
         assign photo_url = 'https://images.unsplash.com/photo-1780277934673-6f6a43a5c65c?w=240&h=240&fit=crop&q=70&auto=format'
       when 'ambrette'
@@ -235,9 +235,13 @@
   endunless
 -%}
 {%- if photo_url != blank -%}
+  {%- if note == 'yuzu' -%}
+  <a class="pf-note-art pf-note-photo pf-note-photo--full" href="https://commons.wikimedia.org/wiki/File:Yuzufruits.jpg" target="_blank" rel="noopener" title="Yuzu fruit photo by Kujiro · CC BY-SA 4.0 · Displayed in a circular crop" aria-label="Yuzu photo credit: Kujiro, CC BY-SA 4.0 (opens in a new tab)">
+  {%- else -%}
   <span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
+  {%- endif -%}
     <img src="{{ photo_url }}" alt="" loading="lazy" width="240" height="240">
-  </span>
+  {%- if note == 'yuzu' -%}</a>{%- else -%}</span>{%- endif -%}
 {%- elsif photo_file != blank -%}
   <span class="pf-note-art pf-note-photo" style="--tint: {{ photo_tint }};" aria-hidden="true">
     <img src="{{ photo_file | asset_url }}" alt="" loading="lazy" width="160" height="160">

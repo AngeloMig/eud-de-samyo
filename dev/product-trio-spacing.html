@@ -386,19 +386,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 </form></div><div class="pp__desc pp__part" data-block-id="main-b4"><p>Powdery and woody: iris and lavender over vetiver and cedar.</p><a class="pp__more" href="#details">Read more</a></div><div class="pp__notes pp__part" data-block-id="main-b5">
                 <p class="pp__label">Smells like</p>
                 <ul class="pp-chips" role="list"><li class="pp-chip" style="--n: 1;">
-                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span>
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span>
                     <span class="pp-chip__label">Lavender</span>
                   </li><li class="pp-chip" style="--n: 2;">
-                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1776372294959-e78a71c2af84?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span>
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776372294959-e78a71c2af84?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span>
                     <span class="pp-chip__label">Iris</span>
                   </li><li class="pp-chip" style="--n: 3;">
-                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1563364664-399838d1394c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span>
+                    <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1563364664-399838d1394c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span>
                     <span class="pp-chip__label">Vetiver</span>
                   </li><li class="pp-chip" style="--n: 4;">
                     <span class="pp-chip__art" aria-hidden="true"><span class="pf-note-art pf-note-photo" style="--tint: #E3D3BC;" aria-hidden="true">
@@ -557,7 +551,9 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     {}
   </script>
 <link rel="stylesheet" href="../assets/perfume-try-trio.css?v=1796064644906">
-  <script src="../assets/perfume-try-trio.js?v=1795683884412" defer="defer"></script><style>#TryTrio-trio {
+  <link rel="stylesheet" href="../assets/perfume-builder-guide.css?v=1796307814010">
+  <script src="../assets/perfume-builder-guide.js?v=1796308036630" defer="defer"></script>
+  <script src="../assets/perfume-try-trio.js?v=1796308202033" defer="defer"></script><style>#TryTrio-trio {
       --ptt-bg: #F7F5F0;
       --ptt-ink: #292521;
       --ptt-slot: #DFD9E6;
@@ -634,6 +630,26 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
       </div>
 
       <div class="ptt__right">
+        <div class="pbg" data-builder-guide hidden
+    data-intro="Choose your scents below"
+    data-browse="Browse all perfumes"
+    data-progress="[n] of [total] selected"
+    data-choose="Choose [left] more ↓"
+    data-empty="Choose a perfume"
+    data-more="More scents below ↓"
+    data-added="Added! Choose [left] more to finish your set."
+    data-ready="Your set is ready. Review your picks or add to bag."
+    data-review="Review your set"
+    data-add="Add set · [price]">
+    <nav class="pbg__steps" aria-label="Build your set">
+      <button type="button" data-guide-step="set"><span>1</span>Choose set</button>
+      <button type="button" data-guide-step="scents" aria-current="step"><span>2</span>Pick scents</button>
+      <button type="button" data-guide-step="review"><span>3</span>Review set</button>
+    </nav>
+    <div class="pbg__intro"><p>Choose your scents below</p><button type="button" data-guide-browse>Browse all perfumes <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></button></div>
+    <div class="pbg__selection"><p class="pbg__progress" data-guide-progress></p><ol class="pbg__mini" data-guide-mini aria-label="Your selected perfumes"></ol></div>
+    <p class="pbg__feedback" data-guide-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
         <ol class="ptt__slots" data-slots role="list" style="--n: 3;">
           <li class="ptt__slot ptt__slot--on">
             <span class="ptt__pin">This perfume</span>
@@ -788,13 +804,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
               ><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
     <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
     <span class="pf-for-t">For men</span>
-  </span><template data-notes><span class="pf-pn" data-name="Lavender" data-i="L"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span><span class="pf-pn" data-name="Iris" data-i="I"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1776372294959-e78a71c2af84?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span><span class="pf-pn" data-name="Vetiver" data-i="V"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1563364664-399838d1394c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240">
-  </span></span><span class="pf-pn" data-name="Cedar" data-i="C"><span class="pf-note-art pf-note-photo" style="--tint: #E3D3BC;" aria-hidden="true">
+  </span><template data-notes><span class="pf-pn" data-name="Lavender" data-i="L"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Iris" data-i="I"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776372294959-e78a71c2af84?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Vetiver" data-i="V"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1563364664-399838d1394c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Cedar" data-i="C"><span class="pf-note-art pf-note-photo" style="--tint: #E3D3BC;" aria-hidden="true">
     <img src="../assets/sample-scent-cedar.webp?v=1795619949474" alt="" loading="lazy" width="160" height="160">
   </span></span></template>
 </button>

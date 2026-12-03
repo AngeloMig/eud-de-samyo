@@ -42,6 +42,8 @@
     const trayBody = root.querySelector('[data-tray-body]');
     const mq = matchMedia('(max-width: 989px)');
     if (!setInputs.length || !slotsEl) return;
+    const stepConfig = root.querySelector('[data-vial-steps]');
+    let steps = null, cartBusy = false;
 
     // Each scent's vials: { "1": { id, price, available }, ... }
     scents.forEach((li) => {
@@ -111,6 +113,12 @@
       }
     }
 
+    const guide = stepConfig ? null : window.SangyoBuilderGuide?.(root, {
+      list, items: () => scents, heading: list.closest('fieldset'),
+      setTarget: root.querySelector('.pvp__sets'), dock: root.querySelector('.pvp__tray'),
+      close: () => setOpen(false), review: () => setOpen(true), primary: () => submit.click(),
+    });
+
     function draw(focusSlot) {
       const set = current();
       const count = parseInt(set.dataset.count, 10) || 1;
@@ -138,8 +146,14 @@
           rm.addEventListener('click', () => {
             picks.splice(i, 1);
             draw(i);
+            if (steps?.active) steps.show(2);
           });
           li.appendChild(rm);
+        }
+        if (!pick && guide) {
+          const choose = document.createElement('button'); choose.type = 'button';
+          choose.className = 'pvp__slot-pick'; choose.setAttribute('aria-label', guide.label('empty'));
+          choose.addEventListener('click', guide.browse); li.append(choose);
         }
         slotsEl.appendChild(li);
       }
@@ -224,6 +238,8 @@
         root.querySelector('[data-off-label]').textContent = t('Discount').replace('[n]', Math.round(pctOff * 100));
       }
       totalEl.textContent = money(sub - off);
+      guide?.update({ count, full, total: money(sub - off), vial: vialImg,
+        picks: picks.map(p => ({ name: p.name, image: p.li.querySelector('.pvp__scent-img img')?.src })) });
       submit.disabled = !full;
 
       // Phone bar: a little vial per slot (filled ones amber), the total and progress.
@@ -235,15 +251,17 @@
         barEl.classList.toggle('is-full', full);
       }
 
-      if (focusSlot != null) {
+      if (guide) syncGuideButton();
+      steps?.update();
+      if (focusSlot != null && !steps?.active) {
         const target = slotsEl.children[Math.min(focusSlot, slotsEl.children.length - 1)];
         const btn = target && target.querySelector('.pvp__remove');
         (btn || statusEl).focus();
       }
     }
 
-    scents.forEach((li) => {
-      li.querySelector('[data-add]').addEventListener('click', () => {
+    function toggleScent(li) {
+
         const count = parseInt(current().dataset.count, 10) || 1;
         // Picked already (one of each scent): this button removes it.
         if (!repeats && picks.some((p) => p.li === li)) {
@@ -269,10 +287,10 @@
         draw();
         const slot = slotsEl.children[picks.length - 1];
         if (slot) slot.classList.add('is-new');
-      });
-    });
+    }
+    scents.forEach(li => li.querySelector('[data-add]').addEventListener('click', () => toggleScent(li)));
     setInputs.forEach((i) => i.addEventListener('change', () => {
-      prefill();
+      if (!steps?.active) prefill();
       draw();
     }));
 
@@ -295,6 +313,7 @@
       const items = [...byId].map(([id, quantity]) => ({ id, quantity, properties: { Set: label, _set: setId } }));
 
       submit.disabled = true;
+      cartBusy = true; steps?.update();
       try {
         const res = await fetch(`${root.dataset.cartAdd}.js`, {
           method: 'POST',
@@ -326,6 +345,8 @@
         statusEl.textContent = err.message || t('Error');
         statusEl.focus();
         submit.disabled = false;
+      } finally {
+        cartBusy = false; steps?.update();
       }
     });
 
@@ -421,12 +442,13 @@
       let hideT;
       const hide = () => { clearTimeout(hideT); hideT = setTimeout(() => { if (!popLi) pop.classList.remove('is-on'); }, 60); popLi = null; };
       scents.forEach((li) => {
-        li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(li, e.clientX, e.clientY); });
-        li.addEventListener('pointermove', (e) => { if (popLi === li) place(e.clientX, e.clientY); });
-        li.addEventListener('pointerleave', hide);
+        li.addEventListener('pointerenter', (e) => { if (!steps?.active && e.pointerType !== 'touch') show(li, e.clientX, e.clientY); });
+        li.addEventListener('pointermove', (e) => { if (!steps?.active && popLi === li) place(e.clientX, e.clientY); });
+        // The tap card (is-touch) stays until closed; only the hover card follows the pointer.
+        li.addEventListener('pointerleave', () => { if (!pop.classList.contains('is-touch')) hide(); });
         const btn = li.querySelector('[data-add]');
-        btn.addEventListener('focus', () => { if (!btn.matches(':focus-visible')) return; const r = li.getBoundingClientRect(); show(li, r.right - 6, r.top + 6); });
-        btn.addEventListener('blur', hide);
+        btn.addEventListener('focus', () => { if (steps?.active || !btn.matches(':focus-visible')) return; const r = li.getBoundingClientRect(); show(li, r.right - 6, r.top + 6); });
+        btn.addEventListener('blur', () => { if (!pop.classList.contains('is-touch')) hide(); });
         btn.addEventListener('click', () => { if (popLi === li) requestAnimationFrame(() => { fill(li); if (pointer) place(pointer.x, pointer.y); }); });
       });
       window.addEventListener('scroll', () => { if (popLi && !pop.classList.contains('is-touch')) hide(); }, { passive: true });
@@ -438,7 +460,9 @@
         const r = li.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
         const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
         const below = r.bottom + 8, above = r.top - h - 8;
-        const y = below + h < innerHeight - 90 ? below : above > 8 ? above : Math.max(8, (innerHeight - h) / 2);
+        const dock = root.querySelector('.pvs__dock');
+        const floor = innerHeight - (dock && dock.getClientRects().length ? dock.getBoundingClientRect().height + 8 : 90);
+        const y = below + h < floor ? below : above > 8 ? above : Math.max(8, (floor - h) / 2);
         fit(x, y);
       };
       const openTap = (li) => {
@@ -462,7 +486,10 @@
       scents.forEach((li) => {
         li.addEventListener('pointerdown', (e) => { lastPT = e.pointerType; }, true);
         li.addEventListener('click', (e) => {
-          if (bypass || lastPT !== 'touch' || !e.target.closest('[data-add]')) return;
+          // Phone/tablet steps: every tap or click opens this card beside the perfume
+          // (perfume-vial-steps.js keeps its dialog for the keyboard).
+          if (bypass || !e.target.closest('[data-add]')) return;
+          if (steps?.active ? e.detail === 0 : lastPT !== 'touch') return;
           e.stopPropagation(); e.preventDefault();
           if (tapLi === li && pop.classList.contains('is-on')) closeTap(); else openTap(li);
         }, true);
@@ -481,12 +508,24 @@
       window.addEventListener('scroll', () => { if (tapLi) placeTap(tapLi); }, { passive: true });
     }
 
-    // Phones: a quick "Add set to bag" on the bar once the set is full (owner).
+    // One mobile dock: choose missing scents, then add the complete set.
     const barAdd = root.querySelector('[data-bar-add]');
+    function syncGuideButton() {
+      if (!barAdd) return;
+      if (!guide) { barAdd.hidden = submit.disabled; return; }
+      barAdd.hidden = false;
+      const st = guide.state;
+      if (!st) return;
+      barAdd.textContent = guide.label(st.full ? 'add' : 'choose', { left: st.count - st.picks.length, price: st.total });
+      barAdd.disabled = st.full && submit.disabled;
+    }
     if (barAdd && submit) {
-      barAdd.addEventListener('click', () => submit.click());
-      new MutationObserver(() => { barAdd.hidden = submit.disabled; }).observe(submit, { attributes: true, attributeFilter: ['disabled'] });
-      barAdd.hidden = submit.disabled;
+      barAdd.addEventListener('click', () => {
+        if (guide && !guide.state.full) guide.browse();
+        else submit.click();
+      });
+      new MutationObserver(syncGuideButton).observe(submit, { attributes: true, attributeFilter: ['disabled'] });
+      syncGuideButton();
     }
 
     // Men / Women / Unisex filter (owner 2026-11-26). Reads each tile's label class.
@@ -584,8 +623,29 @@
       sync();
     }
 
-    prefill();
+    // Desktop keeps its suggested starter set. Mobile flow 1 starts with only URL-seeded picks.
+    if (!stepConfig || !matchMedia('(max-width: 1199px)').matches) prefill();
     draw();
+    steps = window.SangyoVialSteps?.(root, {
+      scents,
+      state: () => {
+        const set = current(), size = set.dataset.size;
+        return { count: Number(set.dataset.count), size, name: set.dataset.title,
+          percent: Math.round(discountOf(set) * 100), full: picks.length >= Number(set.dataset.count), busy: cartBusy,
+          total: totalEl.textContent, range: set.closest('.pvp__set').querySelector('[data-range-lo]').textContent,
+          vial: root.getAttribute('data-vial-' + size),
+          picks: picks.map(p => ({ li: p.li, name: p.name, image: p.li.querySelector('.pvp__scent-img img')?.src, paid: money(afterDiscount(vialOf(p.li,size).price,set)), solo: money(vialOf(p.li,size).price) })) };
+      },
+      pickedLabel: v => (t('Bar') || '[n] of [total] picked').replace('[n]',v.n).replace('[total]',v.total),
+      missingLabel: v => (root.querySelector('[data-builder-guide]')?.dataset.choose || 'Choose [left] more').replace('[left]',v.left),
+      buttonLabel: li => `${!repeats && picks.some(p => p.li === li) ? t('Remove') : t('AddScent')}: ${li.dataset.scent}`,
+      addLabel: submit.textContent, addScentLabel: t('PopAddTap') || t('AddScent'), removeLabel: t('PopRemoveTap') || t('Remove'),
+      fullLabel: root.querySelector('[data-tip]')?.textContent.trim() || t('Full'),
+      toggle: toggleScent,
+      remove: i => { picks.splice(i,1); draw(); },
+      openReview: setOpen,
+      submit: () => { if (!submit.disabled) form.requestSubmit(submit); },
+    });
   }
 
   const run = () => document.querySelectorAll('[data-pvp]').forEach(init);

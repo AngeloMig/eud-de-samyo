@@ -91,6 +91,13 @@
     }
     const esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+    const guide = window.SangyoBuilderGuide?.(root, {
+      list: grid, items: () => tiles.map(b => b.closest('li')),
+      heading: $('[data-grid-h]'), setTarget: root.querySelector('.ptt__left'),
+      review: () => { root.classList.add('is-reviewing'); $('[data-sum]').scrollIntoView({ block: 'center', behavior: reduce ? 'instant' : 'smooth' }); },
+      primary: () => state === 'added' ? cta.click() : addNow.click(),
+    });
+
     function drawSlots(changed) {
       slotsEl.innerHTML = '';
       for (let i = 0; i < count; i++) {
@@ -139,6 +146,8 @@
       });
       grid.classList.toggle('is-full', n >= count);
       clear.hidden = n <= 1 && picks[0] === own;
+      guide?.update({ count, full: n >= count, total: money(total), vial: vialImg, actionLabel: state === 'added' ? t('Added') : '',
+        picks: chosen.map(s => ({ name: s.name, image: s.img })) });
 
       if (state === 'added') {
         cta.dataset.state = 'added';
@@ -154,7 +163,7 @@
         cta.href = '#' + grid.id;
         cta.innerHTML = `${esc(t('Pick').replace('[n]', count - n))} <span aria-hidden="true">↓</span>`;
         addNow.hidden = true;
-        hint.textContent = touch ? t('HintTouch') : t('Hint');
+        hint.textContent = touch || matchMedia('(max-width: 989px)').matches ? t('HintTouch') : t('Hint');
       } else {
         state = 'ready';
         cta.dataset.state = 'ready';
@@ -199,6 +208,7 @@
     }
 
     function toGrid() {
+      if (guide) { guide.browse(); return; }
       grid.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       const first = tiles.find((b) => !b.classList.contains('is-in'));
       if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 450);
@@ -331,6 +341,7 @@
         .map((v) => ({ id: v.id, quantity: 1, properties: { Set: label, _set: setId } }));
       if (items.length < count) return;
       state = 'busy';
+      guide?.busy(t('Adding'));
       addNow.disabled = true;
       addNow.textContent = t('Adding');
       try {

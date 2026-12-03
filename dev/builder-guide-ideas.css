@@ -1,0 +1,38 @@
+/* Comparison page. The iframe uses its own stylesheet from the actual theme. */
+.ideas{margin:0;background:#e9e4db;color:#292521;font:14px/1.5 system-ui,sans-serif}.ideas *{box-sizing:border-box}.ideas header{display:flex;gap:28px;align-items:center;max-width:1300px;margin:auto;padding:28px 32px;border-bottom:1px solid #cbc3b6}.ideas header>a:first-child{font:italic 40px/1 Georgia,serif;text-decoration:none}.ideas h1{font:400 clamp(28px,3vw,42px)/1.08 Georgia,serif;margin:0}.ideas header p{margin:8px 0 0;color:#5e5750}.ideas a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}.ideas header>a:last-child{margin-left:auto;font-size:12px;white-space:nowrap}.ideas main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:36px;max-width:1250px;margin:auto;padding:28px 32px}.ideas nav{display:grid;align-content:start;gap:2px}.ideas nav button{display:flex;gap:16px;align-items:center;text-align:left;padding:13px 12px;min-height:53px;border:0;border-bottom:1px solid #cfc7ba;background:transparent;color:inherit;font:inherit;cursor:pointer}.ideas nav button span{font:400 22px/1 Georgia,serif;color:#7b6b50}.ideas nav button b{font-size:13px;font-weight:500}.ideas nav [aria-pressed=true]{background:#292521;color:#f7f5f0;border-radius:8px}.ideas nav [aria-pressed=true] span{color:#e5c583}.ideas button:focus-visible,.ideas a:focus-visible{outline:2px solid #806d4e;outline-offset:3px}.study{display:grid;grid-template-columns:minmax(160px,1fr) 390px;gap:24px;align-items:start}.study__copy{padding-top:18px}.study__copy>span{font-size:11px;letter-spacing:.1em;color:#6f6049}.study h2{font:400 32px/1.1 Georgia,serif;margin:12px 0}.study p{color:#5e5750}.study__test{border-top:1px solid #cbc3b6;padding-top:14px;font-size:12px}.phone{width:390px;max-width:100%;background:#f7f5f0;border-radius:20px;overflow:hidden;box-shadow:0 18px 38px #29252125}.phone iframe{display:block;width:100%;height:780px;border:0;background:#f7f5f0}@media(max-width:1100px){.study{grid-template-columns:1fr}.study__copy{max-width:390px;padding-top:0}.ideas main{grid-template-columns:260px minmax(0,1fr)}}@media(max-width:720px){.ideas header{padding:20px 16px;flex-wrap:wrap;gap:12px}.ideas header>a:last-child{margin-left:0}.ideas main{display:flex;flex-direction:column;padding:16px;gap:16px}.ideas nav{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.ideas nav button{flex:none;max-width:200px;border:1px solid #cfc7ba;border-radius:8px}.ideas nav button b{font-size:12px}.study{display:flex;flex-direction:column;gap:12px;align-items:center}.study__copy{width:100%}.phone{width:390px}.study h2{font-size:28px}.study__test{margin-bottom:0}}
+/* Isolated ideas: use the same real trio, revealing only that idea's enhancement. */
+@media(max-width:989px){
+ html[data-guide-idea] .pbg__steps,html[data-guide-idea] .pbg__intro,html[data-guide-idea] .pbg__selection,html[data-guide-idea] .pbg__feedback,html[data-guide-idea] .pbg__dock,html[data-guide-idea] .pbg__more{display:none!important}
+ html[data-guide-idea] .ptt.has-mobile-guide .ptt__slots{display:grid}
+ html[data-guide-idea] .ptt__slot{min-height:145px}
+ html[data-guide-idea] .ptt__slot--on{padding-top:20px}
+ html[data-guide-idea] .ptt__slot--on img{height:54px}
+ html[data-guide-idea] .ptt__slot--empty{color:#665e52}
+ html[data-guide-idea] .ptt__slot--empty small{font-size:10px;letter-spacing:.04em}
+ html[data-guide-idea] .ptt.has-mobile-guide .ptt__btn{display:inline-flex}
+ html[data-guide-idea] .ptt__builder-link{display:none}
+ html[data-guide-idea] .ptt.has-mobile-guide{--ptt-space-top:30px;--ptt-space-bottom:95px}
+ html[data-guide-idea] .ptt__wrap{gap:12px}
+ html[data-guide-idea="1"] .pbg__intro,html[data-guide-idea="5"] .pbg__intro{display:flex!important}
+ html[data-guide-idea="1"] .pbg__intro button,html[data-guide-idea="5"] .pbg__intro p{display:none}
+ html[data-guide-idea="1"] .pbg__intro p::after{content:' ↓'}
+ html[data-guide-idea="2"] .pbg__dock.pbg-is-active{display:flex!important}
+ html[data-guide-idea="2"] .pbg__dock button,html[data-guide-idea="2"] [data-guide-dock-total]{display:none}
+ html[data-guide-idea="2"] .pbg__dock{min-height:50px;text-align:center}
+ html[data-guide-idea="3"] .ptt__slot-btn{background:#eee8dc}
+ html[data-guide-idea="3"] .ptt__slot-btn small::after{content:' ↓'}
+ html[data-guide-idea="4"] .ptt__slot{min-height:72px}
+ html[data-guide-idea="4"] .ptt__slot--on{padding:8px 6px;display:grid;grid-template-columns:18px 1fr;gap:2px 6px;align-content:center}
+ html[data-guide-idea="4"] .ptt__slot--on img{grid-row:span 2;height:42px;margin:0}
+ html[data-guide-idea="4"] .ptt__slot-save,html[data-guide-idea="4"] .ptt__x{display:none}
+ html[data-guide-idea="4"] .ptt__slot-n{font-size:12px}
+ html[data-guide-idea="4"] .ptt__slot-p{font-size:10px}
+ html[data-guide-idea="4"] .ptt__grid-h{padding-top:8px}
+ html[data-guide-idea="4"] .ptt__lede{font-size:12px}
+ html[data-guide-idea="6"] .pbg__steps{display:flex!important}
+ html[data-guide-idea="7"] .pbg__more:not([hidden]){display:block!important}
+ html[data-guide-idea="8"] .pbg__feedback:not(:empty){display:block!important;padding:10px 0}
+ html[data-guide-idea="9"] .pbg__selection{display:block!important}
+ html[data-guide-idea="9"] .ptt.has-mobile-guide .ptt__slots{display:none}
+ html[data-guide-idea="10"] .pbg__dock.pbg-is-active{display:flex!important}
+}

@@ -1,5 +1,152 @@
 # Handoff: Sangyo perfume theme
 
+## Phone/tablet perfume details: live card details restored (2026-12-03)
+
+- Owner compared the live builder (old tap card `.pvp__pop`, 260px) with the local
+  phone/tablet wizard's details dialog (`.pvs__details`, about 80% of a phone screen,
+  kept). The dialog had lost: the brand + For tag line above the name (brand had
+  moved into the top bar beside the close button), the white bottle backdrop (beige
+  box showed behind white-backed photos like Light Blue), the note photos' staggered
+  pop-in (`animation: none`, no `--i`), and the bottle lifted clear of the notes.
+- Restored in `assets/perfume-vial-steps.js` (dialog markup: close button floats on the
+  image corner, `has-notes`, `--i` per note, `.pvs__detail-brand`) and
+  `assets/perfume-vial-steps.css` (white image, `pvp-pn` stagger 120ms + 55ms each,
+  `pvs-in` entrance + backdrop fade, all off under reduced motion). Desktop's
+  `.pvp__pop` untouched. Checked at 375px and 768px in `dev/vial-picker.html`;
+  lint unchanged (15, Schemas OK). Live store not changed (owner pushes).
+- Then (same day) owner: "I much prefer the popup beside the perfume, like live".
+  New setting `steps_details` (Tapping a perfume on mobile/tablet opens: **Small card
+  beside the perfume** default / Large popup in the middle). Beside = the live tap card
+  (`.pvp__pop.is-touch`, placed below the tile or above it, clear of the steps dock)
+  for every tap or click in the steps flow; keyboard activation (click detail 0) still
+  opens the `.pvs__details` dialog (reachable/closable by keyboard; the tap card is
+  aria-hidden). `perfume-vial-steps.js` ignores untrusted clicks (the card's own Add).
+  Fixed in `perfume-vial-picker.js`: pointerleave/blur no longer close the tap card
+  (only the hover card), so mouse taps on tablets keep it open. Desktop hover card
+  unchanged (checked). Checked at 375px: card beside The One, Add to set picks it and
+  closes; Enter opens the dialog with focus on Close.
+
+## Builder bottle / note image QA before owner's push (2026-12-03)
+
+- Read the password-protected storefront's existing builder without changing
+  store data. All 12 live tiles have a bottle image and 3–5 recorded notes.
+  Checked the new local wizard against those actual 12 tiles, including Oud Wood
+  still present on the live page. All bottle and note image requests loaded;
+  all 12 detail cards fit at 390px phone and 1024px tablet. Five circles also fit
+  at 320px without horizontal overflow or cut-off prices/buttons. Bottle images
+  use `object-fit: contain`. These are browser viewport checks, not physical-device
+  Safari tests.
+- Fixed Yuzu's pre-existing mismatch: the Unsplash photo showed a bottle. It now
+  uses Kujiro's actual yuzu-fruit photograph; source/licence/crop credit is linked
+  from the image and recorded in `docs/CREDITS.md`. Mobile circles are 44px so the
+  credit link is touch accessible; reduced-motion behaviour remains unchanged.
+- `dev/pricing/builder-assets-2026-12-03.json` records read-only live image URLs
+  and note names. The normal renderer uses them for the calculator's existing
+  11-product local rotation; it no longer leaves ten perfumes' notes empty.
+  `dev/builder-image-check.html` is a local-only check of all 12 storefront tiles.
+  No prices, Shopify products or live theme changed. Owner will push in GitHub
+  Desktop; no commit or push performed here.
+- Final checks: updated 11-product preview passed every image/detail card at 768px;
+  corrected Yuzu image and five 44px circles fit at 320px. Syntax, schema and
+  whitespace checks pass. Theme check stays at its 15 pre-existing findings.
+
+## Flow 1 applied to actual builder: mobile / tablet (2026-12-03)
+
+- Owner approved implementation and requested a working preview. Actual
+  `perfume-vial-picker` now uses Choose set → Pick scents → Review below 1200px;
+  desktop retains its original simultaneous panels, suggested set and interactions.
+  Editable `mobile_steps` checkbox defaults on; disabling it restores the prior
+  builder. All new labels are section settings.
+- New `perfume-vial-steps` snippet, CSS and JS reuse the existing picker state,
+  discount calculations and cart submission. Phones/tablets start with URL-seeded
+  picks only. Small bottle tiles open a native details dialog with actual note
+  circles from the existing note template, gender, paid price and savings.
+  All/Men/Women/Unisex filters use existing product metadata and retain selections.
+  Unknown note data shows the editable empty message; no invented fragrance data.
+- Preview: `dev/build-your-set-mobile.html` provides Phone / Tablet frames of the
+  actual rendered `dev/vial-picker.html`. Fixture images use approved existing
+  sources; gender tags are preview fixtures. Dior Homme Intense reuses its existing
+  verified note fixture to demonstrate four circles. Other fixture notes stay empty.
+- Browser checks: 430px phone details show four circles and ₱388.50 after 26%;
+  Women filter preserves other picks; Back preserves the trio; Light Blue / Bright
+  Crystal / DHI total ₱710.40. 1024px tablet has eight compact perfume columns;
+  1400px desktop keeps all three panels and suggested picks. Safe local cart test:
+  Eros / Terre / Sauvage total ₱780.70, cart subtotal ₱1,810.70 including the fixture's
+  existing ₱1,030 loose vials. No real cart/order submitted.
+- JS syntax, schema and whitespace checks pass. Theme check remains the existing
+  15 findings; no new findings. Local changes only, no commit/push/Shopify upload.
+
+## Owner selected flow 1; MOBILE / TABLET ONLY (2026-12-03)
+
+- Explicit scope from owner: the chosen three-step Next / Back flow and compact
+  perfume tile + tap details interaction apply ONLY to phones and tablets.
+  Preserve the existing desktop builder. Do not replace the desktop experience
+  when implementing the approved design in the theme.
+- Flow #1 local prototype now has compact five-column bottle tiles at 390px,
+  accessible tap-details dialog with selected-size price, solo price/savings and
+  Add/Remove action; selected-vial strip is fixed to equal compact cells.
+  Other four flow prototypes keep their large selection cards for comparison.
+- Prototype images now reuse existing owner/CJ-approved art, including the exact
+  Light Blue EDT / Bright Crystal EDT URLs in docs/CREDITS.md and local Jo Malone
+  / YSL supplier photos. No invented notes or performance claims.
+- These remain isolated dev previews. No production Next/Back flow or live
+  Shopify changes made. Existing prior wayfinding work is separate.
+
+
+## Five separate Next / Back flow previews (2026-12-03)
+
+- Owner clarified: FIVE SEPARATE prototypes, not one combined production flow.
+  No new production wizard was integrated. The short-lived unreferenced draft
+  wizard files were removed. Previous ten-wayfinding work is left as it was.
+- Compare at `dev/builder-flows-5.html`; switch 1–5 or Open at full size for tablet.
+  Generator: `node dev/tools/build-builder-flow-previews.mjs` (catalogue data from
+  `dev/pricing/decant-preview.json`), files `dev/builder-flow-{1..5}.html`, shared
+  `dev/builder-flows.css/.js`, comparison script `builder-flows-comparison.js`.
+- 1 three-step wizard · 2 one perfume/vial at a time · 3 expandable steps with
+  editable summaries · 4 native full-screen dialog for scents (focus trap and
+  Escape/Back keep picks) · 5 choose own scents or a lowest-price suggested set.
+- Every prototype supports set size changes, distinct scents, back/edit, review,
+  26% trios and 30% sixes, real local solo-price snapshot, and a preview-only bag
+  confirmation. There are NO cart requests / checkout. Missing approved bottle
+  art uses a brand-name placeholder. No invented fragrance data.
+- Browser checks: flow 1 Eros/Terre/Sauvage base ₱1,055 −26%=₱780.70, preserved on
+  Back; flow 2 Back restores vial 1's Eros after Next to vial 2; flow 3 only its
+  current accordion expands; flow 4 Back/reopen preserves its Eros pick; flow 5
+  suggested trio ₱700 −26%=₱518. 320px phone no overflow, controls ≥44px; 768px tablet
+  no overflow, three perfume columns. All work stays under ignored `dev/`.
+  No commit, push or Shopify upload.
+
+
+## Mobile builder wayfinding + ten separate previews (2026-12-03)
+
+- Owner requested all ten proposed mobile guidance ideas and then clarified they
+  want TEN SEPARATE previews. `dev/builder-guide-10.html` is the comparison page:
+  ten buttons switch an interactive 390px phone frame, one enhancement at a time.
+  Generator: `node dev/tools/build-builder-guide-previews.mjs` AFTER the normal
+  renderer. `dev/builder-guide-ideas.css/.js` + `builder-guide-idea-frame.js` are
+  preview-only. `dev/builder-mobile-preview.html` shows both combined builders.
+- Shared theme enhancement: `snippets/perfume-builder-guide.liquid`,
+  `assets/perfume-builder-guide.css/.js`; included by both `perfume-try-trio` and
+  `perfume-vial-picker`. New editable Mobile guidance checkbox and all guidance
+  labels. Mobile only; desktop and JS-free fallbacks retain original controls.
+- Numbered shortcut steps; browse/empty-slot scrolls with sticky-header offset;
+  compact selected bottle/name tray; progress and inline add feedback; first-row
+  more-scents hint hides once next row is seen; short one-time arrow cue (no motion
+  under reduced motion). Product trio gets one bottom choose-more/add bar that
+  appears only while section is in view and suppresses the product sticky CTA.
+  Full picker reuses its EXISTING drawer bar, so it never gains a second dock.
+  Incomplete button browses; complete button uses existing cart handler / total.
+  Product review step reveals its existing price summary; full picker review opens
+  the drawer. Empty drawer slots return to the grid. No pricing or prefill changes.
+- Phone checks: 390px and 320px, no page overflow. Product trio selected
+  Sauvage/Eros/Terre: progress 1→2→3, total ₱780.70, ready CTA; review opens summary.
+  Full picker starts with original suggested trio ₱518; remove a vial gives
+  Choose 1 more, empty-slot click closes drawer and browses. Existing tests pass
+  all 1320 decant set combinations. Syntax/schema/whitespace checks pass.
+  Theme check remains 15 pre-existing findings (hero dimensions + Dawn filters,
+  warnings); no new findings. Local only; no commit/push/Shopify upload performed.
+
+
 ## Performance section ("How it wears"): 10 redesign studies (2026-12-02)
 
 - Owner asked for 10 ideas for the popup's Performance section. Study

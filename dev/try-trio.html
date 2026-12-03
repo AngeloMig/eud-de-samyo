@@ -354,7 +354,9 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
   </div></dialog>
 </div>
 <main id="MainContent"><p style="padding:12px;text-align:center">Preview: demo products &amp; prices · 26% set discount</p><link rel="stylesheet" href="../assets/perfume-try-trio.css?v=1796064644906">
-  <script src="../assets/perfume-try-trio.js?v=1795683884412" defer="defer"></script><style>#TryTrio-try-trio {
+  <link rel="stylesheet" href="../assets/perfume-builder-guide.css?v=1796307814010">
+  <script src="../assets/perfume-builder-guide.js?v=1796308036630" defer="defer"></script>
+  <script src="../assets/perfume-try-trio.js?v=1796308202033" defer="defer"></script><style>#TryTrio-try-trio {
       --ptt-bg: #F7F5F0;
       --ptt-ink: #292521;
       --ptt-slot: #DFD9E6;
@@ -372,7 +374,7 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
     data-own="dior-sauvage-eau-de-parfum"
     data-own-name="Sauvage Eau de Parfum"
     data-own-vendor="Dior"
-    data-own-vials="1:8002:51500:true;2:8003:96000:true;5:8004:210000:true;" data-own-img="../dev/shop-images/samyo-dior-sauvage-edp.webp"
+    data-own-vials="1:8002:51500:true;2:8003:96000:true;5:8004:210000:true;" data-own-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-sauvage-edp.webp?v=1795321782&width=400"
     data-count="3"
     data-size="1"
     data-discount="26"
@@ -431,6 +433,26 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
       </div>
 
       <div class="ptt__right">
+        <div class="pbg" data-builder-guide hidden
+    data-intro="Choose your scents below"
+    data-browse="Browse all perfumes"
+    data-progress="[n] of [total] selected"
+    data-choose="Choose [left] more ↓"
+    data-empty="Choose a perfume"
+    data-more="More scents below ↓"
+    data-added="Added! Choose [left] more to finish your set."
+    data-ready="Your set is ready. Review your picks or add to bag."
+    data-review="Review your set"
+    data-add="Add set · [price]">
+    <nav class="pbg__steps" aria-label="Build your set">
+      <button type="button" data-guide-step="set"><span>1</span>Choose set</button>
+      <button type="button" data-guide-step="scents" aria-current="step"><span>2</span>Pick scents</button>
+      <button type="button" data-guide-step="review"><span>3</span>Review set</button>
+    </nav>
+    <div class="pbg__intro"><p>Choose your scents below</p><button type="button" data-guide-browse>Browse all perfumes <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></button></div>
+    <div class="pbg__selection"><p class="pbg__progress" data-guide-progress></p><ol class="pbg__mini" data-guide-mini aria-label="Your selected perfumes"></ol></div>
+    <p class="pbg__feedback" data-guide-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
         <ol class="ptt__slots" data-slots role="list" style="--n: 3;">
           <li class="ptt__slot ptt__slot--on">
             <span class="ptt__pin">This perfume</span>
@@ -449,10 +471,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="dior-sauvage-eau-de-parfum"
                 data-name="Sauvage Eau de Parfum"
                 data-vendor="Dior"
-                data-vials="1:8002:51500:true;2:8003:96000:true;5:8004:210000:true;" data-img="../dev/shop-images/samyo-dior-sauvage-edp.webp"
+                data-vials="1:8002:51500:true;2:8003:96000:true;5:8004:210000:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-sauvage-edp.webp?v=1795321782&width=400"
                 aria-pressed="false"
                 aria-label="Dior Sauvage Eau de Parfum"
-              ><img src="../dev/shop-images/samyo-dior-sauvage-edp.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-sauvage-edp.webp?v=1795321782&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Calabrian bergamot" data-i="C"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1612253167527-0598073d2979?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Vanilla" data-i="V"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1682482198446-4cbf92f85a4b?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Patchouli" data-i="P"><svg class="pf-note-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#DCE6CF"/><g fill="none" stroke="#3F5A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.12 0 0 1.12 -2.88 -2.88)"><path d="M13.5 36c-4-9-1-20 8-24 6-2.5 12.5-2 16.5-1-.5 5-1 11-5 17-4 6-11.5 9-19.5 8Z" fill="#9FBF83"/><path d="M13.5 36C20 28 27 20 37.5 11.5"/><path d="M19 30c0-4 1-7 2-9.5M22.5 27c2.6.2 5.4 0 8.5-1.2M25 23.4c0-3.4.8-6 2-8M28.4 20.4c2 .1 4-.3 6-1.4" stroke-width="1.1"/></g></svg></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -462,10 +487,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="dior-homme-intense"
                 data-name="Dior Homme Intense"
                 data-vendor="Dior"
-                data-vials="1:8007:52500:true;2:8008:97500:true;5:8009:212500:true;" data-img="../dev/shop-images/samyo-dior-homme-intense.webp"
+                data-vials="1:8007:52500:true;2:8008:97500:true;5:8009:212500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-homme-intense.webp?v=1795323544&width=400"
                 aria-pressed="false"
                 aria-label="Dior Dior Homme Intense"
-              ><img src="../dev/shop-images/samyo-dior-homme-intense.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dior-homme-intense.webp?v=1795323544&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Lavender" data-i="L"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Iris" data-i="I"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776372294959-e78a71c2af84?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Ambrette" data-i="A"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1596985122625-faf96c53e0c6?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Pear" data-i="P"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1570115114436-63d3405246e7?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Virginia cedar" data-i="V"><span class="pf-note-art pf-note-photo" style="--tint: #E3D3BC;" aria-hidden="true">
+    <img src="../assets/sample-scent-cedar.webp?v=1795619949474" alt="" loading="lazy" width="160" height="160">
+  </span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -475,10 +505,17 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="hermes-terre-d-hermes-eau-de-toilette"
                 data-name="Terre d&#39;Hermès Eau de Toilette"
                 data-vendor="Hermès"
-                data-vials="1:8012:27500:true;2:8013:48000:true;5:8014:100500:true;" data-img="../dev/shop-images/samyo-brand-hermes-1.webp"
+                data-vials="1:8012:27500:true;2:8013:48000:true;5:8014:100500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-hermes-1.webp?v=1795322099&width=400"
                 aria-pressed="false"
                 aria-label="Hermès Terre d&#39;Hermès Eau de Toilette"
-              ><img src="../dev/shop-images/samyo-brand-hermes-1.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-hermes-1.webp?v=1795322099&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Orange" data-i="O"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582979512210-99b6a53386f9?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Grapefruit" data-i="G"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1787551742228-8af769f282d3?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Pepper" data-i="P"><span class="pf-note-art pf-note-photo" style="--tint: #F1DCD6;" aria-hidden="true">
+    <img src="../assets/sample-scent-pepper.webp?v=1795619949475" alt="" loading="lazy" width="160" height="160">
+  </span></span><span class="pf-pn" data-name="Flint" data-i="F"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1614759258004-39da973d3268?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Cedar" data-i="C"><span class="pf-note-art pf-note-photo" style="--tint: #E3D3BC;" aria-hidden="true">
+    <img src="../assets/sample-scent-cedar.webp?v=1795619949474" alt="" loading="lazy" width="160" height="160">
+  </span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -488,10 +525,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="uomo-born-in-roma-eau-de-toilette"
                 data-name="Uomo Born in Roma Eau de Toilette"
                 data-vendor="Valentino"
-                data-vials="1:8017:41000:true;2:8018:75000:true;5:8019:162500:true;" data-img="../dev/shop-images/samyo-brand-valentino-2.webp"
+                data-vials="1:8017:41000:true;2:8018:75000:true;5:8019:162500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-valentino-2.webp?v=1795322272&width=400"
                 aria-pressed="false"
                 aria-label="Valentino Uomo Born in Roma Eau de Toilette"
-              ><img src="../dev/shop-images/samyo-brand-valentino-2.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-valentino-2.webp?v=1795322272&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Violet leaf" data-i="V"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1780277934673-6f6a43a5c65c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Ginger" data-i="G"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1630623093145-f606591c2546?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Citron" data-i="C"><span class="pf-note-art pf-note-photo" style="--tint: #FBF1C4;" aria-hidden="true">
+    <img src="../assets/sample-scent-lemon.webp?v=1795319811269" alt="" loading="lazy" width="160" height="160">
+  </span></span><span class="pf-pn" data-name="Clary sage" data-i="C"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1726921300257-e42a9c4c5dc8?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Peppermint" data-i="P"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1618130070080-91f4d55a2383?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -501,10 +543,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="eros-eau-de-toilette"
                 data-name="Eros Eau de Toilette"
                 data-vendor="Versace"
-                data-vials="1:8022:26500:true;2:8023:46000:true;5:8024:95000:true;" data-img="../dev/shop-images/samyo-brand-versace-1.webp"
+                data-vials="1:8022:26500:true;2:8023:46000:true;5:8024:95000:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-versace-1.webp?v=1795322337&width=400"
                 aria-pressed="false"
                 aria-label="Versace Eros Eau de Toilette"
-              ><img src="../dev/shop-images/samyo-brand-versace-1.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-brand-versace-1.webp?v=1795322337&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Mint" data-i="M"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1618130070080-91f4d55a2383?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Green apple" data-i="G"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1678942946279-c83e37f32304?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Lemon" data-i="L"><span class="pf-note-art pf-note-photo" style="--tint: #FBF1C4;" aria-hidden="true">
+    <img src="../assets/sample-scent-lemon.webp?v=1795319811269" alt="" loading="lazy" width="160" height="160">
+  </span></span><span class="pf-pn" data-name="Tonka bean" data-i="T"><svg class="pf-note-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#EADBCB"/><g fill="none" stroke="#3E271B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.12 0 0 1.12 -2.88 -2.88)"><path d="M11.5 25.5c-1-5 3-8.8 9-9.8 7-1.1 13 .9 14 4.9.9 3.9-4 6.9-11 7.9-6 .9-11.2 0-12-3Z" fill="#5A3A26"/><path d="M15.5 22.2c3-.9 6-1 9 0M17.5 25.3c3 .1 7-.4 10-1.9M21.8 19.3c3 0 6 .5 8 1.5" stroke="#A07A5E" stroke-width="1"/><path d="M22.5 34.5c0-3 3-5 7-5 4 0 6.5 1.5 6.5 3.5s-3 3.6-7 3.6c-3.5 0-6.5-.5-6.5-2.1Z" fill="#6E4A32"/><path d="M25.5 33c2-.6 4.5-.8 7-.2" stroke="#A07A5E" stroke-width="1"/></g></svg></span><span class="pf-pn" data-name="Ambroxan" data-i="A"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1631624406592-f599694e6b2c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -514,10 +561,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="y-eau-de-parfum"
                 data-name="Y Eau de Parfum"
                 data-vendor="Yves Saint Laurent"
-                data-vials="1:8027:49000:true;2:8028:90500:true;5:8029:196500:true;"
+                data-vials="1:8027:49000:true;2:8028:90500:true;5:8029:196500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/yym33ed.jpg?v=1795439174&width=400"
                 aria-pressed="false"
                 aria-label="Yves Saint Laurent Y Eau de Parfum"
-              ><span class="ptt__tile-mono">Yves Saint Laurent</span><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/yym33ed.jpg?v=1795439174&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Apple" data-i="A"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1678942946279-c83e37f32304?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Bergamot" data-i="B"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1612253167527-0598073d2979?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Ginger" data-i="G"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1630623093145-f606591c2546?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Sage" data-i="S"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1726921300257-e42a9c4c5dc8?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Juniper" data-i="J"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1773341737863-ceb37f997bec?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -527,10 +577,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="wood-sage-sea-salt-cologne"
                 data-name="Wood Sage &amp; Sea Salt Cologne"
                 data-vendor="Jo Malone London"
-                data-vials="1:8032:44000:true;2:8033:80000:true;5:8034:174000:true;"
+                data-vials="1:8032:44000:true;2:8033:80000:true;5:8034:174000:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/jmwssw.jpg?v=1795439119&width=400"
                 aria-pressed="false"
                 aria-label="Jo Malone London Wood Sage &amp; Sea Salt Cologne"
-              ><span class="ptt__tile-mono">Jo Malone London</span><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/jmwssw.jpg?v=1795439119&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--unisex" data-for="unisex">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4.5"/><path d="M14.3 7.7 19 3M15.5 3H19v3.5M11 15.5V21M8.5 18.5h5"/></svg>
+    <span class="pf-for-t">Unisex</span>
+  </span><template data-notes><span class="pf-pn" data-name="Ambrette seed" data-i="A"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1596985122625-faf96c53e0c6?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Sea salt" data-i="S"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1614759258004-39da973d3268?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Sage" data-i="S"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1726921300257-e42a9c4c5dc8?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -540,10 +593,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="dolce-gabbana-the-one"
                 data-name="The One for Men Eau de Parfum"
                 data-vendor="Dolce &amp; Gabbana"
-                data-vials="1:8037:26500:true;2:8038:46000:true;5:8039:96000:true;" data-img="../dev/shop-images/samyo-dg-the-one.webp"
+                data-vials="1:8037:26500:true;2:8038:46000:true;5:8039:96000:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dg-the-one.webp?v=1795323539&width=400"
                 aria-pressed="false"
                 aria-label="Dolce &amp; Gabbana The One for Men Eau de Parfum"
-              ><img src="../dev/shop-images/samyo-dg-the-one.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-dg-the-one.webp?v=1795323539&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Tarocco orange" data-i="T"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582979512210-99b6a53386f9?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Basil" data-i="B"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776257217010-1c2e92207f2a?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Bergamot" data-i="B"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1612253167527-0598073d2979?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Clary sage" data-i="C"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1726921300257-e42a9c4c5dc8?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Orange blossom" data-i="O"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1651057280467-6fb1f9001c78?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -553,10 +609,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="emporio-armani-stronger-with-you-intensely"
                 data-name="Stronger With You Intensely"
                 data-vendor="Emporio Armani"
-                data-vials="1:8042:44000:true;2:8043:80000:true;5:8044:175000:true;" data-img="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp"
+                data-vials="1:8042:44000:true;2:8043:80000:true;5:8044:175000:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-armani-stronger-with-you-intensely.webp?v=1795321899&width=400"
                 aria-pressed="false"
                 aria-label="Emporio Armani Stronger With You Intensely"
-              ><img src="../dev/shop-images/samyo-armani-stronger-with-you-intensely.webp" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/samyo-armani-stronger-with-you-intensely.webp?v=1795321899&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--men" data-for="men">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+    <span class="pf-for-t">For men</span>
+  </span><template data-notes><span class="pf-pn" data-name="Pink pepper" data-i="P"><span class="pf-note-art pf-note-photo" style="--tint: #F1DCD6;" aria-hidden="true">
+    <img src="../assets/sample-scent-pepper.webp?v=1795619949475" alt="" loading="lazy" width="160" height="160">
+  </span></span><span class="pf-pn" data-name="Chestnut" data-i="C"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758107957614-67c266119a1d?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Lavender" data-i="L"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1611625105602-42ee06be977e?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Sage" data-i="S"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1726921300257-e42a9c4c5dc8?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Vanilla" data-i="V"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1682482198446-4cbf92f85a4b?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -566,10 +627,15 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="light-blue-eau-de-toilette"
                 data-name="Light Blue Eau de Toilette"
                 data-vendor="Dolce &amp; Gabbana"
-                data-vials="1:8047:19000:true;2:8048:31500:true;5:8049:50500:true;"
+                data-vials="1:8047:19000:true;2:8048:31500:true;5:8049:50500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/wlightblue.jpg?v=1795624075&width=400"
                 aria-pressed="false"
                 aria-label="Dolce &amp; Gabbana Light Blue Eau de Toilette"
-              ><span class="ptt__tile-mono">Dolce &amp; Gabbana</span><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/wlightblue.jpg?v=1795624075&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--women" data-for="women">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 18h6"/></svg>
+    <span class="pf-for-t">For women</span>
+  </span><template data-notes><span class="pf-pn" data-name="Sicilian lemon" data-i="S"><span class="pf-note-art pf-note-photo" style="--tint: #FBF1C4;" aria-hidden="true">
+    <img src="../assets/sample-scent-lemon.webp?v=1795319811269" alt="" loading="lazy" width="160" height="160">
+  </span></span><span class="pf-pn" data-name="Granny Smith apple" data-i="G"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1678942946279-c83e37f32304?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Bluebell" data-i="B"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1767561499678-8ba2963c13b4?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Jasmine" data-i="J"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1781707533179-9c296c975a04?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Bamboo" data-i="B"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1583642037383-861ac716c3f0?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li><li class="ptt__item">
               <button
@@ -579,10 +645,13 @@ Scent notes for every perfume, before you buy" style="--ph-ann-bg: #292521; --ph
                 data-handle="bright-crystal-eau-de-toilette"
                 data-name="Bright Crystal Eau de Toilette"
                 data-vendor="Versace"
-                data-vials="1:8052:24500:true;2:8053:42000:true;5:8054:70500:true;"
+                data-vials="1:8052:24500:true;2:8053:42000:true;5:8054:70500:true;" data-img="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/bcrystalw.jpg?v=1795624165&width=400"
                 aria-pressed="false"
                 aria-label="Versace Bright Crystal Eau de Toilette"
-              ><span class="ptt__tile-mono">Versace</span><span class="ptt__tick" aria-hidden="true">✓</span><template data-notes></template>
+              ><img src="https://eau-de-s-a-m-y-o.myshopify.com/cdn/shop/files/bcrystalw.jpg?v=1795624165&width=400" alt="" class="ptt__tile-img" loading="lazy"><span class="ptt__tick" aria-hidden="true">✓</span><span class="pf-for pf-for--women" data-for="women">
+    <svg class="pf-for-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 18h6"/></svg>
+    <span class="pf-for-t">For women</span>
+  </span><template data-notes><span class="pf-pn" data-name="Yuzu" data-i="Y"><a class="pf-note-art pf-note-photo pf-note-photo--full" href="https://commons.wikimedia.org/wiki/File:Yuzufruits.jpg" target="_blank" rel="noopener" title="Yuzu fruit photo by Kujiro · CC BY-SA 4.0 · Displayed in a circular crop" aria-label="Yuzu photo credit: Kujiro, CC BY-SA 4.0 (opens in a new tab)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Yuzufruits.jpg/250px-Yuzufruits.jpg" alt="" loading="lazy" width="240" height="240"></a></span><span class="pf-pn" data-name="Pomegranate" data-i="P"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1574709755254-fcd942d09d5a?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Iced accord" data-i="I"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758001969632-c67b15c89f1f?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Peony" data-i="P"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1787163519918-ce37e9c240e9?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span><span class="pf-pn" data-name="Magnolia" data-i="M"><span class="pf-note-art pf-note-photo pf-note-photo--full" aria-hidden="true"><img src="https://images.unsplash.com/photo-1775745489208-5bfb59b25c9c?w=240&h=240&fit=crop&q=70&auto=format" alt="" loading="lazy" width="240" height="240"></span></span></template>
 </button>
             </li></ul>
       </div>

@@ -234,7 +234,13 @@ Chosen by their Unsplash alt text for the builder pop-up notes:
 - ice: https://unsplash.com/photos/ (image id photo-1758001969632-c67b15c89f1f)
 - sage: image id photo-1726921300257-e42a9c4c5dc8
 - magnolia: image id photo-1775745489208-5bfb59b25c9c
-- yuzu: image id photo-1777075810453-84794d08f93e
+- yuzu: replaced the bottle photograph (photo-1777075810453-84794d08f93e)
+  with [Yuzufruits.jpg](https://commons.wikimedia.org/wiki/File:Yuzufruits.jpg)
+  by [Kujiro](https://commons.wikimedia.org/wiki/User:Kujiro),
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  The original image is linked from Wikimedia's thumbnail CDN and displayed in
+  a circular CSS crop. Its circle links to the source/licence page and includes
+  the author, licence and crop notice in its accessible label/title.
 - violet: image id photo-1780277934673-6f6a43a5c65c
 - ambrette: image id photo-1596985122625-faf96c53e0c6
 - (sage photo also used for Clary sage; pansy = nearest free match for Violet leaf; hibiscus for Ambrette, the seed of a hibiscus; Ambroxan uses the amber picture)

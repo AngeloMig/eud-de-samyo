@@ -857,6 +857,16 @@ async function renderGroupScoped(file, scope) {
       ...(prices || []).map((p, j) => ({ id: ++vVar, option1: `${[1, 2, 5, 10][j]} ml`, options: [`${[1, 2, 5, 10][j]} ml`], price: p * 100, available: true })),
     ],
   }));
+  // Read-only store snapshot: use actual uploaded bottle images and existing note
+  // fields so mobile/tablet previews cover every current catalogue perfume.
+  const builderAssets = readJSON(join(root, 'dev/pricing/builder-assets-2026-12-03.json'));
+  vProducts.forEach((p,i) => {
+    const id = decantPricing.products[i].id;
+    const live = builderAssets.find(a => a.handle === p.handle);
+    if (live?.image) p.featured_media = { preview_image: { src: live.image.replace(/^\/\//, 'https://') } };
+    p.tags = [id === 'lightblue' || id === 'bright' ? 'women' : id === 'wss' ? 'unisex' : 'men'];
+    if (live?.notes?.length) p.metafields = { fragrance: { top_notes: { value: live.notes.map(name => note(name,name)) } } };
+  });
   const vScope = { template: { name: 'page', suffix: 'decant-builder' }, collections: { all: { products: vProducts } }, cart: { currency: { iso_code: 'PHP' } } };
   const vHeader = await renderGroupScoped('header-group.json', vScope);
   const vTpl = readJSON(join(root, 'templates/page.decant-builder.json'));

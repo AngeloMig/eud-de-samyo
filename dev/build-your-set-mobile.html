@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sangyó · Build your set preview</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#e8e2d8;color:#292521;font:14px/1.5 system-ui,sans-serif}
+    header{max-width:1024px;margin:auto;padding:28px 24px 22px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+    .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;color:#6c604d}h1{font:400 clamp(30px,4vw,46px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}header p:last-child{color:#6c6257;font-size:12px;margin:12px 0 0;max-width:520px}
+    nav{display:flex;gap:6px}button,a{min-height:44px;color:inherit;font:12px system-ui,sans-serif}button{padding:10px 18px;border:1px solid #bdb2a1;border-radius:24px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#292521;color:#fff;border-color:#292521}button:focus-visible,a:focus-visible{outline:2px solid #806c47;outline-offset:4px}
+    main{padding:0 12px 28px}.device{width:390px;max-width:100%;margin:auto;border:8px solid #292521;border-radius:28px;background:#f7f5f0;box-shadow:0 18px 42px #29252120;overflow:hidden;transition:width .25s ease}.device.tablet{width:820px;border-radius:20px}iframe{display:block;width:100%;height:min(844px,calc(100dvh - 205px));min-height:550px;border:0;background:#f7f5f0}
+    footer{text-align:center;font-size:11px;color:#6c6257;margin:20px 0 0}footer a{display:inline-flex;align-items:center;text-underline-offset:4px}@media(max-width:550px){header{padding:22px 16px 18px}header p:last-child{font-size:11px}iframe{height:760px}.device{border-width:5px;border-radius:18px}}@media(prefers-reduced-motion:reduce){.device{transition:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">Sangyó · Approved flow 01</p><h1>Your set, in three steps.</h1><p>Choose a set → pick scents → review. Tap a bottle for details and note circles. Mobile and tablet only; desktop keeps its existing layout.</p></div>
+    <nav aria-label="Preview size"><button type="button" aria-pressed="true" data-size="phone">Phone</button><button type="button" aria-pressed="false" data-size="tablet">Tablet</button></nav>
+  </header>
+  <main><div class="device"><iframe src="vial-picker.html?set=3x1" title="Actual Build your set section, responsive preview"></iframe></div><footer>Local theme preview · Example product data · No live checkout<br><a href="vial-picker.html?set=3x1">Open the page at full size ↗</a></footer></main>
+  <script>
+    document.querySelectorAll('[data-size]').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelector('.device').classList.toggle('tablet',button.dataset.size==='tablet');
+      document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    }));
+  </script>
+</body>
+</html>

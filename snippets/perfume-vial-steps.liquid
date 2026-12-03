@@ -1,0 +1,22 @@
+{%- if section.settings.mobile_steps -%}
+  <div class="pvs" data-vial-steps hidden
+    data-details="{{ section.settings.steps_details | default: 'beside' }}"
+    data-step-label="{{ section.settings.steps_count_label | escape }}"
+    data-next-scents="{{ section.settings.steps_next_scents | escape }}"
+    data-next-review="{{ section.settings.steps_next_review | escape }}"
+    data-pick-hint="{{ section.settings.steps_pick_hint | escape }}"
+    data-review-title="{{ section.settings.steps_review_title | escape }}"
+    data-adding="{{ section.settings.steps_adding | escape }}"
+    data-change="{{ section.settings.steps_change | escape }}"
+    data-empty="{{ section.settings.steps_empty | escape }}"
+    data-details-label="{{ section.settings.steps_details_label | escape }}"
+    data-close="{{ section.settings.steps_close | escape }}"
+    data-no-notes="{{ section.settings.steps_no_notes | escape }}">
+    <p class="pvs__count" data-steps-count aria-live="polite" aria-atomic="true"></p>
+    <nav class="pvs__nav" aria-label="{{ section.settings.guide_steps_label | escape }}">
+      <button type="button" data-step-to="1" aria-controls="{{ vid }}-step-1"><b>1</b>{{ section.settings.guide_step_set | escape }}</button>
+      <button type="button" data-step-to="2" aria-controls="{{ vid }}-step-2"><b>2</b>{{ section.settings.guide_step_scents | escape }}</button>
+      <button type="button" data-step-to="3" aria-controls="{{ vid }}-step-3"><b>3</b>{{ section.settings.guide_step_review | escape }}</button>
+    </nav>
+  </div>
+{%- endif -%}

@@ -1,0 +1,23 @@
+{%- comment -%}Shared mobile wayfinding. Enhanced only when its builder is ready.{%- endcomment -%}
+{%- if section.settings.mobile_guidance -%}
+  <div class="pbg" data-builder-guide hidden
+    data-intro="{{ section.settings.guide_intro | escape }}"
+    data-browse="{{ section.settings.guide_browse | escape }}"
+    data-progress="{{ section.settings.guide_progress | escape }}"
+    data-choose="{{ section.settings.guide_choose | escape }}"
+    data-empty="{{ section.settings.guide_empty | escape }}"
+    data-more="{{ section.settings.guide_more | escape }}"
+    data-added="{{ section.settings.guide_added | escape }}"
+    data-ready="{{ section.settings.guide_ready | escape }}"
+    data-review="{{ section.settings.guide_review | escape }}"
+    data-add="{{ section.settings.guide_add | escape }}">
+    <nav class="pbg__steps" aria-label="{{ section.settings.guide_steps_label | escape }}">
+      <button type="button" data-guide-step="set"><span>1</span>{{ section.settings.guide_step_set | escape }}</button>
+      <button type="button" data-guide-step="scents" aria-current="step"><span>2</span>{{ section.settings.guide_step_scents | escape }}</button>
+      <button type="button" data-guide-step="review"><span>3</span>{{ section.settings.guide_step_review | escape }}</button>
+    </nav>
+    <div class="pbg__intro"><p>{{ section.settings.guide_intro | escape }}</p><button type="button" data-guide-browse>{{ section.settings.guide_browse | escape }} <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></button></div>
+    <div class="pbg__selection"><p class="pbg__progress" data-guide-progress></p><ol class="pbg__mini" data-guide-mini aria-label="{{ section.settings.guide_selection_label | escape }}"></ol></div>
+    <p class="pbg__feedback" data-guide-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+{%- endif -%}
