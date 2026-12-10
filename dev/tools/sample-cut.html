@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Draws one frame of the "Spray to discover" sample cut onto a 1080×1920 canvas.
+     Driven by make-sample-cut.mjs: it calls window.frame(i) for every 1/30 s. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;600&display=block">
+<style>body{margin:0;background:#000}canvas{width:270px;height:480px}</style>
+<canvas width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, FPS = 30;
+const C = { paper: '#f7f5f0', ink: '#26221f', soft: '#665e55', gold: '#826e48', lilac: '#dcd6e9', peach: '#f1d2c6', cream: '#efe7d6' };
+const SERIF = '"Cormorant Garamond", Georgia, serif', SANS = '"Instrument Sans", Arial, sans-serif';
+// Segments: [from, to) seconds. kind full = stock clip filling the screen, phone = screen
+// recording in a phone frame on a tint, card = drawn card. dir = extracted frames folder.
+const SEGS = window.SEGS;
+const g = document.querySelector('canvas').getContext('2d');
+const cache = new Map();
+const img = (src) => {
+  if (!cache.has(src)) cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(src); i.src = src; }));
+  return cache.get(src);
+};
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - (1 - x) ** 3);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function words(text, x, y, opt) {
+  const { size = 76, color = C.ink, font = SERIF, italic = false, max = 900, lh = 1.08, a = 1, shadow = false, weight = 400 } = opt;
+  g.save(); g.globalAlpha *= a; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = `${italic ? 'italic ' : ''}${weight} ${size}px ${font}`;
+  if (shadow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 28; g.shadowOffsetY = 4; }
+  const wrap = (m) => { const out = []; let line = '';
+    for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > m && line) { out.push(line); line = w; } else line = t; }
+    out.push(line); return out; };
+  // Balanced lines (like text-wrap: balance): narrow until another line would be needed.
+  let lines = wrap(max);
+  for (let m = max - 10; lines.length > 1 && m > 200; m -= 10) { const l = wrap(m); if (l.length > lines.length) break; lines = l; }
+  lines.forEach((l, k) => g.fillText(l, x, y + k * size * lh));
+  g.restore();
+  return lines.length * size * lh;
+}
+// Caption: fades and rises in after the cut, out before the next one.
+function caption(seg, t, y, opt = {}) {
+  const local = t - seg.from, left = seg.to - t;
+  const a = ease(clamp01((local - 0.25) / 0.45)) * clamp01(left / 0.3);
+  const rise = (1 - ease(clamp01((local - 0.25) / 0.45))) * 26;
+  words(seg.say, W / 2, y + rise, { a, ...opt });
+}
+async function frameOf(seg, t) {
+  const n = Math.min(seg.count - 1, Math.max(0, Math.floor((t - seg.from) * FPS)));
+  return img(`${seg.dir}/${String(n).padStart(4, '0')}.jpg`);
+}
+async function drawFull(seg, t) {
+  const im = await frameOf(seg, t);
+  const z = 1 + 0.05 * ((t - seg.from) / (seg.to - seg.from));
+  const s = Math.max(W / im.width, H / im.height) * z;
+  g.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s);
+  const grad = g.createLinearGradient(0, H * 0.4, 0, H);
+  grad.addColorStop(0, 'rgba(20,16,12,0)'); grad.addColorStop(0.45, 'rgba(20,16,12,.55)'); grad.addColorStop(1, 'rgba(20,16,12,.7)');
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  caption(seg, t, 1380, { color: '#fff', shadow: true, size: 84, max: 860 });
+}
+async function drawPhone(seg, t) {
+  g.fillStyle = C[seg.tint]; g.fillRect(0, 0, W, H);
+  const im = await frameOf(seg, t);
+  const sw = 660, sh = Math.round(sw * im.height / im.width), bz = 16;
+  const k = (t - seg.from) / (seg.to - seg.from), lift = 1 + 0.025 * k;
+  const x = W / 2, y = 410 + sh / 2 + 6;
+  g.save(); g.translate(x, y); g.scale(lift, lift); g.translate(-x, -y);
+  const px = (W - sw) / 2 - bz, py = 410 - bz;
+  g.save(); g.shadowColor = 'rgba(38,34,31,.28)'; g.shadowBlur = 70; g.shadowOffsetY = 30;
+  rrect(px, py, sw + bz * 2, sh + bz * 2, 96); g.fillStyle = C.ink; g.fill(); g.restore();
+  g.save(); rrect(px + bz, py + bz, sw, sh, 80); g.clip(); g.drawImage(im, px + bz, py + bz, sw, sh); g.restore();
+  g.restore();
+  caption(seg, t, 250, { size: 74, max: 900 });
+}
+function vial(x, y, s, a) {
+  g.save(); g.globalAlpha *= a; g.translate(x, y); g.scale(s, s); g.strokeStyle = C.ink; g.lineWidth = 5; g.lineJoin = 'round';
+  rrect(-34, -150, 68, 46, 10); g.fillStyle = C.gold; g.fill(); g.stroke();
+  rrect(-40, -104, 80, 260, 26); g.fillStyle = 'rgba(255,255,255,.6)'; g.fill(); g.stroke();
+  rrect(-30, 10, 60, 136, 18); g.fillStyle = 'rgba(130,110,72,.35)'; g.fill();
+  g.restore();
+}
+async function drawCard(seg, t) {
+  g.fillStyle = C[seg.tint]; g.fillRect(0, 0, W, H);
+  const local = t - seg.from;
+  if (seg.card === 'pour') {
+    [-170, 0, 170].forEach((dx, k) => vial(W / 2 + dx, 900 - ease(clamp01((local - 0.2 - k * 0.25) / 0.6)) * 40, 1.25, ease(clamp01((local - k * 0.25) / 0.5))));
+    caption(seg, t, 1290, { size: 80, max: 860 });
+    words('Sample: your own filling shot goes here (c3)', W / 2, 1640, { size: 34, font: SANS, color: C.soft, a: clamp01(local / 0.5) });
+  } else {
+    const a = ease(clamp01(local / 0.6));
+    words('eau de', W / 2, 860, { size: 64, italic: true, color: C.soft, a });
+    words('sangyó', W / 2, 1010, { size: 190, weight: 500, a });
+    g.save(); g.globalAlpha = a; g.fillStyle = C.gold; g.fillRect(W / 2 - 60, 1080, 120, 3); g.restore();
+    words('Try it before you commit', W / 2, 1190, { size: 58, italic: true, color: C.ink, a: ease(clamp01((local - 0.35) / 0.5)) });
+  }
+}
+// Mist puff on every cut: soft white clouds bloom, cover, then clear onto the next shot.
+const PUFFS = Array.from({ length: 34 }, (_, i) => { const r = (n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1) * W, r(2) * H, 260 + r(3) * 420, r(4)]; });
+function mist(t) {
+  for (const c of SEGS.slice(1).map((s) => s.from)) {
+    const p = (t - c) / 0.42; if (p < -1 || p > 1) continue;
+    const a = Math.cos(p * Math.PI / 2) ** 2, grow = (p + 1) / 2;
+    g.save();
+    for (const [x, y, r, d] of PUFFS) {
+      const rr = r * (0.55 + 0.75 * grow + d * 0.2);
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, `rgba(250,248,244,${0.75 * a})`); gr.addColorStop(1, 'rgba(250,248,244,0)');
+      g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    }
+    g.fillStyle = `rgba(247,245,240,${0.8 * a ** 1.6})`; g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+}
+window.frame = async (i) => {
+  const t = i / FPS;
+  const seg = SEGS.find((s) => t >= s.from && t < s.to) || SEGS[SEGS.length - 1];
+  g.globalAlpha = 1;
+  if (seg.kind === 'full') await drawFull(seg, t);
+  else if (seg.kind === 'phone') await drawPhone(seg, t);
+  else await drawCard(seg, t);
+  mist(t);
+  // Drop frames we no longer need.
+  for (const k of cache.keys()) if (!k.startsWith(seg.dir)) cache.delete(k);
+  return document.querySelector('canvas').toDataURL('image/jpeg', 0.9);
+};
+window.ready = async () => { await document.fonts.load(`76px ${SERIF}`); await document.fonts.load(`italic 76px ${SERIF}`); await document.fonts.load(`500 76px ${SERIF}`); await document.fonts.load(`34px ${SANS}`); return document.fonts.check(`76px ${SERIF}`); };
+</script>

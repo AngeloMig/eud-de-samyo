@@ -150,9 +150,12 @@
       const els = [totalEl, root.querySelector('[data-bar-total]'), root.querySelector('[data-steps-total]')]
         .filter((el) => el && el.textContent === money(to));
       if (!els.length) return;
-      const t0 = performance.now();
+      // Time from the first frame's own timestamp (not performance.now()), so the
+      // count-up always finishes even when frame clocks differ (slow-mo capture).
+      let t0 = null;
       const tick = (now) => {
-        const f = Math.min(1, (now - t0) / 450);
+        if (t0 === null) t0 = now;
+        const f = Math.max(0, Math.min(1, (now - t0) / 450));
         const v = from + (to - from) * (1 - (1 - f) ** 3);
         els.forEach((el) => { el.textContent = money(f < 1 ? Math.round(v) : to); });
         if (f < 1) fxRaf = requestAnimationFrame(tick);

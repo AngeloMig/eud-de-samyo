@@ -250,3 +250,10 @@ Chosen by their Unsplash alt text for the builder pop-up notes:
 - mahogany: image id photo-1736506159776-22ca388780fa
 - guaiac: image id photo-1617615181070-ab4788da6d03
 - (no free Unsplash photos are labelled oud / agarwood / rosewood: each wood note uses a different free wood photo)
+
+## Video stock clips (2026-12-08)
+
+Three free Pexels clips for the "Spray to discover" store video, in `docs/video/stock/`
+(local only, not uploaded with the theme). Sources and conditions:
+`docs/video/stock/README.md`. The mist clip's bottle is unbranded: never label it as a
+real brand's perfume.

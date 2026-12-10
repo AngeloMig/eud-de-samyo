@@ -1,5 +1,30 @@
 # Handoff: Sangyo perfume theme
 
+## Store video "Spray to discover": storyboard + screen recordings (2026-12-08)
+
+- Storyboard, shot list and on-screen words: `docs/video/spray-to-discover.html`
+  (also a private artifact). Shots c1, c2 and c7 can be free stock (Pexels, no logos or
+  faces); c3–c6 must be the owner's own iPhone shots (real bottles, real vials).
+- Screen recordings are made by `dev/tools/record-screens.mjs` (Playwright, iPhone 390×844
+  at 3×, half-speed animations, CDP screenshots → hand-written QuickTime → `avconvert`
+  H.264). Flows: s1 home, s3 product + Notes dial, s4 Build your set, s5 menu search.
+  `node dev/tools/record-screens.mjs all` records the local preview (demo data: drafts
+  only, don't post). Final ones: push the theme, then
+  `BASE=https://eau-de-s-a-m-y-o.myshopify.com node dev/tools/record-screens.mjs all --live`
+  and the owner types the store password in the window that opens. Output:
+  `docs/video/recordings/<name>-draft.mp4`.
+- Sample cut (2026-12-08): `node dev/tools/make-sample-cut.mjs` (preview server on :4320)
+  → `docs/video/sample/spray-to-discover-sample.mp4`, 30 s 1080×1920, no music. It is
+  built from the draft recordings, the Pexels clips and drawn cards (frame 6 is a marked
+  placeholder for the owner's filling shot; frame 7 uses the menu search instead of the
+  unboxing). Timeline: `SEGS` in the script; drawing: `dev/tools/sample-cut.html`. Frames
+  come from `dev/tools/extract-frames.js` (AVFoundation via osascript: headless Chrome won't
+  paint seeked video frames). The movie writer is shared in `dev/tools/mov.mjs`.
+- Fix in `assets/perfume-vial-picker.js` `countTo()`: the price count-up timed itself
+  from `performance.now()` but ran on frame timestamps. On some frames that went negative
+  (a "−₱350,964" flash), and under a slowed clock it froze on the old total. It now times
+  from the first frame's own timestamp.
+
 ## Same floating header on every page (2026-12-04)
 
 - Owner: "use the same logic as the homepage navigation on all pages; Build your set

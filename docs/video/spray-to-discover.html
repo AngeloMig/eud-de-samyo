@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spray to Discover Storyboard</title>
+<meta name="claude:search" content="A storyboard and shot list for a 30-second vertical perfume-shop video. A strip of eight drawn frames sized to their length, then tick-off lists of camera shots and screen recordings, on-screen text to copy, and edit settings. Like a film call sheet or production storyboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and crafted: a working sheet for a shoot day
+   IDEA a film storyboard / call sheet printed on the shop's paper
+   PICTURE eight drawn 9:16 frames in a strip, each as wide as its seconds on screen
+   COLOUR paper ground, warm ink, gold accent, the shop's lilac and peach tints in the frames
+   TYPE Cormorant Garamond (the shop's serif) + Instrument Sans (the shop's sans)
+   LAYOUT title row, full-width storyboard strip, then two columns of checklists; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#171412);--ink:light-dark(#26221f,#efe9df);--soft:light-dark(#665e55,#b5ab9d);--line:light-dark(#e3dccf,#3a332c);--card:light-dark(#ffffff,#211c18);--gold:light-dark(#826e48,#d4b47a);--lilac:light-dark(#dcd6e9,#3b3550);--peach:light-dark(#f1d2c6,#4a3530);--cream:light-dark(#efe7d6,#352e25);--mist:light-dark(#8f7cc0,#b7a8e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px);text-wrap:balance}
+h2{font-size:32px;margin-bottom:6px}
+h3{font-size:22px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.lede{max-width:60ch;margin:10px 0 0;color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap;background:var(--card)}
+.fact b{font-weight:600}
+.board{display:flex;gap:10px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.frame{flex:var(--d) 1 0;min-width:118px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.shot{aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:var(--c);border:1px solid var(--line);position:relative}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.tc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;justify-content:space-between;gap:6px}
+.tc span{color:var(--soft);font-weight:400}
+.say{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.15}
+.what{font-size:13px;color:var(--soft);line-height:1.4}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.item label{cursor:pointer}
+.item b{display:block;font-weight:600}
+.item small{display:block;color:var(--soft);font-size:13px;line-height:1.4;margin-top:2px}
+.item .tag{display:inline-block;font-size:13px;color:var(--gold);font-weight:600;margin-top:4px}
+.item:has(input:checked){opacity:.55}
+.item:has(input:checked) b{text-decoration:line-through}
+.count{font-size:13px;color:var(--soft)}
+.free,.own{display:block;font-size:13px;margin-top:6px;line-height:1.4}
+.free{color:var(--ink)}
+.free a{color:var(--gold);font-weight:600;text-underline-offset:3px;display:inline-block;min-height:28px;padding-top:4px}
+.own{color:var(--soft)}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0 0}
+.note p{margin:6px 0}
+.copy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button{font:600 14px 'Instrument Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lines{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.lines li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines li span{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lines li q{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;quotes:none}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:14px}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.spec span{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px}
+.status{font-size:13px;color:var(--gold);min-height:1.4em;margin:6px 0 0}
+footer{color:var(--soft);font-size:13px}
+@media(max-width:720px){.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.frame{min-width:0}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.say{font-size:17px}}
+@media print{:root{color-scheme:light}body{background:#fff}.band{padding:14px 0}button,.status{display:none}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible}.frame{min-width:0}.item,.spec div{break-inside:avoid;background:#fff}.cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Spray to discover</h1>
+      <p class="lede">A 30-second vertical video for eau de sangyó. Every spray of perfume is the cut: the mist fills the screen and clears onto the next part of the site.</p>
+    </div>
+    <div class="facts"><span class="fact"><b>9:16</b> vertical</span><span class="fact"><b>30 s</b> main · 15 s cut-down</span><span class="fact"><b>iPhone</b> + screen recordings</span></div>
+  </div>
+  <div class="board" id="board" aria-label="Storyboard, eight frames"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Film on the iPhone</h2>
+    <p class="count" id="count-cam"></p>
+    <ul class="list" id="cam"></ul>
+    <div class="note"><p><b>Camera:</b> 4K at 30 fps, Slo-mo at 240 fps for the sprays. Press and hold on the screen to lock focus and exposure. Soft daylight from a window, no overhead lights.</p></div>
+    <div class="note"><p><b>Free stock footage:</b> Pexels, Pixabay and Mixkit clips are free to use in ads with no credit needed. Pick clips with no brand logos or recognisable faces, and never present a stock bottle as a real brand’s perfume. Don’t take clips from YouTube: other people’s videos aren’t free to reuse.</p></div>
+  </div>
+  <div>
+    <h2>Screen-record</h2>
+    <p class="count" id="count-scr"></p>
+    <ul class="list" id="scr"></ul>
+    <div class="note"><p><b>iPhone:</b> Control Center → Screen Recording, with Do Not Disturb on. <b>Mac:</b> Cmd + Shift + 5, record the full screen. Scroll slowly and record each one twice.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <div class="copy"><h2>Words on screen</h2><button type="button" class="ghost" id="copy">Copy all</button></div>
+    <p class="status" id="copied" aria-live="polite"></p>
+    <ul class="lines" id="lines"></ul>
+  </div>
+  <div>
+    <h2>Before you record</h2>
+    <ul class="list" id="pre"></ul>
+    <h2 style="margin-top:28px">Edit and export</h2>
+    <div class="spec">
+      <div><b>App</b><span>CapCut (free) or iMovie</span></div>
+      <div><b>Size</b><span>1080 × 1920, 30 fps</span></div>
+      <div><b>Cuts</b><span>On every spray</span></div>
+      <div><b>Text</b><span>Short, in a serif font</span></div>
+      <div><b>Music</b><span>Soft, from the app’s library</span></div>
+      <div><b>Also export</b><span>15 s cut and 16:9</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Ticks are saved on this device only. Prices on screen are the store’s live ones (Try trio from ₱518, December 2026); check them on the day you film.</div></footer>
+</main>
+<script>
+{
+const C = { mist: 'var(--mist)', ink: 'var(--ink)', gold: 'var(--gold)', card: 'var(--card)', line: 'var(--line)' };
+const phone = (inner) => `<rect x="26" y="20" width="68" height="124" rx="10" fill="${C.card}" stroke="${C.ink}" stroke-width="1.5"/><rect x="50" y="25" width="20" height="3" rx="1.5" fill="${C.ink}" opacity=".4"/>${inner}`;
+const dots = (cx, cy, n, r) => { let s = 7, out = ''; for (let i = 0; i < n; i++) { s = s * 16807 % 2147483647; const a = (s % 1000) / 1000 * Math.PI * 1.2 - Math.PI * 0.95; s = s * 16807 % 2147483647; const d = 6 + (s % 1000) / 1000 * r; out += `<circle cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d).toFixed(1)}" r="${(0.8 + (s % 7) / 4).toFixed(1)}" fill="${C.mist}" opacity="${(0.35 + (s % 5) / 10).toFixed(2)}"/>`; } return out; };
+const ART = {
+  spray: `<rect x="36" y="78" width="34" height="58" rx="8" fill="${C.card}" stroke="${C.ink}" stroke-width="1.5"/><rect x="45" y="66" width="16" height="12" rx="2" fill="${C.ink}"/><rect x="49" y="58" width="8" height="8" fill="${C.ink}"/>${dots(60, 58, 46, 46)}`,
+  home: phone(`<rect x="34" y="40" width="40" height="6" rx="2" fill="${C.ink}"/><rect x="34" y="50" width="30" height="6" rx="2" fill="${C.ink}"/><text x="34" y="70" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="${C.ink}">like you</text><rect x="34" y="80" width="24" height="7" rx="3.5" fill="${C.ink}"/><rect x="60" y="92" width="26" height="40" rx="4" fill="var(--peach)"/>`),
+  notes: `<circle cx="38" cy="50" r="15" fill="#f2d95b" stroke="${C.ink}" stroke-width="1.2"/><path d="M38 35v30M23 50h30M27 39l22 22M49 39 27 61" stroke="${C.ink}" stroke-width=".8" opacity=".5"/><path d="M80 34c-2 14 0 28 4 40" stroke="#7d6bb3" stroke-width="2" fill="none"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${80 + (i % 2 ? 4 : -3)}" cy="${38 + i * 7}" rx="3" ry="2" fill="#8f7cc0"/>`).join('')}<path d="M28 96c16-6 40-6 58 2" stroke="#4a3220" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="58" y="112" width="30" height="16" rx="2" fill="#b59570" stroke="${C.ink}" stroke-width="1"/><path d="M40 126c-6-10 4-18 10-8s-4 18-10 8Z" fill="#c96f87"/><path d="M44 140l40-20" stroke="${C.gold}" stroke-width="1" stroke-dasharray="2 3"/>`,
+  dial: phone(`<path d="M36 98a24 24 0 0 1 48 0" fill="none" stroke="#f1d2c6" stroke-width="9"/><path d="M42 82a24 24 0 0 1 36 0" fill="none" stroke="#c5b6e3" stroke-width="9"/><line x1="60" y1="98" x2="74" y2="84" stroke="${C.ink}" stroke-width="2"/><circle cx="60" cy="98" r="3" fill="${C.ink}"/><circle cx="74" cy="84" r="3.5" fill="${C.card}" stroke="${C.ink}" stroke-width="1.5"/><rect x="36" y="110" width="30" height="6" rx="2" fill="${C.ink}"/><rect x="36" y="120" width="44" height="4" rx="2" fill="${C.ink}" opacity=".35"/>`),
+  vials: phone(`${[0,1,2].map(i=>`<rect x="${38 + i * 15}" y="54" width="10" height="34" rx="3" fill="${C.card}" stroke="${C.ink}" stroke-width="1.2"/><rect x="${38 + i * 15}" y="${66 + i * 2}" width="10" height="${22 - i * 2}" rx="2" fill="#c98f4e"/><rect x="${37 + i * 15}" y="50" width="12" height="5" rx="1" fill="${C.ink}"/>`).join('')}<rect x="46" y="34" width="30" height="11" rx="5.5" fill="#356045"/><text x="61" y="42" text-anchor="middle" font-size="7" font-weight="600" fill="#fff" font-family="Instrument Sans,sans-serif">+₱196</text><rect x="34" y="104" width="52" height="12" rx="6" fill="${C.ink}"/><text x="60" y="113" text-anchor="middle" font-size="7" fill="var(--bg)" font-family="Instrument Sans,sans-serif">₱518</text>`),
+  pour: `<g transform="rotate(-38 54 60)"><rect x="34" y="38" width="40" height="52" rx="6" fill="#d8a93f" opacity=".85" stroke="${C.ink}" stroke-width="1.5"/><rect x="47" y="26" width="14" height="12" rx="2" fill="${C.ink}"/></g><path d="M62 92c1 8 1 14 0 22" stroke="#c98f4e" stroke-width="2"/><rect x="54" y="112" width="16" height="30" rx="4" fill="${C.card}" stroke="${C.ink}" stroke-width="1.5"/><rect x="55" y="126" width="14" height="15" rx="3" fill="#c98f4e"/><path d="M20 144h80" stroke="${C.line}" stroke-width="2"/>`,
+  box: `<path d="M24 92h72v46H24z" fill="var(--cream)" stroke="${C.ink}" stroke-width="1.5"/><path d="M24 92l12-16h48l12 16" fill="${C.card}" stroke="${C.ink}" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="${42 + i * 13}" y="${84 - i * 4}" width="9" height="30" rx="3" fill="${C.card}" stroke="${C.ink}" stroke-width="1.2"/><rect x="${42 + i * 13}" y="${98 - i * 4}" width="9" height="16" rx="2" fill="#c98f4e"/>`).join('')}<path d="M86 46c10 4 14 12 12 22" stroke="${C.ink}" stroke-width="1.4" fill="none"/><path d="M70 40c8-4 18-2 22 6" stroke="${C.ink}" stroke-width="1.4" fill="none"/>${dots(82, 44, 18, 20)}`,
+  logo: `<text x="60" y="84" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="${C.ink}"><tspan font-style="italic" font-size="12" dx="-2">eau de </tspan>sangyó</text>${dots(92, 62, 22, 18)}<text x="60" y="104" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="7.5" fill="${C.ink}" opacity=".7">Try it before you commit</text>`,
+};
+const FRAMES = [
+  { t: '0–2 s', d: 2, c: 'var(--lilac)', a: 'spray', say: 'Don’t blind-buy a full bottle.', what: 'Slow-motion spray, mist lit from behind.' },
+  { t: '2–5 s', d: 3, c: 'var(--peach)', a: 'home', say: 'Find the perfume that smells like you', what: 'Mist clears onto the homepage loading (S1).' },
+  { t: '5–9 s', d: 4, c: 'var(--cream)', a: 'notes', say: 'See every note before you buy', what: 'Ingredients placed by hand, matched to the note photos.' },
+  { t: '9–14 s', d: 5, c: 'var(--lilac)', a: 'dial', say: 'Opening · Heart · Dry-down', what: 'Product page: drag the Notes dial (S3).' },
+  { t: '14–20 s', d: 6, c: 'var(--peach)', a: 'vials', say: '3 vials from ₱518', what: 'Build your set: three picks, the “+₱” rises (S4).' },
+  { t: '20–24 s', d: 4, c: 'var(--cream)', a: 'pour', say: 'Poured by hand from authentic full bottles', what: 'Filling a vial, then three into the box.' },
+  { t: '24–28 s', d: 4, c: 'var(--lilac)', a: 'box', say: 'Find your signature', what: 'A friend unboxes, sprays a wrist, smiles.' },
+  { t: '28–30 s', d: 2, c: 'var(--peach)', a: 'logo', say: 'eau de sangyó', what: 'Spray, mist clears to the logo and web address.' },
+];
+const CAM = [
+  { id: 'c1', b: 'Spray in slow motion', s: 'Vial or bottle against window light, dark background. Slo-mo 240 fps. 5–6 takes: it’s every transition.', f: 'Frames 1, 2, 8', free: 'perfume spray slow motion' },
+  { id: 'c2', b: 'Ingredients flat lay', s: 'From above, phone on a stand. Place lemon, lavender, vanilla pod, cedar or wood, rose one at a time; one quick take each.', f: 'Frame 3', free: 'lavender lemon vanilla top view' },
+  { id: 'c3', b: 'Filling a vial', s: 'Close-up on hands, full bottle into a vial. Only if this is how you really do it.', f: 'Frame 6', own: 'It shows how your shop works, so it must be your real process.' },
+  { id: 'c4', b: 'Packing three vials', s: 'Vials into the box or pouch, then closing it.', f: 'Frame 6', own: 'Customers will expect the box they see.' },
+  { id: 'c5', b: 'Unboxing, point of view', s: 'A friend opens it, holds up the vials, sprays a wrist and smells it.', f: 'Frame 7', own: 'Your own package. A stock wrist-spray clip can fill in.' },
+  { id: 'c6', b: 'Bottle hero shots', s: 'Your full bottles on lilac, peach and cream paper, slow push-in.', f: 'Spare, 16:9 version', own: 'Stock clips of branded bottles usually forbid ads; film the ones you sell.' },
+  { id: 'c7', b: 'Phone in a hand', s: 'One or two shots of someone scrolling the site, for a real-person feel.', f: 'Spare', free: 'hand holding phone scrolling green screen' },
+];
+const SCR = [
+  { id: 's1', b: 'S1 Homepage', s: 'From the very start of the loading animation, then a slow scroll through the brand ribbons.', f: 'Frame 2' },
+  { id: 's2', b: 'S2 The Sangyó edit', s: 'Swipe through two or three perfumes.', f: 'Spare' },
+  { id: 's3', b: 'S3 Dior Homme Intense', s: 'Scroll, tap “Explore the full scent profile”, drag the Notes dial.', f: 'Frame 4' },
+  { id: 's4', b: 'S4 Build your set', s: 'Choose Try trio, pick three perfumes, tap Add to bag so the bag opens.', f: 'Frame 5' },
+  { id: 's5', b: 'S5 The menu search', s: 'Tap ☰, type “dior”, show the results.', f: 'Spare' },
+  { id: 's6', b: 'S6 Desktop homepage (Mac)', s: 'Full screen, slow scroll, the floating header. For the 16:9 version.', f: '16:9 version' },
+];
+const PRE = [
+  { id: 'p1', b: 'Push the new theme first', s: 'The new header, Search first menu, Notes dial and rising “+₱” are only on the computer until then.' },
+  { id: 'p2', b: 'Keep the demo reviews out of shot', s: 'The made-up example testimonials on the product page must not appear in an ad. Scroll past them or switch them off first.' },
+  { id: 'p3', b: 'No “official partner” wording', s: 'Showing the real bottles you sell is fine; don’t suggest Dior, Chanel and the others endorse the shop.' },
+  { id: 'p4', b: 'Phone ready', s: 'Full battery, Do Not Disturb on, enough free storage for 4K and Slo-mo.' },
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KEY = 'sangyo-video-ticks';
+let ticks = {};
+try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) { /* not saved */ } };
+
+document.getElementById('board').innerHTML = FRAMES.map((f, i) => `<figure class="frame" style="--d:${f.d};--c:${f.c};margin:0"><div class="shot"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Frame ${i + 1}: ${esc(f.what)}">${ART[f.a]}</svg></div><div class="tc">Frame ${i + 1}<span>${f.t}</span></div><div class="say">${esc(f.say)}</div><div class="what">${esc(f.what)}</div></figure>`).join('');
+
+const freeLinks = (q) => `<span class="free">Free option: <a href="https://www.pexels.com/search/videos/${encodeURIComponent(q)}/">Pexels</a> · <a href="https://pixabay.com/videos/search/${encodeURIComponent(q)}/">Pixabay</a> · <a href="https://mixkit.co/free-stock-video/${encodeURIComponent(q.split(' ').slice(0, 2).join('-'))}/">Mixkit</a></span>`;
+const list = (el, items) => { document.getElementById(el).innerHTML = items.map((x) => `<li class="item"><input type="checkbox" id="${x.id}"${ticks[x.id] ? ' checked' : ''}><label for="${x.id}"><b>${esc(x.b)}</b><small>${esc(x.s)}</small>${x.f ? `<span class="tag">${esc(x.f)}</span>` : ''}${x.free ? freeLinks(x.free) : ''}${x.own ? `<span class="own">Film this yourself: ${esc(x.own)}</span>` : ''}</label></li>`).join(''); };
+list('cam', CAM); list('scr', SCR); list('pre', PRE);
+const counts = () => {
+  const n = (arr) => arr.filter((x) => ticks[x.id]).length;
+  document.getElementById('count-cam').textContent = `${n(CAM)} of ${CAM.length} filmed`;
+  document.getElementById('count-scr').textContent = `${n(SCR)} of ${SCR.length} recorded`;
+};
+counts();
+document.addEventListener('change', (e) => { const t = e.target; if (t.type !== 'checkbox') return; ticks[t.id] = t.checked; save(); counts(); });
+
+document.getElementById('lines').innerHTML = FRAMES.map((f) => `<li><span>${f.t}</span><q>${esc(f.say)}</q></li>`).join('');
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = FRAMES.map((f) => `${f.t}  ${f.say}`).join('\n');
+  const out = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(text); out.textContent = 'Copied: paste it into your edit app.'; }
+  catch (e) { out.textContent = 'Copy didn’t work here: select the lines below and copy them.'; }
+});
+}
+</script>
+</body>
+</html>
